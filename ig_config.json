@@ -1,0 +1,10 @@
+{
+  "handle": "@dilshan.islamicfacts",
+  "display_name": "Dilshan",
+  "series": "Islamic Facts",
+  "tagline": "Roz ek naya Islamic fact",
+  "start_day": 1,
+  "theme": "emerald",
+  "animation": true,
+  "music_volume": 0.09
+}
