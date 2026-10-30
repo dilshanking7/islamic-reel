@@ -1,3 +1,11 @@
 {
-  "videos": []
+  "videos": [
+    {
+      "date": "2026-10-30",
+      "day": 1,
+      "topic": "Ibn al-Haytham aur Camera Obscura",
+      "category": "itihaas: Islamic civilization ki history ke sach aur dilchasp waqiyat",
+      "source_note": "Standard history of science and optics books (e.g., David C. Lindberg's 'Theories of Vision from al-Kindi to Kepler')"
+    }
+  ]
 }
