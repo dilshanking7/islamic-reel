@@ -8,10 +8,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: reel
+  cancel-in-progress: false
+
 jobs:
   make-reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -28,10 +32,14 @@ jobs:
       - name: Make reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
           TTS_VOICE: Arlo
         run: python ig_bot.py
 
       - name: Save reel and files
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: reel-${{ github.run_number }}
@@ -40,6 +48,7 @@ jobs:
             caption.txt
             script_review.txt
           retention-days: 14
+          if-no-files-found: ignore
 
       - name: Save ig_data.json
         run: |
@@ -47,5 +56,4 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add ig_data.json
           git commit -m "update ig data" || echo "nothing to commit"
-          git pull --rebase --autostash
-          git push
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break || sleep 6; done

@@ -1,4 +1,4 @@
-import os, json, random, subprocess, datetime, base64, time, glob, math
+import os, json, random, subprocess, datetime, base64, time, glob, math, sys
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
@@ -9,6 +9,7 @@ GEMINI_KEY = os.environ["GEMINI_API_KEY"].strip()
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
 TTS_VOICE = os.environ.get("TTS_VOICE", "Arlo")
+META_VERSION = os.environ.get("META_API_VERSION", "v25.0")
 DATA_FILE = "ig_data.json"
 
 DEFAULT_CFG = {
@@ -18,16 +19,25 @@ DEFAULT_CFG = {
     "tagline": "Roz ek naya Islamic fact",
     "start_day": 1,
     "salam_text": "Assalamualaikum dosto!",
-    "intro_text": "Main hoon {name}, aur aap dekh rahe hain {series}.",
+    "intro_text": "Main hoon {name}, aur ye hai {series}.",
     "day_text": "Aaj ka fact, Day {day}.",
     "lead_text": "Chaliye, shuru se shuru karte hain.",
-    "cta_text": "Roz ek naya fact ke liye follow karo, aur apne doston ko bhi bhejo.",
+    "cta_text": "Roz ek naya fact ke liye follow karo!",
     "music_volume": 0.09,
     "theme": "emerald",
     "animation": True,
+    "voice_speed": 1.1,
+    "voice_style": ("an expressive, warm, adult male storyteller with natural emotion, "
+                    "slightly fast and lively pace, clear Hindi-English (Hinglish) pronunciation"),
+    "voice_backup": "skip",          # "skip" = awaaz na chale toh aaj video nahi, "gtts" = robotic backup awaaz
+    "tts_gap": 10,                   # do voice calls ke beech ka wait (second)
+    "sticker_mode": "single",        # "single" = ek hi character poore video mein, "multi" = mood ke hisaab se alag
+    "character": "st_explain.png",
+    "post_instagram": True,
+    "post_youtube": False,
+    "youtube_privacy": "public",
     "role_stickers": {
-        "hook": "st_serious.png", "salam": "st_welcome1.png", "intro": "st_welcome2.png",
-        "day": "st_book.png", "lead": "st_neutral.png", "cta": "st_happy.png",
+        "hook": "st_serious.png", "opening": "st_welcome1.png", "cta": "st_happy.png",
     },
     "mood_stickers": {
         "explain": ["st_explain.png", "st_neutral.png"],
@@ -78,6 +88,12 @@ CATEGORIES = [
     "imarat aur jagah: mashhoor masjid, library, university ya shehar ki history",
     "mashhoor shakhsiyat: Muslim scholars, scientists ya rulers ki zindagi ke sach (Nabi ya sahaba ke baare mein nahi)",
 ]
+REGIONS = ["Baghdad", "Cordoba aur Andalus", "Cairo", "Samarkand aur Bukhara", "Delhi aur Hindustan", "Istanbul/Ottoman",
+           "Fez aur Morocco", "Damascus", "Persia/Iran", "Timbuktu aur West Africa", "Mughal daur", "Yemen aur Arab"]
+
+
+class VoiceError(Exception):
+    pass
 
 
 def run(cmd):
@@ -130,31 +146,34 @@ def gemini(prompt, temperature=0.8):
     return json.loads(text)
 
 
-def make_script(category, recent):
+def make_script(category, recent, region):
     prompt = f"""Tum ek Hinglish (Roman script) Islamic facts Instagram Reels creator ho. Audience: Hindi bolne wale log.
 Category: {category}
-Pichle topics (repeat mat karna): {recent}
+Is baar ka focus (kuch naya aur alag chuno): {region}
+Pichle topics (inhe ya inse milte-julte topic bilkul repeat mat karna): {recent}
 
 Ek reel ka content likho. Do hisse hain:
-(A) hook: reel ki sabse pehli line (10-16 shabd). Ye curiosity jagaye aur scroll rokne layak ho, lekin jawab poora na khole.
+(A) hook: reel ki sabse pehli line (8-14 shabd). Curiosity jagaye aur scroll rokne layak ho, lekin jawab poora na khole.
     Jaise: "Duniya ki sabse purani university ek aurat ne banwayi thi... kya aap jaante hain kaun si?"
-(B) scenes: fact ki poori kahani SHURU SE (5-7 scenes, kul 50-85 shabd). Hook ki line dohrao mat, kahani shuru se batao.
+(B) scenes: fact ki poori kahani SHURU SE (5-7 scenes, kul 45-75 shabd). Hook ki line dohrao mat.
 SAKHT RULES (galti ki gunjayish nahi):
 - Sirf wahi facts jo itihaas/vigyan ki mashhoor kitaabon mein pakke hon. Agar sure nahi ho toh wo fact mat likho.
 - Quran ki aayat ya hadees quote MAT karo. Fatwa, masla, halal/haram, fiqh ka koi zikr nahi.
 - Kisi nabi, sahaba ya ahl-e-bait ke baare mein kuch nahi. Kisi firqe ya doosre mazhab ki burai nahi.
 - Saal, naam aur jagah sahi ho. Exact figure pata na ho toh "lagbhag" likho.
-- speech: bolne wale andaz mein, Roman Hinglish, chhote vakya. Har scene mein 1-2 vakya (8-16 shabd).
-- Aakhir mein CTA mat likhna, wo alag se judta hai. Salam/intro bhi mat likhna.
-- emotion_en: English mein awaaz ka andaz (jaise "slow, soft, awe-struck", "serious and deep", "warm and hopeful").
+- speech: bolne wale andaz mein, Roman Hinglish, chhote vakya. Har scene mein 1-2 vakya (8-14 shabd).
+  Bhaav ke liye "..." (ruk kar) aur "!" (josh) ka istemal karo. Har scene mein 1-2 sabse khaas shabdon ko *star* se gher do
+  (jaise: "Unhone *camera* ki buniyad rakhi!").
+- Aakhir mein CTA mat likhna. Salam/intro bhi mat likhna, wo alag se judta hai.
+- emotion_en: English mein awaaz ka bhaav, har scene mein alag aur saaf (jaise "excited and fast", "hushed and mysterious",
+  "serious and deep", "proud and warm", "amazed"). Hook ke liye "mysterious and curious".
 - mood: scene ke hisaab se EK chuno: explain, serious, wow, happy, book, neutral.
-  (explain = samjhana, serious = gambhir baat, wow = hairani/khushi, happy = achhi khabar, book = kitaab/ilm ki baat, neutral = seedhi baat)
-- pause_after: 0.1 se 0.4 second.
+- pause_after: 0.1 se 0.35 second.
 
 Sirf JSON do:
 {{"topic": "...", "caption": "Instagram caption, 2-3 line Hinglish", "hashtags": ["#IslamicFacts", "..."],
  "source_note": "is fact ka source (kitaab/itihaaskaar/museum ka naam)",
- "hook": {{"speech": "...", "emotion_en": "intriguing, slow, hushed"}},
+ "hook": {{"speech": "...", "emotion_en": "mysterious and curious"}},
  "scenes": [{{"speech": "...", "emotion_en": "...", "mood": "explain", "pause_after": 0.2}}]}}"""
     return gemini(prompt)
 
@@ -172,72 +191,71 @@ Sirf JSON: {{"ok": true/false, "issues": ["..."]}}"""
 
 
 # =====================================================================
-#  VOICE
+#  VOICE  (ek hi awaaz: kabhi doosri awaaz par switch nahi hota)
 # =====================================================================
-_tts = {"idx": 0, "dead": False}
+_tts = {"idx": None}
+
+
+def _tts_body(idx, text, style):
+    gc = {"responseModalities": ["AUDIO"]}
+    persona = CFG["voice_style"]
+    if idx == 0:
+        return {"contents": [{"parts": [{"text": text, "speech_metadata": {"style": f"{persona}. Right now: {style}"}}]}],
+                "generationConfig": {**gc, "speechConfig": {"voiceConfig": {"voice": TTS_VOICE}}}}
+    return {"contents": [{"parts": [{"text": f"Say this as {persona}. Right now the feeling is {style}. Text: {text}"}]}],
+            "generationConfig": {**gc, "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_VOICE}}}}}
 
 
 def tts_gemini(text, style, out_wav):
-    if _tts["dead"]:
-        return False
-    gc = {"responseModalities": ["AUDIO"]}
-    attempts = [
-        (TTS_MODEL, {"contents": [{"parts": [{"text": text, "speech_metadata": {"style": style}}]}],
-                     "generationConfig": {**gc, "speechConfig": {"voiceConfig": {"voice": TTS_VOICE}}}}),
-        (TTS_MODEL, {"contents": [{"parts": [{"text": f"Say this in a {style} way: {text}"}]}],
-                     "generationConfig": {**gc, "speechConfig": {"voiceConfig": {
-                         "prebuiltVoiceConfig": {"voiceName": TTS_VOICE}}}}}),
-        ("gemini-2.5-flash-preview-tts", {"contents": [{"parts": [{"text": f"Say this in a {style} way: {text}"}]}],
-                                          "generationConfig": {**gc, "speechConfig": {"voiceConfig": {
-                                              "prebuiltVoiceConfig": {"voiceName": "Kore"}}}}}),
-    ]
-    for idx in range(_tts["idx"], len(attempts)):
-        model, body = attempts[idx]
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        r = None
-        for _ in range(3):
+    """Sirf TTS_VOICE use hoti hai. Rate limit par wait karke dobara koshish, doosri awaaz par kabhi nahi."""
+    order = [_tts["idx"]] if _tts["idx"] is not None else [0, 1]
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{TTS_MODEL}:generateContent"
+    for idx in order:
+        for retry in range(8):
             try:
                 r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
-                                  json=body, timeout=180)
+                                  json=_tts_body(idx, text, style), timeout=180)
             except Exception as e:
                 print("TTS network error:", str(e)[:120])
-                time.sleep(10)
+                time.sleep(15)
                 continue
-            if r.status_code == 429:
-                print("TTS rate limit, 25s ruk rahe hain...")
-                time.sleep(25)
+            if r.status_code == 200:
+                try:
+                    part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                    with open("tmp.pcm", "wb") as f:
+                        f.write(base64.b64decode(part["data"]))
+                    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1",
+                         "-i", "tmp.pcm", out_wav])
+                    _tts["idx"] = idx
+                    return True
+                except Exception as e:
+                    print("TTS response samajh nahi aaya:", e)
+                    break
+            if r.status_code in (429, 500, 502, 503, 504):
+                wait = min(20 + 15 * retry, 75)
+                print(f"TTS busy/limit ({r.status_code}), {wait}s ruk kar dobara...")
+                time.sleep(wait)
                 continue
+            print(f"TTS attempt {idx} fail:", r.status_code, r.text[:250])
             break
-        if r is not None and r.status_code == 200:
-            try:
-                part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
-                with open("tmp.pcm", "wb") as f:
-                    f.write(base64.b64decode(part["data"]))
-                run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1",
-                     "-i", "tmp.pcm", out_wav])
-                _tts["idx"] = idx
-                return True
-            except Exception as e:
-                print("TTS response parse fail:", e)
-        elif r is not None:
-            print(f"TTS attempt {idx} fail ({model}):", r.status_code, r.text[:250])
-    _tts["dead"] = True
-    print("Gemini TTS chal nahi paya, backup voice (gTTS) use hogi.")
     return False
 
 
 def tts_backup(text, out_wav):
     from gtts import gTTS
     gTTS(text, lang="en", tld="co.in").save("tmp.mp3")
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", "tmp.mp3", "-af", "atempo=1.1", out_wav])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", "tmp.mp3", out_wav])
 
 
 def tts_any(text, style, out_wav, force_backup=False):
-    if not force_backup and tts_gemini(text, style, out_wav):
-        time.sleep(6)  # free limit se bachne ke liye
+    clean = text.replace("*", "")
+    if force_backup:
+        tts_backup(clean, out_wav)
+        return "gtts"
+    if tts_gemini(clean, style, out_wav):
+        time.sleep(float(CFG.get("tts_gap", 10)))
         return "gemini"
-    tts_backup(text, out_wav)
-    return "gtts"
+    raise VoiceError("Gemini voice (%s) nahi chali" % TTS_VOICE)
 
 
 # =====================================================================
@@ -309,14 +327,12 @@ def make_background(day, path="bg.png"):
     img = ImageChops.add(img, glow.filter(ImageFilter.GaussianBlur(160)))
     d = ImageDraw.Draw(img)
 
-    # top: DAY + series
     d.text((W / 2, 330), f"DAY {day}", font=font("DejaVuSerif-Bold.ttf", 120), fill=GOLD, anchor="mm")
     spaced(d, W / 2, 410, series.upper(), font("DejaVuSans-Bold.ttf", 28), (225, 205, 160), 9)
     star(d, W / 2, 470, 12, GOLD)
     d.line((W / 2 - 150, 470, W / 2 - 30, 470), fill=GOLD, width=2)
     d.line((W / 2 + 30, 470, W / 2 + 150, 470), fill=GOLD, width=2)
 
-    # panel
     x0, y0, x1, y1 = PANEL
     pw, ph = x1 - x0, y1 - y0
     P = THEME["panel"]
@@ -324,7 +340,8 @@ def make_background(day, path="bg.png"):
     pd = ImageDraw.Draw(panel)
     for yy in range(ph):
         t = 1 - abs(yy - ph / 2) / (ph / 2)
-        pd.line((0, yy, pw, yy), fill=(min(255, int(P[0] + 12 * t)), min(255, int(P[1] + 12 * t)), min(255, int(P[2] + 12 * t)), 255))
+        pd.line((0, yy, pw, yy), fill=(min(255, int(P[0] + 12 * t)), min(255, int(P[1] + 12 * t)),
+                                       min(255, int(P[2] + 12 * t)), 255))
     pat = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
     pdr = ImageDraw.Draw(pat)
     step = 96
@@ -342,10 +359,8 @@ def make_background(day, path="bg.png"):
     img.paste(panel.convert("RGB"), (x0, y0), mask)
     d = ImageDraw.Draw(img)
 
-    # progress track
     d.rounded_rectangle(BAR, radius=3, fill=(60, 40, 40))
 
-    # profile pill
     pill_w, pill_h = 600, 116
     px0, py0 = (W - pill_w) // 2, 1262
     d.rounded_rectangle((px0, py0, px0 + pill_w, py0 + pill_h), radius=58, fill=(26, 20, 22),
@@ -358,7 +373,6 @@ def make_background(day, path="bg.png"):
     d.text((px0 + 128, py0 + 34), handle, font=font("DejaVuSans-Bold.ttf", 34), fill=(245, 245, 245), anchor="lm")
     d.text((px0 + 128, py0 + 78), CFG["tagline"], font=font("DejaVuSans.ttf", 25), fill=(160, 150, 150), anchor="lm")
 
-    # bottom line
     spaced(d, W / 2, 1480, "ROZ EK NAYA FACT", font("DejaVuSans-Bold.ttf", 26), (150, 125, 90), 8)
     star(d, W / 2, 1545, 10, GOLD)
     img.save(path)
@@ -366,7 +380,7 @@ def make_background(day, path="bg.png"):
 
 
 # =====================================================================
-#  KARAOKE TEXT + PROGRESS (ASS subtitles)
+#  CAPTION TEXT: alag-alag jagah, alag-alag size, khaas shabd bade aur sunehre
 # =====================================================================
 FONT_SERIF = os.environ.get("CAPTION_FONT", "DejaVu Serif")
 DIM = "&H00%02X%02X%02X&" % (THEME["dim"][2], THEME["dim"][1], THEME["dim"][0])
@@ -374,17 +388,43 @@ LIGHT = "&H00F2F2F2&"
 CREAM = "&H00A0CDE1&"
 GOLD_ASS = "&H0037AFD4&"
 
+# an: 5=beech, 7=upar-baayen, 9=upar-daayen, 1=neeche-baayen
+TEMPLATES = {
+    "center":   dict(an=5, x=540, y=700, size=74, ml=110, mr=110),
+    "topleft":  dict(an=7, x=96, y=585, size=64, ml=96, mr=330),
+    "botleft":  dict(an=1, x=96, y=1075, size=56, ml=96, mr=420),
+    "topright": dict(an=9, x=984, y=585, size=60, ml=330, mr=96),
+    "big":      dict(an=5, x=540, y=770, size=100, ml=100, mr=100),
+}
+_last_tpl = {"name": None}
+
 
 def ass_time(t):
     cs = int(round(t * 100))
     return f"{cs // 360000}:{(cs // 6000) % 60:02d}:{(cs // 100) % 60:02d}.{cs % 100:02d}"
 
 
+def parse_words(speech):
+    out, emph = [], False
+    for tok in speech.replace("{", "").replace("}", "").replace("\\", "").split():
+        starts = tok.startswith("*")
+        ends = tok.rstrip(".,!?;:)\"'…").endswith("*")
+        clean = tok.replace("*", "")
+        if not clean:
+            continue
+        if starts:
+            emph = True
+        out.append((clean, emph))
+        if ends:
+            emph = False
+    return out
+
+
 def make_pages(words, max_words=5):
     pages, cur = [], []
     for w in words:
         cur.append(w)
-        if len(cur) >= max_words or (w.endswith((".", "?", "!")) and len(cur) >= 3):
+        if len(cur) >= max_words or (w[0].endswith((".", "?", "!")) and len(cur) >= 3):
             pages.append(cur)
             cur = []
     if cur:
@@ -395,6 +435,16 @@ def make_pages(words, max_words=5):
     return pages
 
 
+def choose_template(nwords):
+    if nwords <= 3:
+        name = "big"
+    else:
+        opts = [k for k in ("center", "topleft", "botleft", "topright", "center") if k != _last_tpl["name"]]
+        name = random.choice(opts)
+    _last_tpl["name"] = name
+    return TEMPLATES[name]
+
+
 ASS_HEAD = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
             "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "
             "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, "
@@ -403,22 +453,33 @@ ASS_EVENTS = "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, Margi
 
 
 def make_scene_ass(speech, speech_dur, total_dur, path):
-    words = speech.replace("{", "").replace("}", "").replace("\\", "").replace("*", "").split()
+    words = parse_words(speech)
     pages = make_pages(words)
-    total_chars = sum(len(w) + 1 for w in words) or 1
+    total_chars = sum(len(w) + 1 for w, _ in words) or 1
     styles = (f"Style: T,{FONT_SERIF},70,{LIGHT},{DIM},&H00000000,&H00000000,"
               "-1,0,0,0,100,100,2,0,1,0,0,5,110,110,0,1\n")
     t, lines = 0.1, []
     for k, pg in enumerate(pages):
-        pchars = sum(len(w) + 1 for w in pg)
+        tpl = choose_template(len(pg))
+        size = tpl["size"]
+        pchars = sum(len(w) + 1 for w, _ in pg)
         pdur = speech_dur * pchars / total_chars
         end = total_dur - 0.02 if k == len(pages) - 1 else t + pdur
         txt = ""
-        for w in pg:
+        for w, em in pg:
             cs = max(5, int(round(pdur * (len(w) + 1) / pchars * 100)))
-            txt += "{\\k%d}%s " % (cs, w.upper())
-        eff = r"{\an5\pos(540,680)\fad(100,0)}"
-        lines.append(f"Dialogue: 0,{ass_time(t)},{ass_time(end)},T,,0,0,0,,{eff}{txt.strip()}")
+            fs = int(size * 1.45) if em else size
+            col = GOLD_ASS if em else LIGHT
+            txt += "{\\k%d\\fs%d\\1c%s}%s " % (cs, fs, col, w.upper())
+        x, y, an = tpl["x"], tpl["y"], tpl["an"]
+        anim = random.choice(["pop", "slide", "fade"])
+        if anim == "pop":
+            eff = "{\\an%d\\pos(%d,%d)\\fscx60\\fscy60\\fad(120,0)\\t(0,260,\\fscx100\\fscy100)}" % (an, x, y)
+        elif anim == "slide":
+            eff = "{\\an%d\\move(%d,%d,%d,%d,0,300)\\fad(120,0)}" % (an, x, y + 55, x, y)
+        else:
+            eff = "{\\an%d\\pos(%d,%d)\\fad(220,0)}" % (an, x, y)
+        lines.append(f"Dialogue: 0,{ass_time(t)},{ass_time(end)},T,,{tpl['ml']},{tpl['mr']},0,,{eff}{txt.strip()}")
         t += pdur
     with open(path, "w", encoding="utf-8") as f:
         f.write(ASS_HEAD + styles + ASS_EVENTS + "\n".join(lines) + "\n")
@@ -454,7 +515,6 @@ def make_progress_ass(total, path="prog.ass"):
         f.write(ASS_HEAD + styles + ASS_EVENTS + "\n".join(lines) + "\n")
 
 
-
 # =====================================================================
 #  ANIMATION: girti pankhudiyan + chamakte sitare (seamless loop)
 # =====================================================================
@@ -462,11 +522,10 @@ def make_particles(path="particles.mp4", seconds=8, fps=24):
     import random as _r
     rnd = _r.Random(11)
     pw, ph = 540, 960
-    panel = (18, 260, 522, 560)  # half-res panel (text wala hissa halka rakhte hain)
+    panel = (18, 260, 522, 560)
     petal_c, spark_c = THEME["petal"], THEME["spark"]
 
     def flower(size):
-        """5 pankhudi ka phool: (rgb, mask) dono alag, taaki rang saaf rahe."""
         S = size * 8
         c = S / 2
         mask = Image.new("L", (S, S), 0)
@@ -509,7 +568,7 @@ def make_particles(path="particles.mp4", seconds=8, fps=24):
            "-pix_fmt", "yuv420p", path]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(seconds * fps):
-        u = f / (seconds * fps)  # 0..1 (loop)
+        u = f / (seconds * fps)
         img = Image.new("RGB", (pw, ph), (0, 0, 0))
         for it in items:
             rgb, mask = it["spr"]
@@ -540,13 +599,17 @@ def make_particles(path="particles.mp4", seconds=8, fps=24):
 # =====================================================================
 #  SCENES -> VIDEO
 # =====================================================================
+STICKER_ANIMS = ["slide", "rise", "fade"]
+
+
 def build_scene(i, sc, force_backup=False):
     src = f"v{i}.wav"
-    engine = tts_any(sc["speech"], sc.get("emotion_en", "calm and warm"), src, force_backup)
-    pause = max(0.1, min(float(sc.get("pause_after", 0.2)), 0.9))
-    speech_dur = dur_of(src) + 0.1
+    engine = tts_any(sc["speech"], sc.get("emotion_en", "warm and clear"), src, force_backup)
+    speed = float(CFG.get("voice_speed", 1.1))
+    pause = max(0.1, min(float(sc.get("pause_after", 0.2)), 0.6))
+    speech_dur = dur_of(src) / speed + 0.1
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "44100", "-ac", "2",
-         "-af", f"adelay=100|100,apad=pad_dur={pause}", f"a{i}.wav"])
+         "-af", f"atempo={speed},adelay=100|100,apad=pad_dur={pause}", f"a{i}.wav"])
     dur = dur_of(f"a{i}.wav")
     make_scene_ass(sc["speech"], speech_dur, dur, f"s{i}.ass")
 
@@ -554,9 +617,17 @@ def build_scene(i, sc, force_backup=False):
     a_idx, last, fc = 1, "0:v", ""
     sticker = find_asset(sc.get("sticker"))
     if sticker:
+        anim = STICKER_ANIMS[i % len(STICKER_ANIMS)]
+        bob = "5*sin(2*PI*t/2.4)"
+        if anim == "slide":
+            ox, oy = "1016-w+330*max(0,1-t/0.45)", f"826+{bob}"
+        elif anim == "rise":
+            ox, oy = "1016-w", f"826+300*max(0,1-t/0.45)+{bob}"
+        else:
+            ox, oy = "1016-w", f"826+{bob}"
         cmd += ["-loop", "1", "-framerate", "30", "-t", f"{dur:.2f}", "-i", sticker]
-        fc += ("[1:v]scale=-1:280:flags=lanczos,format=rgba,fade=t=in:st=0.1:d=0.35:alpha=1[st];"
-               "[0:v][st]overlay=x=1016-w:y='826+5*sin(2*PI*t/2.4)':format=auto[v1];")
+        fc += ("[1:v]scale=-1:280:flags=lanczos,format=rgba,fade=t=in:st=0.05:d=0.3:alpha=1[st];"
+               f"[0:v][st]overlay=x='{ox}':y='{oy}':format=auto[v1];")
         last, a_idx = "v1", 2
     cmd += ["-i", f"a{i}.wav"]
     fc += f"[{last}]subtitles=s{i}.ass,format=yuv420p[v]"
@@ -567,7 +638,6 @@ def build_scene(i, sc, force_backup=False):
 
 
 def make_ambient(total, out="ambient.wav"):
-    """Music file na ho toh halka, copyright-free ambient pad khud banata hai."""
     d = f"{total + 3:.1f}"
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     for fr in (110, 164.81, 220, 277.18):
@@ -618,16 +688,21 @@ def final_pass(inp, out):
 
 def build_reel(scenes, day, out="reel.mp4"):
     make_background(day)
-    engines = []
-    for attempt in (0, 1):
-        engines = []
+    engines, force = [], False
+    try:
         for i, sc in enumerate(scenes):
-            _, eng = build_scene(i, sc, force_backup=(attempt == 1))
+            _, eng = build_scene(i, sc, force_backup=False)
             engines.append(eng)
-        if attempt == 0 and len(set(engines)) > 1:
-            print("Awaaz mix ho gayi (gemini + gtts), ek jaisi awaaz ke liye sab gTTS se dobara...")
-            continue
-        break
+    except VoiceError as e:
+        if CFG.get("voice_backup", "skip") == "gtts":
+            print(str(e), "- ek jaisi awaaz ke liye poori reel gTTS (backup) se bana rahe hain.")
+            engines, force = [], True
+            for i, sc in enumerate(scenes):
+                _, eng = build_scene(i, sc, force_backup=True)
+                engines.append(eng)
+        else:
+            raise SystemExit(f"{e}. Alag/robotic awaaz na aaye, isliye aaj ka video nahi bana. "
+                             "Kal dobara chalega (ya 'voice_backup': 'gtts' set karo).")
     with open("list.txt", "w") as f:
         for i in range(len(scenes)):
             f.write(f"file 'sc{i}.mp4'\n")
@@ -638,33 +713,106 @@ def build_reel(scenes, day, out="reel.mp4"):
 
 
 # =====================================================================
-#  SCRIPT -> SCENE LIST (hook, salam, intro, day, lead, story, cta)
+#  SCRIPT -> SCENE LIST (hook, opening[salam+intro+day+lead], story, cta)
 # =====================================================================
 def assemble_scenes(script, day):
+    single = str(CFG.get("sticker_mode", "single")).lower() == "single"
+    char = CFG.get("character")
     rs = CFG["role_stickers"]
     name, series = CFG["display_name"], CFG["series"]
+    opening = " ".join([CFG["salam_text"], CFG["intro_text"].format(name=name, series=series),
+                        CFG["day_text"].format(day=day), CFG["lead_text"]])
     scenes = [
-        {"speech": script["hook"]["speech"], "emotion_en": script["hook"].get("emotion_en", "intriguing, slow, hushed"),
-         "pause_after": 0.5, "sticker": rs.get("hook")},
-        {"speech": CFG["salam_text"], "emotion_en": "warm, gentle and respectful", "pause_after": 0.2,
-         "sticker": rs.get("salam")},
-        {"speech": CFG["intro_text"].format(name=name, series=series), "emotion_en": "friendly and warm",
-         "pause_after": 0.2, "sticker": rs.get("intro")},
-        {"speech": CFG["day_text"].format(day=day), "emotion_en": "calm and inviting", "pause_after": 0.2,
-         "sticker": rs.get("day")},
-        {"speech": CFG["lead_text"], "emotion_en": "calm and inviting", "pause_after": 0.3, "sticker": rs.get("lead")},
+        {"speech": script["hook"]["speech"], "emotion_en": script["hook"].get("emotion_en", "mysterious and curious"),
+         "pause_after": 0.35, "sticker": char if single else rs.get("hook")},
+        {"speech": opening, "emotion_en": "warm, friendly and welcoming", "pause_after": 0.25,
+         "sticker": char if single else rs.get("opening")},
     ]
     last = None
     for sc in script["scenes"]:
-        options = CFG["mood_stickers"].get(sc.get("mood", "neutral"), CFG["mood_stickers"]["neutral"])
-        options = [o for o in options if o != last] or options
-        pick = random.choice(options)
-        last = pick
+        if single:
+            pick = char
+        else:
+            options = CFG["mood_stickers"].get(sc.get("mood", "neutral"), CFG["mood_stickers"]["neutral"])
+            options = [o for o in options if o != last] or options
+            pick = random.choice(options)
+            last = pick
         scenes.append({"speech": sc["speech"], "emotion_en": sc.get("emotion_en", "warm and clear"),
                        "pause_after": sc.get("pause_after", 0.2), "sticker": pick})
-    scenes.append({"speech": CFG["cta_text"], "emotion_en": "warm and hopeful", "pause_after": 0.3,
-                   "sticker": rs.get("cta")})
+    scenes.append({"speech": CFG["cta_text"], "emotion_en": "warm, proud and inviting", "pause_after": 0.3,
+                   "sticker": char if single else rs.get("cta")})
     return scenes
+
+
+# =====================================================================
+#  AUTO-POST: Instagram (Reels) aur YouTube (Shorts)
+# =====================================================================
+def post_instagram(video_path, caption):
+    uid = os.environ.get("IG_USER_ID", "").strip()
+    tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if not (uid and tok):
+        print("Instagram: IG_USER_ID / IG_ACCESS_TOKEN secret nahi mile, auto-post skip.")
+        return None
+    base = f"https://graph.facebook.com/{META_VERSION}"
+    r = requests.post(f"{base}/{uid}/media", data={
+        "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2150],
+        "share_to_feed": "true", "access_token": tok}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram container nahi bana: {r.status_code} {r.text[:300]}")
+    j = r.json()
+    cid = j["id"]
+    up = j.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{META_VERSION}/{cid}"
+    size = os.path.getsize(video_path)
+    with open(video_path, "rb") as f:
+        r = requests.post(up, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
+                          data=f, timeout=600)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram video upload fail: {r.status_code} {r.text[:300]}")
+    status = ""
+    for _ in range(60):
+        time.sleep(10)
+        s = requests.get(f"{base}/{cid}", params={"fields": "status_code,status", "access_token": tok}, timeout=60)
+        status = s.json().get("status_code", "")
+        print("Instagram processing:", status)
+        if status == "FINISHED":
+            break
+        if status in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram processing fail: {s.text[:300]}")
+    if status != "FINISHED":
+        raise RuntimeError("Instagram processing time par khatam nahi hui")
+    p = requests.post(f"{base}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=60)
+    if p.status_code != 200:
+        raise RuntimeError(f"Instagram publish fail: {p.status_code} {p.text[:300]}")
+    mid = p.json().get("id")
+    print("Instagram par post ho gaya. Media id:", mid)
+    return mid
+
+
+def post_youtube(video_path, title, description, tags):
+    raw = os.environ.get("YT_TOKEN", "").strip()
+    if not raw:
+        print("YouTube: YT_TOKEN secret nahi mila, auto-post skip.")
+        return None
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+    scopes = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
+    creds = Credentials.from_authorized_user_info(json.loads(raw), scopes)
+    if not creds.valid:
+        creds.refresh(Request())
+    yt = build("youtube", "v3", credentials=creds)
+    body = {"snippet": {"title": title[:100], "description": description[:4900], "tags": tags[:15],
+                        "categoryId": "27", "defaultLanguage": "hi"},
+            "status": {"privacyStatus": CFG.get("youtube_privacy", "public"), "selfDeclaredMadeForKids": False}}
+    req = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(video_path, mimetype="video/mp4", resumable=True))
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    print("YouTube par upload ho gaya: https://youtube.com/watch?v=" + resp["id"],
+          "(agar Google audit pending hai toh ye private rahega)")
+    return resp["id"]
 
 
 # =====================================================================
@@ -675,7 +823,7 @@ def valid(cand):
         hook_words = len(cand["hook"]["speech"].split())
         story_words = sum(len(s["speech"].split()) for s in cand["scenes"])
         n = len(cand["scenes"])
-        ok = 8 <= hook_words <= 20 and 45 <= story_words <= 100 and 4 <= n <= 8
+        ok = 7 <= hook_words <= 18 and 40 <= story_words <= 85 and 4 <= n <= 8
         if not ok:
             print(f"Script ki lambai theek nahi (hook {hook_words}, story {story_words} shabd, {n} scenes), dobara...")
         return ok
@@ -689,11 +837,12 @@ def main():
     n = len(data["videos"])
     day = int(CFG["start_day"]) + n
     category = CATEGORIES[n % len(CATEGORIES)]
-    recent = [v["topic"] for v in data["videos"][-40:]]
+    region = random.choice(REGIONS)
+    recent = [v["topic"] for v in data["videos"][-60:]]
 
     script = None
     for _ in range(4):
-        cand = make_script(category, recent)
+        cand = make_script(category, recent, region)
         if not valid(cand):
             continue
         check = fact_check(cand)
@@ -719,8 +868,23 @@ def main():
     with open("script_review.txt", "w", encoding="utf-8") as f:
         f.write(f"DAY {day}\nTOPIC: {script['topic']}\nSOURCE: {script['source_note']}\n\n")
         f.write("\n".join(f"{k + 1}. {s['speech']}" for k, s in enumerate(scenes)))
+
+    posted = {}
+    if not os.environ.get("NO_POST"):
+        if CFG.get("post_instagram", True):
+            try:
+                posted["instagram"] = post_instagram("reel.mp4", caption)
+            except Exception as e:
+                print("INSTAGRAM POST FAIL (video artifact mein save hai, manual daal sakte ho):", e)
+        if CFG.get("post_youtube", False):
+            try:
+                yt_title = f"{script['topic']} | Day {day} #Shorts"
+                posted["youtube"] = post_youtube("reel.mp4", yt_title, caption, [t.lstrip("#") for t in tags])
+            except Exception as e:
+                print("YOUTUBE POST FAIL (video artifact mein save hai, manual daal sakte ho):", e)
+
     data["videos"].append({"date": str(datetime.date.today()), "day": day, "topic": script["topic"],
-                           "category": category, "source_note": script["source_note"]})
+                           "category": category, "source_note": script["source_note"], "posted": posted})
     save_data(data)
 
 
