@@ -1,4 +1,4 @@
-import os, json, random, subprocess, datetime, base64, time, glob, math, sys
+import os, json, random, subprocess, datetime, base64, time, glob, math, sys, re
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
@@ -132,18 +132,60 @@ def save_data(d):
 # =====================================================================
 #  GEMINI TEXT
 # =====================================================================
+def parse_json_loose(text):
+    """Gemini kabhi-kabhi thoda toota hua JSON deta hai (extra comma, fence, aage-peeche text). Use theek karke padhta hai."""
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?", "", text).strip()
+    text = re.sub(r"```$", "", text).strip()
+    try:
+        return json.loads(text)
+    except Exception:
+        pass
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end == -1:
+        raise ValueError("JSON nahi mila")
+    body = text[start:end + 1]
+    body = re.sub(r",\s*([}\]])", r"\1", body)          # trailing comma hatao
+    body = body.replace("\u201c", '"').replace("\u201d", '"')  # curly quotes
+    try:
+        return json.loads(body, strict=False)
+    except Exception:
+        body = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", body)
+        return json.loads(body, strict=False)
+
+
 def gemini(prompt, temperature=0.8):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
-    r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
-                      json={"contents": [{"parts": [{"text": prompt}]}],
-                            "generationConfig": {"responseMimeType": "application/json", "temperature": temperature}},
-                      timeout=120)
-    if r.status_code != 200:
-        print("Gemini error:", r.status_code, r.text[:400])
-        r.raise_for_status()
-    text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    text = text.strip().removeprefix("```json").removesuffix("```").strip()
-    return json.loads(text)
+    last_err = None
+    for attempt in range(4):
+        try:
+            r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
+                              json={"contents": [{"parts": [{"text": prompt}]}],
+                                    "generationConfig": {"responseMimeType": "application/json",
+                                                         "temperature": temperature}},
+                              timeout=120)
+        except Exception as e:
+            last_err = e
+            print("Gemini network error:", str(e)[:120])
+            time.sleep(10)
+            continue
+        if r.status_code in (429, 500, 502, 503, 504):
+            print(f"Gemini busy ({r.status_code}), 20s ruk kar dobara...")
+            last_err = RuntimeError(f"Gemini {r.status_code}")
+            time.sleep(20)
+            continue
+        if r.status_code != 200:
+            print("Gemini error:", r.status_code, r.text[:400])
+            r.raise_for_status()
+        try:
+            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            return parse_json_loose(text)
+        except Exception as e:
+            last_err = e
+            print(f"Gemini ka jawab padh nahi paye ({str(e)[:100]}), dobara maang rahe hain...")
+            temperature = max(0.3, temperature - 0.2)
+            time.sleep(3)
+    raise RuntimeError(f"Gemini se sahi jawab nahi mila: {last_err}")
 
 
 def make_script(category, recent, region):
@@ -841,17 +883,21 @@ def main():
     recent = [v["topic"] for v in data["videos"][-60:]]
 
     script = None
-    for _ in range(4):
-        cand = make_script(category, recent, region)
-        if not valid(cand):
+    for _ in range(5):
+        try:
+            cand = make_script(category, recent, region)
+            if not valid(cand):
+                continue
+            check = fact_check(cand)
+        except Exception as e:
+            print("Is koshish mein script/fact-check fail:", str(e)[:200])
             continue
-        check = fact_check(cand)
         print("Fact-check:", check)
         if check.get("ok"):
             script = cand
             break
     if not script:
-        raise SystemExit("4 koshish ke baad bhi script lambai/fact-check pass nahi hui. Aaj video nahi bana. "
+        raise SystemExit("5 koshish ke baad bhi script lambai/fact-check pass nahi hui. Aaj video nahi bana. "
                          "Kal dobara chalega.")
 
     print("Day:", day, "| Topic:", script["topic"])
