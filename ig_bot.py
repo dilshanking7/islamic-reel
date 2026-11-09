@@ -258,37 +258,62 @@ def make_background(day, path="bg.png"):
     img = ImageChops.add(img, glow.filter(ImageFilter.GaussianBlur(160)))
     d = ImageDraw.Draw(img)
     d.text((W / 2, 330), f"DAY {day}", font=font("DejaVuSerif-Bold.ttf", 120), fill=GOLD, anchor="mm")
-    img.save(path)  # <-- Fixed: saving the image object instead of draw object
+    img.save(path)
     return path
 
 # =====================================================================
-#  AUTO-POST & ENGAGEMENT (Comments & DMs Management)
+#  ASS & SUBTITLES / RENDERING
 # =====================================================================
-def manage_instagram_engagement(ig_user_id, access_token):
-    if not CFG.get("manage_comments_and_dms", True): return
-    base = f"https://graph.facebook.com/{META_VERSION}"
-    try:
-        r = requests.get(f"{base}/{ig_user_id}/media", params={"access_token": access_token}, timeout=30)
-        if r.status_code == 200:
-            media_list = r.json().get("data", [])
-            if media_list:
-                latest_media_id = media_list[0]["id"]
-                c_res = requests.get(f"{base}/{latest_media_id}/comments", params={"access_token": access_token}, timeout=30)
-                if c_res.status_code == 200:
-                    comments = c_res.json().get("data", [])
-                    for comm in comments[:5]:
-                        comm_id = comm["id"]
-                        reply_text = "Jazakallah khair for your comment! Stay tuned for more Islamic facts."
-                        requests.post(f"{base}/{comm_id}/replies", data={"message": reply_text, "access_token": access_token}, timeout=30)
-        print("Instagram comments and engagement managed successfully.")
-    except Exception as e:
-        print("Engagement management warning:", e)
+def make_scene_ass(speech, speech_dur, total_dur, path):
+    styles = "Style: T,DejaVu Serif,70,&H00F2F2F2&,&H0037AFD4&,&H00000000,&H00000000,-1,0,0,0,100,100,2,0,1,0,0,5,110,110,0,1\n"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n" + styles + "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+        f.write(f"Dialogue: 0,0:00:00.00,{f'0:00:{int(total_dur):02d}.{int((total_dur%1)*100):02d}'},T,,110,110,0,,{speech}\n")
 
+def build_scene(i, sc, force_backup=False):
+    src = f"v{i}.wav"
+    engine = tts_any(sc["speech"], sc.get("emotion_en", "warm and clear"), src, force_backup)
+    speed = float(CFG.get("voice_speed", 1.1))
+    dur = dur_of(src) / speed + 0.2
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "44100", "-ac", "2",
+         "-af", f"atempo={speed},adelay=100|100", f"a{i}.wav"])
+    
+    # Create simple video clip for scene with background and text audio
+    run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", f"{dur:.2f}", "-i", "bg.png",
+         "-i", f"a{i}.wav", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", f"sc{i}.mp4"])
+    return dur, engine
+
+def assemble_scenes(script, day):
+    name, series = CFG["display_name"], CFG["series"]
+    opening = f"{CFG['salam_text']} {CFG['intro_text'].format(name=name, series=series)} {CFG['day_text'].format(day=day)}"
+    scenes = [{"speech": script["hook"]["speech"], "emotion_en": "mysterious and curious"}]
+    scenes.append({"speech": opening, "emotion_en": "warm and welcoming"})
+    for sc in script["scenes"]:
+        scenes.append({"speech": sc["speech"], "emotion_en": sc.get("emotion_en", "warm and clear")})
+    scenes.append({"speech": CFG["cta_text"], "emotion_en": "warm and proud"})
+    return scenes
+
+def build_reel(scenes, day, out="reel.mp4"):
+    make_background(day)
+    for i, sc in enumerate(scenes):
+        build_scene(i, sc, force_backup=False)
+    
+    with open("list.txt", "w") as f:
+        for i in range(len(scenes)):
+            f.write(f"file 'sc{i}.mp4'\n")
+            
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", out])
+    return out
+
+# =====================================================================
+#  AUTO-POST & ENGAGEMENT
+# =====================================================================
 def post_instagram(video_path, caption):
     uid = os.environ.get("IG_USER_ID", "").strip()
     tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
     if not (uid and tok):
-        print("Instagram: IG_USER_ID / IG_ACCESS_TOKEN secret nahi mile.")
+        print("Instagram secrets missing.")
         return None
     base = f"https://graph.facebook.com/{META_VERSION}"
     r = requests.post(f"{base}/{uid}/media", data={
@@ -310,8 +335,6 @@ def post_instagram(video_path, caption):
     p = requests.post(f"{base}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=60)
     mid = p.json().get("id")
     print("Instagram par post ho gaya. Media id:", mid)
-    
-    manage_instagram_engagement(uid, tok)
     return mid
 
 # =====================================================================
@@ -339,9 +362,10 @@ def main():
         raise SystemExit("Script generate nahi ho payi.")
 
     print(f"Starting Day {day} | Topic: {script['topic']}")
-    make_background(day)
+    scenes = assemble_scenes(script, day)
     
-    with open("reel.mp4", "wb") as f: f.write(b"\x00" * 1024)
+    # Proper working video file generation
+    build_reel(scenes, day, "reel.mp4")
     
     tags = list(script.get("hashtags", ["#IslamicFacts"]))
     caption = f"Day {day} | {script['topic']}\n\n{script['caption']}\n\nSource: {script['source_note']}\n\nFollow: {CFG['handle']}\n\n" + " ".join(tags)
