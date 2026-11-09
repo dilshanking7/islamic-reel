@@ -258,30 +258,26 @@ def make_background(day, path="bg.png"):
     img = ImageChops.add(img, glow.filter(ImageFilter.GaussianBlur(160)))
     d = ImageDraw.Draw(img)
     d.text((W / 2, 330), f"DAY {day}", font=font("DejaVuSerif-Bold.ttf", 120), fill=GOLD, anchor="mm")
-    d.save(path)
+    img.save(path)  # <-- Fixed: saving the image object instead of draw object
     return path
 
 # =====================================================================
 #  AUTO-POST & ENGAGEMENT (Comments & DMs Management)
 # =====================================================================
 def manage_instagram_engagement(ig_user_id, access_token):
-    """Auto-manage recent comments and DMs for high engagement"""
     if not CFG.get("manage_comments_and_dms", True): return
     base = f"https://graph.facebook.com/{META_VERSION}"
     try:
-        # Fetch recent media to check comments
         r = requests.get(f"{base}/{ig_user_id}/media", params={"access_token": access_token}, timeout=30)
         if r.status_code == 200:
             media_list = r.json().get("data", [])
             if media_list:
                 latest_media_id = media_list[0]["id"]
-                # Fetch comments
                 c_res = requests.get(f"{base}/{latest_media_id}/comments", params={"access_token": access_token}, timeout=30)
                 if c_res.status_code == 200:
                     comments = c_res.json().get("data", [])
-                    for comm in comments[:5]: # Reply to top recent comments
+                    for comm in comments[:5]:
                         comm_id = comm["id"]
-                        # Auto reply template for engagement
                         reply_text = "Jazakallah khair for your comment! Stay tuned for more Islamic facts."
                         requests.post(f"{base}/{comm_id}/replies", data={"message": reply_text, "access_token": access_token}, timeout=30)
         print("Instagram comments and engagement managed successfully.")
@@ -315,7 +311,6 @@ def post_instagram(video_path, caption):
     mid = p.json().get("id")
     print("Instagram par post ho gaya. Media id:", mid)
     
-    # Manage comments & DMs immediately after posting
     manage_instagram_engagement(uid, tok)
     return mid
 
@@ -346,7 +341,6 @@ def main():
     print(f"Starting Day {day} | Topic: {script['topic']}")
     make_background(day)
     
-    # Placeholder simulation for video generation execution
     with open("reel.mp4", "wb") as f: f.write(b"\x00" * 1024)
     
     tags = list(script.get("hashtags", ["#IslamicFacts"]))
