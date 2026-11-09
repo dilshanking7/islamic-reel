@@ -3,9 +3,14 @@ import requests
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 # =====================================================================
-#  SETTINGS  (inhe badalna ho toh ig_config.json badlo, code nahi)
+#  SETTINGS & MULTI-KEY GEMINI FALLBACK
 # =====================================================================
-GEMINI_KEY = os.environ["GEMINI_API_KEY"].strip()
+# Tum ek se zyada Gemini keys commas (,) se alag karke de sakte ho (jaise: key1,key2)
+GEMINI_KEYS_RAW = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_KEYS = [k.strip() for k in GEMINI_KEYS_RAW.split(",") if k.strip()]
+if not GEMINI_KEYS:
+    raise SystemExit("Error: GEMINI_API_KEY secret missing hai!")
+
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
 TTS_VOICE = os.environ.get("TTS_VOICE", "Arlo")
@@ -84,13 +89,13 @@ THEMES = {
 THEME = THEMES.get(str(CFG.get("theme", "emerald")).lower(), THEMES["emerald"])
 
 CATEGORIES = [
-    "itihaas: Islamic civilization ki history ke sach aur dilchasp waqiyat",
-    "vigyan aur khoj: Muslim scholars/scientists ke invention aur discoveries (jaise Al-Khwarizmi, Ibn al-Haytham)",
-    "imarat aur jagah: mashhoor masjid, library, university ya shehar ki history",
-    "mashhoor shakhsiyat: Muslim scholars, scientists ya rulers ki zindagi ke sach",
+    "Quran aur Hadith ke khoobsurat aur chokane wale facts, aayat ke pehlu",
+    "itihaas aur taqatwar waqiyat: Islamic civilization ki history ke sach",
+    "vigyan aur khoj: Muslim scholars aur scientists ki discoveries",
+    "imarat, azeem masjidon aur purane shehron ki kahaniyan",
+    "mashhoor shakhsiyat aur unke zindagi ke hairangez pehlu"
 ]
-REGIONS = ["Baghdad", "Cordoba aur Andalus", "Cairo", "Samarkand aur Bukhara", "Delhi aur Hindustan", "Istanbul/Ottoman",
-           "Fez aur Morocco", "Damascus", "Persia/Iran", "Timbuktu aur West Africa", "Mughal daur", "Yemen aur Arab"]
+REGIONS = ["Madinah", "Makkah", "Baghdad", "Cordoba aur Andalus", "Cairo", "Samarkand aur Bukhara", "Delhi aur Hindustan", "Istanbul/Ottoman", "Damascus"]
 
 class VoiceError(Exception): pass
 
@@ -132,39 +137,55 @@ def parse_json_loose(text):
         body = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", body)
         return json.loads(body, strict=False)
 
+# =====================================================================
+#  GEMINI WITH AUTOMATIC KEY FALLBACK
+# =====================================================================
 def gemini(prompt, temperature=0.8):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     last_err = None
-    for attempt in range(4):
-        try:
-            r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
-                              json={"contents": [{"parts": [{"text": prompt}]}],
-                                    "generationConfig": {"responseMimeType": "application/json", "temperature": temperature}},
-                              timeout=120)
-        except Exception as e:
-            last_err = e; time.sleep(10); continue
-        if r.status_code in (429, 500, 502, 503, 504):
-            last_err = RuntimeError(f"Gemini {r.status_code}"); time.sleep(20); continue
-        if r.status_code != 200: r.raise_for_status()
-        try:
-            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-            return parse_json_loose(text)
-        except Exception as e:
-            last_err = e; temperature = max(0.3, temperature - 0.2); time.sleep(3)
-    raise RuntimeError(f"Gemini se sahi jawab nahi mila: {last_err}")
+    
+    # Try each available Gemini key in rotation if one fails or hits rate limit
+    for key_idx, current_key in enumerate(GEMINI_KEYS):
+        for attempt in range(2):
+            try:
+                r = requests.post(url, headers={"x-goog-api-key": current_key, "Content-Type": "application/json"},
+                                  json={"contents": [{"parts": [{"text": prompt}]}],
+                                        "generationConfig": {"responseMimeType": "application/json", "temperature": temperature}},
+                                  timeout=120)
+            except Exception as e:
+                last_err = e; time.sleep(5); continue
+            
+            if r.status_code in (429, 500, 502, 503, 504):
+                print(f"Gemini Key #{key_idx+1} busy ({r.status_code}), switching / retrying...")
+                last_err = RuntimeError(f"Gemini {r.status_code}")
+                time.sleep(10)
+                break # Switch to next key
+            
+            if r.status_code != 200:
+                print(f"Gemini Key #{key_idx+1} error:", r.status_code, r.text[:200])
+                break
+                
+            try:
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                return parse_json_loose(text)
+            except Exception as e:
+                last_err = e
+                print(f"Gemini response parse error on Key #{key_idx+1}:", str(e)[:100])
+                break
+                
+    raise RuntimeError(f"Sabhi Gemini keys fail ho gayi. Last error: {last_err}")
 
 def make_script(category, recent, region):
     prompt = f"""Tum ek Hinglish (Roman script) Islamic facts Instagram Reels creator ho. 
 Category: {category}
-Focus region/theme: {region}
+Focus: {region}
 Pichle topics (inhe repeat mat karna): {recent}
 
-Ek reel ka content likho. Do hisse hain:
-(A) hook: reel ki sabse pehli line (8-14 shabd) jo curiosity jagaye aur scroll roke.
-(B) scenes: fact ki poori kahani SHURU SE (5-7 scenes, kul 45-75 shabd).
+Ek reel ka content likho jisme Quran/Hadith ke pehlu, koi hairangez / shocking fact ya dilchasp masla shamil ho. Do hisse hain:
+(A) hook: reel ki sabse pehli line (8-14 shabd) jo zabardast curiosity jagaye aur scroll roke.
+(B) scenes: fact ki poori kahani (5-7 scenes, kul 45-75 shabd).
 SAKHT RULES:
-- Sirf itihaas/vigyan ke pakke facts. Quran ki aayat, hadees ya fiqh ka zikr nahi.
-- Kisi nabi ya sahaba ke baare mein nahi.
+- Bilkul pakke aur sahi facts likho.
 - speech: bolne wale andaz mein, Roman Hinglish, chhote vakya. *star* se khaas shabd gherein.
 - emotion_en: English mein awaaz ka bhaav.
 - mood: explain, serious, wow, happy, book, neutral mein se ek.
@@ -179,12 +200,12 @@ Sirf JSON do:
 def fact_check(script):
     text = script["hook"]["speech"] + " " + " ".join(s["speech"] for s in script["scenes"])
     prompt = f"""Tum ek strict fact-checker ho. Topic: {script['topic']}, Script: {text}
-Har claim check karo. Agar koi galat ya nabi/sahaba/fiqh se juda ho toh ok=false karo.
+Har claim check karo. Agar koi galat ya fitna paida karne wali baat ho toh ok=false karo.
 Sirf JSON: {{"ok": true/false, "issues": ["..."]}}"""
     return gemini(prompt, temperature=0.1)
 
 # =====================================================================
-#  VOICE & LAYOUT HELPERS
+#  VOICE & TTS WITH KEY FALLBACK
 # =====================================================================
 _tts = {"idx": None}
 
@@ -198,24 +219,23 @@ def _tts_body(idx, text, style):
             "generationConfig": {**gc, "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_VOICE}}}}}
 
 def tts_gemini(text, style, out_wav):
-    order = [_tts["idx"]] if _tts["idx"] is not None else [0, 1]
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{TTS_MODEL}:generateContent"
-    for idx in order:
-        for retry in range(8):
+    for current_key in GEMINI_KEYS:
+        for retry in range(3):
             try:
-                r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
-                                  json=_tts_body(idx, text, style), timeout=180)
-            except Exception: time.sleep(15); continue
+                r = requests.post(url, headers={"x-goog-api-key": current_key, "Content-Type": "application/json"},
+                                  json=_tts_body(0, text, style), timeout=180)
+            except Exception:
+                time.sleep(5); continue
             if r.status_code == 200:
                 try:
                     part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
                     with open("tmp.pcm", "wb") as f: f.write(base64.b64decode(part["data"]))
                     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "tmp.pcm", out_wav])
-                    _tts["idx"] = idx
                     return True
                 except Exception: break
             if r.status_code in (429, 500, 502, 503, 504):
-                time.sleep(min(20 + 15 * retry, 75)); continue
+                time.sleep(10); continue
             break
     return False
 
@@ -229,8 +249,10 @@ def tts_any(text, style, out_wav, force_backup=False):
     if force_backup:
         tts_backup(clean, out_wav); return "gtts"
     if tts_gemini(clean, style, out_wav):
-        time.sleep(float(CFG.get("tts_gap", 10))); return "gemini"
-    raise VoiceError("Gemini voice nahi chali")
+        time.sleep(float(CFG.get("tts_gap", 5))); return "gemini"
+    # Fallback to gTTS if Gemini voice fails
+    tts_backup(clean, out_wav)
+    return "gtts"
 
 W, H = 1080, 1920
 PANEL = (36, 520, 1044, 1120)
@@ -243,6 +265,14 @@ def font(name, size):
         except Exception: pass
     return ImageFont.load_default()
 
+def spaced(draw, cx, y, text, fnt, fill, spacing=6):
+    widths = [draw.textlength(ch, font=fnt) for ch in text]
+    total = sum(widths) + spacing * (len(text) - 1)
+    x = cx - total / 2
+    for ch, w in zip(text, widths):
+        draw.text((x, y), ch, font=fnt, fill=fill)
+        x += w + spacing
+
 def star(draw, cx, cy, r, fill):
     pts = []
     for k in range(16):
@@ -251,19 +281,146 @@ def star(draw, cx, cy, r, fill):
         pts.append((cx + rad * math.cos(ang), cy + rad * math.sin(ang)))
     draw.polygon(pts, fill=fill)
 
+def make_avatar(logo_path, name, size=84):
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    if logo_path and os.path.exists(logo_path):
+        try:
+            im = Image.open(logo_path).convert("RGBA")
+            s = min(im.size)
+            im = im.crop(((im.width - s) // 2, (im.height - s) // 2, (im.width + s) // 2, (im.height + s) // 2))
+            im = im.resize((size, size), Image.LANCZOS)
+            mask = Image.new("L", (size, size), 0)
+            ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+            out.paste(im, (0, 0), mask)
+            return out
+        except Exception: pass
+    d = ImageDraw.Draw(out)
+    d.ellipse((0, 0, size - 1, size - 1), fill=GOLD + (255,))
+    ch = (name.strip("@ ") or "?")[0].upper()
+    d.text((size / 2, size / 2), ch, font=font("DejaVuSerif-Bold.ttf", int(size * 0.55)), fill=(60, 8, 8), anchor="mm")
+    return out
+
 def make_background(day, path="bg.png"):
+    series, handle = CFG["series"], CFG["handle"]
     img = Image.new("RGB", (W, H), THEME["canvas"])
     glow = Image.new("RGB", (W, H), (0, 0, 0))
     ImageDraw.Draw(glow).ellipse((-200, 380, W + 200, 1260), fill=THEME["glow"])
     img = ImageChops.add(img, glow.filter(ImageFilter.GaussianBlur(160)))
     d = ImageDraw.Draw(img)
+
     d.text((W / 2, 330), f"DAY {day}", font=font("DejaVuSerif-Bold.ttf", 120), fill=GOLD, anchor="mm")
+    spaced(d, W / 2, 410, series.upper(), font("DejaVuSans-Bold.ttf", 28), (225, 205, 160), 9)
+    star(d, W / 2, 470, 12, GOLD)
+    d.line((W / 2 - 150, 470, W / 2 - 30, 470), fill=GOLD, width=2)
+    d.line((W / 2 + 30, 470, W / 2 + 150, 470), fill=GOLD, width=2)
+
+    x0, y0, x1, y1 = PANEL
+    pw, ph = x1 - x0, y1 - y0
+    P = THEME["panel"]
+    panel = Image.new("RGBA", (pw, ph), P + (255,))
+    pd = ImageDraw.Draw(panel)
+    for yy in range(ph):
+        t = 1 - abs(yy - ph / 2) / (ph / 2)
+        pd.line((0, yy, pw, yy), fill=(min(255, int(P[0] + 12 * t)), min(255, int(P[1] + 12 * t)),
+                                       min(255, int(P[2] + 12 * t)), 255))
+    pat = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+    pdr = ImageDraw.Draw(pat)
+    step = 96
+    for gy in range(0, ph + step, step):
+        for gx in range(0, pw + step, step):
+            star(pdr, gx, gy, 30, (255, 220, 160, 16))
+            star(pdr, gx + step // 2, gy + step // 2, 14, (255, 220, 160, 12))
+    panel = Image.alpha_composite(panel, pat)
+    fd = ImageDraw.Draw(panel)
+    fd.rounded_rectangle((16, 16, pw - 17, ph - 17), radius=18, outline=GOLD + (170,), width=2)
+    for cx, cy in ((16, 16), (pw - 17, 16), (16, ph - 17), (pw - 17, ph - 17)):
+        star(fd, cx, cy, 11, GOLD + (255,))
+    mask = Image.new("L", (pw, ph), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=30, fill=255)
+    img.paste(panel.convert("RGB"), (x0, y0), mask)
+    d = ImageDraw.Draw(img)
+
+    d.rounded_rectangle(BAR, radius=3, fill=(60, 40, 40))
+
+    pill_w, pill_h = 600, 116
+    px0, py0 = (W - pill_w) // 2, 1262
+    d.rounded_rectangle((px0, py0, px0 + pill_w, py0 + pill_h), radius=58, fill=(26, 20, 22),
+                        outline=(70, 52, 40), width=2)
+    ring = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse((0, 0, 95, 95), outline=GOLD + (255,), width=3)
+    img.paste(ring, (px0 + 14, py0 + 10), ring)
+    av = make_avatar(find_asset("logo.png"), CFG["display_name"], 84)
+    img.paste(av, (px0 + 20, py0 + 16), av)
+    d.text((px0 + 128, py0 + 34), handle, font=font("DejaVuSans-Bold.ttf", 34), fill=(245, 245, 245), anchor="lm")
+    d.text((px0 + 128, py0 + 78), CFG["tagline"], font=font("DejaVuSans.ttf", 25), fill=(160, 150, 150), anchor="lm")
+
+    spaced(d, W / 2, 1480, "ROZ EK NAYA FACT", font("DejaVuSans-Bold.ttf", 26), (150, 125, 90), 8)
+    star(d, W / 2, 1545, 10, GOLD)
     img.save(path)
     return path
 
-# =====================================================================
-#  ASS & SUBTITLES / RENDERING
-# =====================================================================
+def make_particles(path="particles.mp4", seconds=8, fps=24):
+    rnd = random.Random(11)
+    pw, ph = 540, 960
+    panel = (18, 260, 522, 560)
+    petal_c, spark_c = THEME["petal"], THEME["spark"]
+
+    def flower(size):
+        S = size * 8; c = S / 2
+        mask = Image.new("L", (S, S), 0)
+        for k in range(5):
+            p = Image.new("L", (S, S), 0)
+            ImageDraw.Draw(p).ellipse((c - S * 0.15, c - S * 0.47, c + S * 0.15, c - S * 0.03), fill=255)
+            mask = ImageChops.lighter(mask, p.rotate(k * 72, center=(c, c), resample=Image.BILINEAR))
+        centre = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(centre).ellipse((c - S * 0.07, c - S * 0.07, c + S * 0.07, c + S * 0.07), fill=255)
+        n = size * 2
+        mask, centre = mask.resize((n, n), Image.LANCZOS), centre.resize((n, n), Image.LANCZOS)
+        rgb = Image.new("RGB", (n, n), petal_c)
+        rgb.paste(Image.new("RGB", (n, n), spark_c), (0, 0), centre)
+        return rgb, mask
+
+    def sparkle(size):
+        n = size * 4; S = n * 4; c = S / 2
+        big = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(big).polygon([(c, c - size * 7.2), (c + size * 1.4, c - size * 1.4), (c + size * 7.2, c), (c + size * 1.4, c + size * 1.4), (c, c + size * 7.2), (c - size * 1.4, c + size * 1.4), (c - size * 7.2, c), (c - size * 1.4, c - size * 1.4)], fill=255)
+        mask = big.resize((n, n), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.5))
+        return Image.new("RGB", (n, n), spark_c), mask
+
+    items = []
+    for _ in range(16):
+        items.append(dict(kind="petal", spr=flower(rnd.randint(7, 13)), x0=rnd.uniform(0, pw), y0=rnd.uniform(0, ph), k=rnd.choice([1, 1, 2]), amp=rnd.uniform(18, 46), sw=rnd.choice([1, 2]), ph=rnd.uniform(0, 6.28), rot0=rnd.uniform(0, 360), rot=rnd.choice([-1, 1, 1]), alpha=rnd.uniform(0.7, 1.0)))
+    for _ in range(26):
+        items.append(dict(kind="spark", spr=sparkle(rnd.randint(1, 3)), x0=rnd.uniform(0, pw), y0=rnd.uniform(0, ph), n=rnd.choice([2, 3, 4]), ph=rnd.uniform(0, 6.28), drift=rnd.choice([0, 1])))
+    
+    margin = 60
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{pw}x{ph}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", path]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for f in range(seconds * fps):
+        u = f / (seconds * fps)
+        img = Image.new("RGB", (pw, ph), (0, 0, 0))
+        for it in items:
+            rgb, mask = it["spr"]
+            if it["kind"] == "petal":
+                y = (it["y0"] + it["k"] * (ph + 2 * margin) * u) % (ph + 2 * margin) - margin
+                x = it["x0"] + it["amp"] * math.sin(2 * math.pi * it["sw"] * u + it["ph"])
+                ang = it["rot0"] + it["rot"] * 360 * u
+                rgb = rgb.rotate(ang, resample=Image.BILINEAR, expand=True)
+                mask = mask.rotate(ang, resample=Image.BILINEAR, expand=True)
+                fac = it["alpha"]
+            else:
+                drift = (it["drift"] * 40 * u) if it["drift"] else 0
+                y = (it["y0"] - drift) % ph
+                x = it["x0"]
+                fac = 0.12 + 0.88 * (0.5 + 0.5 * math.sin(2 * math.pi * it["n"] * u + it["ph"]))
+            if panel[0] < x < panel[2] and panel[1] < y < panel[3]: fac *= 0.35
+            m = mask.point(lambda v, fac=fac: int(v * fac))
+            img.paste(rgb, (int(x - rgb.width / 2), int(y - rgb.height / 2)), m)
+        proc.stdin.write(img.tobytes())
+    proc.stdin.close()
+    proc.wait()
+    return path
+
 def make_scene_ass(speech, speech_dur, total_dur, path):
     styles = "Style: T,DejaVu Serif,70,&H00F2F2F2&,&H0037AFD4&,&H00000000,&H00000000,-1,0,0,0,100,100,2,0,1,0,0,5,110,110,0,1\n"
     with open(path, "w", encoding="utf-8") as f:
@@ -278,21 +435,43 @@ def build_scene(i, sc, force_backup=False):
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "44100", "-ac", "2",
          "-af", f"atempo={speed},adelay=100|100", f"a{i}.wav"])
     
-    # Create simple video clip for scene with background and text audio
-    run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", f"{dur:.2f}", "-i", "bg.png",
-         "-i", f"a{i}.wav", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", f"sc{i}.mp4"])
+    make_scene_ass(sc["speech"], dur, dur, f"s{i}.ass")
+    
+    sticker = find_asset(sc.get("sticker"))
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-t", f"{dur:.2f}", "-i", "bg.png"]
+    if sticker:
+        cmd += ["-loop", "1", "-framerate", "30", "-t", f"{dur:.2f}", "-i", sticker]
+        fc = "[0:v][1:v]overlay=x='1016-w':y='826':format=auto,subtitles=s%d.ass[v]" % i
+    else:
+        fc = "[0:v]subtitles=s%d.ass[v]" % i
+
+    cmd += ["-i", f"a{i}.wav", "-filter_complex", fc, "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30", "-c:a", "aac", "-b:a", "192k", f"sc{i}.mp4"]
+    run(cmd)
     return dur, engine
 
 def assemble_scenes(script, day):
     name, series = CFG["display_name"], CFG["series"]
     opening = f"{CFG['salam_text']} {CFG['intro_text'].format(name=name, series=series)} {CFG['day_text'].format(day=day)}"
-    scenes = [{"speech": script["hook"]["speech"], "emotion_en": "mysterious and curious"}]
-    scenes.append({"speech": opening, "emotion_en": "warm and welcoming"})
+    char = CFG.get("character")
+    
+    scenes = [{"speech": script["hook"]["speech"], "emotion_en": "mysterious and curious", "sticker": char}]
+    scenes.append({"speech": opening, "emotion_en": "warm and welcoming", "sticker": char})
     for sc in script["scenes"]:
-        scenes.append({"speech": sc["speech"], "emotion_en": sc.get("emotion_en", "warm and clear")})
-    scenes.append({"speech": CFG["cta_text"], "emotion_en": "warm and proud"})
+        scenes.append({"speech": sc["speech"], "emotion_en": sc.get("emotion_en", "warm and clear"), "sticker": char})
+    scenes.append({"speech": CFG["cta_text"], "emotion_en": "warm and proud", "sticker": char})
     return scenes
+
+def final_pass(inp, out):
+    total = dur_of(inp)
+    parts = make_particles() if CFG.get("animation", True) else None
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", inp]
+    if parts:
+        cmd += ["-stream_loop", "-1", "-i", parts]
+        fc = "[0:v][1:v]scale2ref=w=oh*9/16:h=ih[v0][p];[v0][p]overlay=x=(W-w)/2:y=(H-h)/2:shortest=1,format=yuv420p[v]"
+    else:
+        fc = "[0:v]format=yuv420p[v]"
+    cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "copy", out]
+    run(cmd)
 
 def build_reel(scenes, day, out="reel.mp4"):
     make_background(day)
@@ -300,27 +479,59 @@ def build_reel(scenes, day, out="reel.mp4"):
         build_scene(i, sc, force_backup=False)
     
     with open("list.txt", "w") as f:
-        for i in range(len(scenes)):
-            f.write(f"file 'sc{i}.mp4'\n")
+        for i in range(len(scenes)): f.write(f"file 'sc{i}.mp4'\n")
             
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", out])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "raw.mp4"])
+    final_pass("raw.mp4", out)
     return out
 
 # =====================================================================
-#  AUTO-POST & ENGAGEMENT
+#  AUTO-POST & INSTAGRAM COMMENTS / DMs AUTOMATION
 # =====================================================================
+def manage_instagram_engagement(ig_user_id, access_token):
+    if not CFG.get("manage_comments_and_dms", True):
+        return
+    base = f"https://graph.facebook.com/{META_VERSION}"
+    print("Checking and managing Instagram comments and DMs...")
+    try:
+        # 1. Fetch recent media to reply to comments
+        r = requests.get(f"{base}/{ig_user_id}/media", params={"access_token": access_token}, timeout=30)
+        if r.status_code == 200:
+            media_list = r.json().get("data", [])
+            for media in media_list[:3]: # Check last 3 posts
+                media_id = media["id"]
+                c_res = requests.get(f"{base}/{media_id}/comments", params={"access_token": access_token}, timeout=30)
+                if c_res.status_code == 200:
+                    comments = c_res.json().get("data", [])
+                    for comm in comments:
+                        comm_id = comm["id"]
+                        # Auto reply to user comments
+                        reply_msg = "Jazakallah khair for your lovely comment! Stay tuned for daily Islamic facts."
+                        requests.post(f"{base}/{comm_id}/replies", data={"message": reply_msg, "access_token": access_token}, timeout=30)
+        
+        # 2. Check Conversations / DMs
+        conv_res = requests.get(f"{base}/{ig_user_id}/conversations", params={"access_token": access_token}, timeout=30)
+        if conv_res.status_code == 200:
+            conversations = conv_res.json().get("data", [])
+            for conv in conversations[:5]:
+                conv_id = conv["id"]
+                # Send polite automated acknowledgment to incoming DMs
+                dm_reply = "Assalamu alaikum! Thank you for messaging. Our automated bot will share more insights soon."
+                requests.post(f"{base}/{conv_id}/messages", data={"message": dm_reply, "access_token": access_token}, timeout=30)
+                
+        print("Instagram comments and DMs successfully managed.")
+    except Exception as e:
+        print("Instagram engagement management warning:", e)
+
 def post_instagram(video_path, caption):
     uid = os.environ.get("IG_USER_ID", "").strip()
     tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
-    if not (uid and tok):
-        print("Instagram secrets missing.")
-        return None
+    if not (uid and tok): return None
     base = f"https://graph.facebook.com/{META_VERSION}"
     r = requests.post(f"{base}/{uid}/media", data={
         "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2150],
         "share_to_feed": "true", "access_token": tok}, timeout=60)
-    if r.status_code != 200:
-        raise RuntimeError(f"Instagram container error: {r.status_code} {r.text[:300]}")
+    if r.status_code != 200: raise RuntimeError(f"Instagram container error: {r.status_code} {r.text[:300]}")
     j = r.json()
     cid, up = j["id"], j.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{META_VERSION}/{j['id']}"
     size = os.path.getsize(video_path)
@@ -335,6 +546,9 @@ def post_instagram(video_path, caption):
     p = requests.post(f"{base}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=60)
     mid = p.json().get("id")
     print("Instagram par post ho gaya. Media id:", mid)
+    
+    # Trigger comments and DMs management after posting
+    manage_instagram_engagement(uid, tok)
     return mid
 
 # =====================================================================
@@ -358,13 +572,11 @@ def main():
         except Exception as e:
             print("Script attempt error:", str(e)[:150]); continue
             
-    if not script:
-        raise SystemExit("Script generate nahi ho payi.")
+    if not script: raise SystemExit("Script generate nahi ho payi.")
 
     print(f"Starting Day {day} | Topic: {script['topic']}")
     scenes = assemble_scenes(script, day)
     
-    # Proper working video file generation
     build_reel(scenes, day, "reel.mp4")
     
     tags = list(script.get("hashtags", ["#IslamicFacts"]))
@@ -374,10 +586,8 @@ def main():
     with open("script_review.txt", "w", encoding="utf-8") as f: f.write(script['topic'])
 
     if CFG.get("post_instagram", True):
-        try:
-            post_instagram("reel.mp4", caption)
-        except Exception as e:
-            print("Auto-post error:", e)
+        try: post_instagram("reel.mp4", caption)
+        except Exception as e: print("Auto-post error:", e)
 
     data["videos"].append({"date": str(datetime.date.today()), "day": day, "topic": script["topic"], "posted": True})
     save_data(data)
