@@ -12,5 +12,8 @@
   "sticker_mode": "single",
   "character": "st_explain.png",
   "post_instagram": true,
-  "post_youtube": false
+  "post_youtube": false,
+  "auto_topic_rotation": true,
+  "generate_dynamic_background": true,
+  "manage_comments_and_dms": true
 }
