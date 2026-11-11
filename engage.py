@@ -156,7 +156,8 @@ def handle_comments(st, data, me):
             text = (c.get("text") or "").strip()
             if not text or c["id"] in st["replied_comments"] or c.get("username") == me:
                 continue
-            if any(rp.get("username") == me for rp in (c.get("replies") or {}).get("data", [])):
+         replies_obj = c.get("replies") if isinstance(c.get("replies"), dict) else {}
+         if any(isinstance(rp, dict) and rp.get("username") == me for rp in replies_obj.get("data", [])):
                 st["replied_comments"][c["id"]] = time.time()
                 continue
             try:
@@ -245,7 +246,7 @@ def handle_dms(st, me):
     if not PAGE_ID:
         print("DMs: FB_PAGE_ID secret nahi hai, skip.")
         return
-    convs = gget(f"{PAGE_ID}/conversations", {"platform": "instagram", "fields": "id,updated_time", "limit": 20})
+    convs = gget(f"{IG_ID}/conversations", {"platform": "instagram", "fields": "id,updated_time", "limit": 20})
     if not convs:
         return
     cutoff = now() - datetime.timedelta(hours=23)
