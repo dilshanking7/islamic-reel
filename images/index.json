@@ -50,7 +50,7 @@
    ],
    "desc": "Stylized illustration of an ancient library interior with scrolls and books, no human figures.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-11",
    "last_day": 15
   },
@@ -68,7 +68,7 @@
    ],
    "desc": "Ornate Fatimid palace courtyard architecture with intricate carvings and tiles.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-11",
    "last_day": 15
   },
@@ -104,7 +104,7 @@
    ],
    "desc": "A beautiful Fatimid mosque or madrasa exterior, showcasing charitable foundations.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-11",
    "last_day": 15
   },
@@ -139,6 +139,78 @@
     "harbor"
    ],
    "desc": "Panoramic view of a historical Mediterranean port city at sunset, with ships in the harbor.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/timuridempire-historicalmap-manuscript_1.jpg",
+   "tags": [
+    "timurid empire",
+    "historical map",
+    "manuscript",
+    "art",
+    "empire",
+    "illustrated",
+    "showing",
+    "timurid"
+   ],
+   "desc": "Illustrated manuscript showing a map of the Timurid Empire with Samarkand highlighted, rich with artistic details.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/timuridcourt-palaceinterior-royalarchite_1.jpg",
+   "tags": [
+    "timurid court",
+    "palace interior",
+    "royal architecture",
+    "historical art",
+    "patronage",
+    "depiction",
+    "royal",
+    "court"
+   ],
+   "desc": "Depiction of a royal court in Timurid era, focusing on architectural elements and rich interior design, no people visible.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/calligraphy-manuscript-book_1.jpg",
+   "tags": [
+    "calligraphy",
+    "manuscript",
+    "book",
+    "learning",
+    "scholarship",
+    "intricate",
+    "islamic",
+    "scroll"
+   ],
+   "desc": "Intricate Islamic calligraphy scroll or a beautifully bound ancient book on a wooden stand in a quiet setting.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/timuridart-tilework-geometricpatterns_1.jpg",
+   "tags": [
+    "timurid art",
+    "tilework",
+    "geometric patterns",
+    "floral motifs",
+    "decoration",
+    "close",
+    "richly",
+    "decorated"
+   ],
+   "desc": "Close-up of a richly decorated Timurid tile panel with geometric patterns and floral motifs, representing cultural flourishing.",
    "source": "procedural",
    "uses": 1,
    "created": "2026-11-11",
