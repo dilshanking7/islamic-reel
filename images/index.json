@@ -284,9 +284,9 @@
    ],
    "desc": "An artistic rendering of a bustling ancient Baghdad cityscape with many buildings and activity.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-11",
-   "last_day": 15
+   "last_day": 16
   },
   {
    "file": "images/ancientmanuscript-calligraphy-historicbo_1.jpg",
@@ -338,9 +338,99 @@
    ],
    "desc": "A panoramic aerial view of a historical city, symbolizing the widespread impact of knowledge.",
    "source": "procedural",
+   "uses": 2,
+   "created": "2026-11-11",
+   "last_day": 16
+  },
+  {
+   "file": "images/ancientcity-damascus-citywalls_1.jpg",
+   "tags": [
+    "ancient city",
+    "damascus",
+    "city walls",
+    "green landscape",
+    "ancient",
+    "city",
+    "aerial",
+    "showing"
+   ],
+   "desc": "Ancient city of Damascus from an aerial view, showing old walls and lush greenery.",
+   "source": "procedural",
    "uses": 1,
    "created": "2026-11-11",
-   "last_day": 15
+   "last_day": 16
+  },
+  {
+   "file": "images/caravan-desertcamp-tents_1.jpg",
+   "tags": [
+    "caravan",
+    "desert camp",
+    "tents",
+    "goods",
+    "illustration",
+    "bustling",
+    "preparation",
+    "many"
+   ],
+   "desc": "Illustration of a bustling caravan preparation scene, with many tents and goods, no people.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 16
+  },
+  {
+   "file": "images/desertroad-journey-landscape_1.jpg",
+   "tags": [
+    "desert road",
+    "journey",
+    "landscape",
+    "ancient route",
+    "long",
+    "winding",
+    "desert",
+    "road"
+   ],
+   "desc": "A long, winding desert road, stretching into the distance under a vast sky.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 16
+  },
+  {
+   "file": "images/ancientwell-desert-watersource_1.jpg",
+   "tags": [
+    "ancient well",
+    "desert",
+    "water source",
+    "infrastructure",
+    "well",
+    "preserved",
+    "ancient",
+    "water"
+   ],
+   "desc": "A well-preserved ancient water well structure in a barren desert setting.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 16
+  },
+  {
+   "file": "images/historicalmap-hajjroutes-ancientgeograph_1.jpg",
+   "tags": [
+    "historical map",
+    "hajj routes",
+    "ancient geography",
+    "trade connections",
+    "historical",
+    "showing",
+    "major",
+    "hajj"
+   ],
+   "desc": "A historical map showing major Hajj routes converging towards Mecca, with Damascus highlighted.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 16
   }
  ]
 }
