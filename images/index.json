@@ -1,0 +1,148 @@
+{
+ "items": [
+  {
+   "file": "images/manuscript-fatimid-geometricpatterns_1.jpg",
+   "tags": [
+    "manuscript",
+    "fatimid",
+    "geometric patterns",
+    "historical",
+    "ancient",
+    "ornate",
+    "cover",
+    "geometric"
+   ],
+   "desc": "An ancient, ornate Fatimid era manuscript cover with geometric patterns, no text visible.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/map-caliphate-mediterranean_1.jpg",
+   "tags": [
+    "map",
+    "caliphate",
+    "mediterranean",
+    "historical",
+    "showing",
+    "extent",
+    "fatimid",
+    "peak"
+   ],
+   "desc": "Historical map showing the extent of the Fatimid Caliphate at its peak, including the Mediterranean Sea.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/library-scrolls-books_1.jpg",
+   "tags": [
+    "library",
+    "scrolls",
+    "books",
+    "knowledge",
+    "stylized",
+    "illustration",
+    "ancient",
+    "interior"
+   ],
+   "desc": "Stylized illustration of an ancient library interior with scrolls and books, no human figures.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/palace-courtyard-fatimid_1.jpg",
+   "tags": [
+    "palace",
+    "courtyard",
+    "fatimid",
+    "architecture",
+    "ornate",
+    "intricate",
+    "carvings",
+    "tiles"
+   ],
+   "desc": "Ornate Fatimid palace courtyard architecture with intricate carvings and tiles.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/desk-scholarly-quill_1.jpg",
+   "tags": [
+    "desk",
+    "scholarly",
+    "quill",
+    "scrolls",
+    "research",
+    "ancient",
+    "inkwell",
+    "open"
+   ],
+   "desc": "An ancient scholarly desk with inkwell, quill, and open scrolls, bathed in soft light.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/mosque-madrasa-fatimid_1.jpg",
+   "tags": [
+    "mosque",
+    "madrasa",
+    "fatimid",
+    "architecture",
+    "charitable",
+    "beautiful",
+    "exterior",
+    "showcasing"
+   ],
+   "desc": "A beautiful Fatimid mosque or madrasa exterior, showcasing charitable foundations.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/market-city-ancient_1.jpg",
+   "tags": [
+    "market",
+    "city",
+    "ancient",
+    "society",
+    "historical",
+    "square",
+    "bustling",
+    "activity"
+   ],
+   "desc": "An ancient market square bustling with activity, showing societal life and prosperity.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/mediterranean-port-city_1.jpg",
+   "tags": [
+    "mediterranean",
+    "port",
+    "city",
+    "sunset",
+    "historical",
+    "panoramic",
+    "ships",
+    "harbor"
+   ],
+   "desc": "Panoramic view of a historical Mediterranean port city at sunset, with ships in the harbor.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  }
+ ]
+}
