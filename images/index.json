@@ -215,6 +215,132 @@
    "uses": 1,
    "created": "2026-11-11",
    "last_day": 15
+  },
+  {
+   "file": "images/ancientmap-traderoutes-baghdad_1.jpg",
+   "tags": [
+    "ancient map",
+    "trade routes",
+    "baghdad",
+    "historical cartography",
+    "ancient",
+    "intricately",
+    "drawn",
+    "showing"
+   ],
+   "desc": "An ancient, intricately drawn map showing trade routes converging on a city resembling Baghdad.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/silkroad-ancienttrade-samarkand_1.jpg",
+   "tags": [
+    "silk road",
+    "ancient trade",
+    "samarkand",
+    "cultural exchange",
+    "stylized",
+    "showing",
+    "silk",
+    "road"
+   ],
+   "desc": "A stylized map showing the Silk Road from China to Samarkand, highlighting cultural exchange.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/papermill-ancienttechnology-workshop_1.jpg",
+   "tags": [
+    "paper mill",
+    "ancient technology",
+    "workshop",
+    "industrial process",
+    "historical",
+    "depiction",
+    "diagram",
+    "early"
+   ],
+   "desc": "A historical depiction or diagram of an early paper-making workshop with equipment.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/baghdadcity-ancientarchitecture-urbanlan_1.jpg",
+   "tags": [
+    "baghdad city",
+    "ancient architecture",
+    "urban landscape",
+    "historical city",
+    "artistic",
+    "rendering",
+    "bustling",
+    "ancient"
+   ],
+   "desc": "An artistic rendering of a bustling ancient Baghdad cityscape with many buildings and activity.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/ancientmanuscript-calligraphy-historicbo_1.jpg",
+   "tags": [
+    "ancient manuscript",
+    "calligraphy",
+    "historic book",
+    "parchment",
+    "close",
+    "ancient",
+    "beautifully",
+    "preserved"
+   ],
+   "desc": "A close-up shot of an ancient, beautifully preserved handwritten Islamic manuscript page.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/ancientlibrary-bookshelves-knowledgecent_1.jpg",
+   "tags": [
+    "ancient library",
+    "bookshelves",
+    "knowledge center",
+    "historical interior",
+    "interior",
+    "library",
+    "tall",
+    "shelves"
+   ],
+   "desc": "Interior view of an old library with tall shelves filled with ancient books and scrolls.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
+  },
+  {
+   "file": "images/ancientcity-historicallandscape-urbanvis_1.jpg",
+   "tags": [
+    "ancient city",
+    "historical landscape",
+    "urban vista",
+    "heritage site",
+    "panoramic",
+    "aerial",
+    "historical",
+    "city"
+   ],
+   "desc": "A panoramic aerial view of a historical city, symbolizing the widespread impact of knowledge.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-11",
+   "last_day": 15
   }
  ]
 }

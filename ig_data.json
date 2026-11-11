@@ -110,6 +110,28 @@
       "day": 14,
       "topic": "Baghdad ki *Tigris River* aur *Ilm* ka *Nuqsan*",
       "posted": true
+    },
+    {
+      "date": "2026-11-11",
+      "day": 15,
+      "topic": "Baghdad ke Kaghaz ke Karkhane aur Ilm ka Phailna",
+      "category": "duniya bhar mein Islamic virasat: Africa, Asia aur Europe ki mashhoor jagahein aur parampara",
+      "region": "Baghdad",
+      "theme": "emerald",
+      "pattern": "diamonds",
+      "hook": "Baghdad mein bani ek *chhoti* cheez ne ilm ka *toofan* laaya!",
+      "source_note": "Historians like Jonathan Lyons (The House of Wisdom) and Michael Hamilton Morgan (Lost History) widely document Baghdad's role in paper production.",
+      "facts": "China se paper banane ki takneek aayi... Samarkand mein musalmanon ne sikhi. Phir 8th sadi ke aakhir mein... ye khaas hunar Baghdad pahuncha. Baghdad jald hi kaghaz banane ka sabse bada markaz ban gaya. Isse kitaabein banana sasta aur aasaan ho gaya. Ilm aur dastavezon ka phailav tez hua... jaise Bayt al-Hikma ko laabh mila. Baghdad ke kaghaz ne sach mein duniya bhar mein ilm ka daur shuru kiya!",
+      "images": [
+        "ancientmap-traderoutes-baghdad_1.jpg (procedural)",
+        "silkroad-ancienttrade-samarkand_1.jpg (procedural)",
+        "papermill-ancienttechnology-workshop_1.jpg (procedural)",
+        "baghdadcity-ancientarchitecture-urbanlan_1.jpg (procedural)",
+        "ancientmanuscript-calligraphy-historicbo_1.jpg (procedural)",
+        "ancientlibrary-bookshelves-knowledgecent_1.jpg (procedural)",
+        "ancientcity-historicallandscape-urbanvis_1.jpg (procedural)"
+      ],
+      "posted": {}
     }
   ]
 }
