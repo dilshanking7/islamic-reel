@@ -5,7 +5,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhan
 # =====================================================================
 #  SETTINGS  (inhe badalna ho toh ig_config.json badlo, code nahi)
 # =====================================================================
-GEMINI_KEY = os.environ["GEMINI_API_KEY"].strip()
+GEMINI_KEYS = [k.strip() for k in [os.environ.get("GEMINI_API_KEY", ""), os.environ.get("GEMINI_API_KEY2", "")] if k.strip()]
+GEMINI_KEY = GEMINI_KEYS[0]
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
 TTS_VOICE = os.environ.get("TTS_VOICE", "Arlo")
@@ -188,8 +189,9 @@ def gemini(prompt, temperature=0.8):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     last_err = None
     for attempt in range(4):
+        cur_key = GEMINI_KEYS[attempt % len(GEMINI_KEYS)]
         try:
-            r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
+            r = requests.post(url, headers={"x-goog-api-key": cur_key, "Content-Type": "application/json"},
                               json={"contents": [{"parts": [{"text": prompt}]}],
                                     "generationConfig": {"responseMimeType": "application/json",
                                                          "temperature": temperature}}, timeout=120)
@@ -398,8 +400,9 @@ def tts_gemini(text, style, out_wav):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{TTS_MODEL}:generateContent"
     for idx in order:
         for retry in range(8):
+            cur_key = GEMINI_KEYS[retry % len(GEMINI_KEYS)]
             try:
-                r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
+                r = requests.post(url, headers={"x-goog-api-key": cur_key, "Content-Type": "application/json"},
                                   json=_tts_body(idx, text, style), timeout=180)
             except Exception as e:
                 print("TTS network error:", str(e)[:120])
