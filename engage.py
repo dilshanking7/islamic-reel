@@ -144,11 +144,15 @@ def handle_comments(st, data, me):
     cutoff = now() - datetime.timedelta(hours=int(E["comment_max_age_hours"]))
     items = []
     for m in media.get("data", []):
+        if not isinstance(m, dict):
+            continue
         cj = gget(f"{m['id']}/comments", {"fields": "id,text,username,timestamp,replies{id,username}", "limit": 50})
         if not cj:
             continue
         vid = by_media.get(m["id"], {})
         for c in cj.get("data", []):
+            if not isinstance(c, dict):
+                continue
             text = (c.get("text") or "").strip()
             if not text or c["id"] in st["replied_comments"] or c.get("username") == me:
                 continue
