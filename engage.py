@@ -137,6 +137,9 @@ def handle_comments(st, data, me):
     media = gget(f"{IG_ID}/media", {"fields": "id,caption,timestamp,permalink", "limit": 8})
     if not media:
         return
+    if not isinstance(data, dict):
+        data = {}
+    by_media = {(v.get("posted") or {}).get("instagram"): v for v in data.get("videos", []) if isinstance(v, dict)}
     by_media = {(v.get("posted") or {}).get("instagram"): v for v in data.get("videos", []) if isinstance(v, dict)}
     cutoff = now() - datetime.timedelta(hours=int(E["comment_max_age_hours"]))
     items = []
