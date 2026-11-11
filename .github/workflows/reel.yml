@@ -2,8 +2,8 @@ name: Daily Islamic Reel
 
 on:
   schedule:
-    - cron: "30 1 * * *"     # roz subah 7:00 baje (India time)
-  workflow_dispatch:          # manual test ke liye
+    - cron: "30 13 * * *"    # roz shaam 7:00 baje (India time)
+  workflow_dispatch:          # manual run ke liye
 
 permissions:
   contents: write
@@ -32,8 +32,10 @@ jobs:
       - name: Make reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
           TTS_VOICE: Arlo
         run: python ig_bot.py
@@ -50,10 +52,11 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-      - name: Save ig_data.json
+      - name: Save data and image library
+        if: always()
         run: |
           git config user.name "reel-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add ig_data.json
-          git commit -m "update ig data" || echo "nothing to commit"
+          git add -A ig_data.json images
+          git commit -m "update data and images" || echo "nothing to commit"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break || sleep 6; done
