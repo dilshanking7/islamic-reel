@@ -156,8 +156,8 @@ def handle_comments(st, data, me):
             text = (c.get("text") or "").strip()
             if not text or c["id"] in st["replied_comments"] or c.get("username") == me:
                 continue
-         replies_obj = c.get("replies") if isinstance(c.get("replies"), dict) else {}
-         if any(isinstance(rp, dict) and rp.get("username") == me for rp in replies_obj.get("data", [])):
+            replies_obj = c.get("replies") if isinstance(c.get("replies"), dict) else {}
+            if any(isinstance(rp, dict) and rp.get("username") == me for rp in replies_obj.get("data", [])):
                 st["replied_comments"][c["id"]] = time.time()
                 continue
             try:
