@@ -4,16 +4,18 @@
   "series": "Islamic Facts",
   "tagline": "Roz ek naya Islamic fact",
   "start_day": 1,
-  "theme": "emerald",
+  "theme": "random",
   "animation": true,
   "music_volume": 0.09,
   "voice_speed": 1.1,
   "voice_backup": "skip",
   "sticker_mode": "single",
   "character": "st_explain.png",
+  "scene_images": true,
+  "gemini_image": false,
+  "image_library_max": 300,
   "post_instagram": true,
-  "post_youtube": false,
-  "auto_topic_rotation": true,
-  "generate_dynamic_background": true,
-  "manage_comments_and_dms": true
+  "post_story": true,
+  "instagram_ai_label": true,
+  "post_youtube": false
 }
