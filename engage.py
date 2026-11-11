@@ -24,7 +24,7 @@ DEFAULT_ENGAGE = {
     "max_per_day": 40,                # comments + DMs milakar roz ki limit (spam se bachne ke liye)
     "reply_delay_s": 25,
     "comment_max_age_hours": 72,
-    "disclose_ai": True,
+    "disclose_ai": False,
 }
 E = dict(DEFAULT_ENGAGE)
 E.update(ig_bot.CFG.get("engage", {}))
@@ -137,7 +137,7 @@ def handle_comments(st, data, me):
     media = gget(f"{IG_ID}/media", {"fields": "id,caption,timestamp,permalink", "limit": 8})
     if not media:
         return
-    by_media = {(v.get("posted") or {}).get("instagram"): v for v in data.get("videos", [])}
+    by_media = {(v.get("posted") or {}).get("instagram"): v for v in data.get("videos", []) if isinstance(v, dict)}
     cutoff = now() - datetime.timedelta(hours=int(E["comment_max_age_hours"]))
     items = []
     for m in media.get("data", []):
@@ -216,18 +216,22 @@ def handle_comments(st, data, me):
 #  DMs  (sirf unhe jawab jinhone khud message kiya, 24 ghante ke andar)
 # --------------------------------------------------------------------
 def dm_reply(history, first_time):
-    prompt = f"""Tum Instagram page "{ig_bot.CFG['handle']}" ({ig_bot.CFG['series']}: Islamic itihaas/vigyan/sanskriti ke facts) ke DM assistant ho.
-Baatcheet (purani se nayi, JSON): {json.dumps(history, ensure_ascii=False)}
-Aakhri message ka jawab likho: Hinglish (Roman), vinamr, chhota (300 character tak), 1 emoji se zyada nahi.
-Rules:
-- Sirf is page ke topics (itihaas, vigyan, imarat, sanskriti) par madad karo. Naya fact poochhe toh ek chhota, pakka fact do ya reels dekhne ko kaho. Pakka na ho toh saaf kaho.
-- Fatwa/masla/halal-haram/ibadat ka hukm: "Main sirf itihaas aur vigyan ke facts share karta hoon. Dini masle ke liye kisi bharosemand alim se poochhein."
-- Rajneeti, bahas, firqebaazi, gaali, spam, paise/link maangna: action "ignore".
-- Koi dukhi ya museebat mein lage: pyar se baat karo, kisi apne ya apne shehar ki helpline se baat karne ko kaho, action "flag".
-- Apne aap ko insaan mat batana. Link ya number mat bhejo.
-Sirf JSON: {{"action": "reply|ignore|flag", "reply": "..."}}"""
-    res = ig_bot.gemini(prompt, temperature=0.5)
-    return res.get("action", "ignore"), clean_reply(res.get("reply", ""), 320)
+    prompt = f"""Tum Dilshan Ansari ho, Instagram page "{ig_bot.CFG['handle']}" ke owner.
+Tum ek friendly, desi aur apnapan bhare andaaz mein Hinglish (Roman Hindi/English mix) mein baat karte ho (jaise 'haan bhai', 'shukriya dost', 'bilkul', 'kya haal hai').
+Pichli baatcheet (purani se nayi, JSON): {json.dumps(history, ensure_ascii=False)}
+
+Kaam:
+1. Pichli baatcheet (history) ko dhyan se padho aur user ke baat karne ke tarike aur mood se seekho taaki tumhara jawab har baar aur natural aur behtar ho.
+2. User ne jo bhi aakhri message bheja hai (chahe salam/hi ho, haal-chaal ho, tareef ho, koi general sawaal ho, ya reels ke baare mein ho), uska bilkul natural insaan ki tarah chhota aur friendly jawab do (250 character tak, zyada se zyada 1-2 emoji).
+3. Rules:
+   - Kabhi robot jaisa ya formal mat bano, aur apne aap ko AI mat batao.
+   - Agar koi fatwa/halal-haram/ibadat ka sakht dini masla poochhe toh pyar se kaho: "Bhai main toh bas historical aur general facts share karta hoon, is masle ke liye kisi bharosemand alim se poochh lena."
+   - Agar koi gaali de, spam link bheje, ya paise maange toh action "ignore" rakho.
+   - Agar koi bahut dukhi ya pareshan lage toh dil se himmat do aur kisi apne se baat karne ko kaho (action "flag").
+
+Sirf JSON mein jawab do: {{"action": "reply|ignore|flag", "reply": "..."}}"""
+    res = ig_bot.gemini(prompt, temperature=0.7)
+    return res.get("action", "ignore"), clean_reply(res.get("reply", ""), 300)
 
 
 def handle_dms(st, me):
