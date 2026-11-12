@@ -14,8 +14,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install ffmpeg and python libs
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install requests
 
       - name: Run IG upload diagnostic
         env:
