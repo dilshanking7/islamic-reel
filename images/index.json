@@ -194,9 +194,9 @@
    ],
    "desc": "Intricate Islamic calligraphy scroll or a beautifully bound ancient book on a wooden stand in a quiet setting.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-11",
-   "last_day": 7
+   "last_day": 1
   },
   {
    "file": "images/timuridart-tilework-geometricpatterns_1.jpg",
@@ -539,6 +539,113 @@
    "uses": 1,
    "created": "2026-11-12",
    "last_day": 7
+  },
+  {
+   "file": "images/street-old-city_1.jpg",
+   "tags": [
+    "street",
+    "old",
+    "city",
+    "houses",
+    "peaceful",
+    "neighborhood",
+    "empty"
+   ],
+   "desc": "Old, peaceful neighborhood street in a historical city, empty, with traditional houses.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/light-arch-window_1.jpg",
+   "tags": [
+    "light",
+    "arch",
+    "window",
+    "courtyard",
+    "soft",
+    "filtering",
+    "through",
+    "arched"
+   ],
+   "desc": "Soft light filtering through an arched window onto a quiet courtyard, empty.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/wall-stone-vines_1.jpg",
+   "tags": [
+    "wall",
+    "stone",
+    "vines",
+    "weathered",
+    "climbing",
+    "green",
+    "symbolizing",
+    "history"
+   ],
+   "desc": "An ancient, weathered stone wall with climbing green vines, symbolizing history.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/garden-flowers-courtyard_1.jpg",
+   "tags": [
+    "garden",
+    "flowers",
+    "courtyard",
+    "green",
+    "small",
+    "blooming",
+    "inside",
+    "quiet"
+   ],
+   "desc": "A small, blooming garden inside a quiet, traditional courtyard, no people.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/bench-wood-tree_1.jpg",
+   "tags": [
+    "bench",
+    "wood",
+    "tree",
+    "quiet",
+    "simple",
+    "empty",
+    "wooden",
+    "under"
+   ],
+   "desc": "A simple, empty wooden bench under a large tree in a serene, park-like setting.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/mosaic-tiles-pattern_1.jpg",
+   "tags": [
+    "mosaic",
+    "tiles",
+    "pattern",
+    "art",
+    "floor",
+    "wall",
+    "geometric",
+    "unity"
+   ],
+   "desc": "Intricate mosaic tiles on a floor or wall, depicting geometric unity and beauty, empty.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
   }
  ]
 }

@@ -1,1 +1,28 @@
-{}
+{
+  "videos": [
+    {
+      "date": "2026-11-12",
+      "day": 1,
+      "topic": "Padosi ke Haqooq",
+      "category": "akhlaq aur adab: sabr, shukr, maafi, sach, padosi aur walidain ke haqooq par seekh dene wali baatein",
+      "region": "Baghdad",
+      "theme": "teal",
+      "pattern": "dots",
+      "hook": "Kya aap jaante hain, aapke padosi ka aap par kitna *bada haq* hai?",
+      "source_note": "Sahih Bukhari aur Sahih Muslim ki mashhoor ahadees.",
+      "notes": "- Padosi ke huqooq Islam mein bahut *ahmiyat* rakhte hain.\n- Nabi Kareem (s.a.w.) ne Jibrael (a.s.) ki takeed par hairani zahir ki.\n- Ismein padosi ko *takleef* na dena, uska khayal rakhna shamil hai.\n- Uski *khushi* aur gham mein shamil hona bhi zaruri hai.\n- Ek achha padosi hona *imaan* ki alamat hai.\nSource: Sahih Bukhari (Hadees: 6014), Sahih Muslim (Hadees: 2624)",
+      "check_issues": [],
+      "facts": "Nabi Kareem sallallahu alaihi wasallam ne padosi ke huqooq par bahut zor diya hai. Yahan tak ki Jibrael (Alaihis Salam) unhe padosi ke baare mein itni takeed karte rahe... ...ki Nabi Kareem ko laga shayad padosi ko waris bana diya jayega! Padosi ko takleef na dena, uski khushiyon mein shareek hona... ...aur uski zarurat mein kaam aana, sab ismein shamil hai. Yeh Islam ki khoobsurat taleem hai, jo hamare samaj ko jodti hai.",
+      "images": [
+        "street-old-city_1.jpg (procedural)",
+        "calligraphy-manuscript-book_1.jpg (library)",
+        "light-arch-window_1.jpg (procedural)",
+        "wall-stone-vines_1.jpg (procedural)",
+        "garden-flowers-courtyard_1.jpg (procedural)",
+        "bench-wood-tree_1.jpg (procedural)",
+        "mosaic-tiles-pattern_1.jpg (procedural)"
+      ],
+      "posted": {}
+    }
+  ]
+}
