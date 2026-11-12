@@ -22,10 +22,10 @@ def rotate_key():
         print(f"Gemini key #{_keyi['i'] % len(GEMINI_KEYS) + 1} par switch kiya (limit/quota).")
         return True
     return False
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
 TTS_VOICE = os.environ.get("TTS_VOICE", "Arlo")
-IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-3.8-flash-image")
+IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-2.5-flash-image")
 PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
 META_VERSION = os.environ.get("META_API_VERSION", "v25.0")
 META_BASE = f"https://graph.facebook.com/{META_VERSION}"
