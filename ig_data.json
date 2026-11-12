@@ -156,7 +156,36 @@
       "posted": {
         "instagram": "18376082479209800",
         "story": "17917327641538357"
+      },
+      "metrics": {
+        "likes": 2,
+        "comments": 2,
+        "updated": "2026-11-12"
       }
+    },
+    {
+      "date": "2026-11-12",
+      "day": 7,
+      "topic": "Ottoman Empire ke Parindon ke Ghar: Ek Anokhi Misaal",
+      "category": "itihaas: Islamic civilization ke dilchasp aur kam sune waqiyat",
+      "region": "Istanbul/Ottoman",
+      "theme": "brown",
+      "pattern": "waves",
+      "hook": "Kya aap jaante hain *Ottoman Empire* mein parindon ke liye kya tha?",
+      "source_note": "Godfrey Goodwin: A History of Ottoman Architecture",
+      "notes": "- Ottoman Empire mein parindon aur janwaron ki dekhbhal ka khaas riwaj tha.\n- Unke liye alag se 'kuş evleri' (birdhouses) banaye jaate the.\n- Ye ghar masjido, bridge aur gharon ki deewaron mein bante the, jaise chote *miniature palace*.\n- In mein parinde reh sakte the aur khana kha sakte the, jo unki zaroorat poori karta tha.\n- Ye *Islamic taleemat* ki rehmat aur ihsan ka ek khoobsurat izhaar tha.\nSource: Godfrey Goodwin: A History of Ottoman Architecture",
+      "check_issues": [],
+      "facts": "Islam mein rehmat aur ihsan ka bahut zikr hai. Ye sirf insano tak nahi, balki janwaron par bhi lagu hota tha. Ottoman Empire ke logon ne is taleem ko amal mein laya. Unhone masjido aur gharon par khoobsurat chote ghar banaye. Ye parindon ke liye the, jahan wo reh saken aur khana kha saken. Ye insaniyat aur rehmat ki ek dilchasp misaal hai.",
+      "images": [
+        "birdhouse-ottomanarchitecture-stonecarvi_1.jpg (procedural)",
+        "calligraphy-manuscript-book_1.jpg (library)",
+        "garden-birds-nature_1.jpg (procedural)",
+        "istanbul-ottomancity-minarets_1.jpg (procedural)",
+        "kuevi-mosquewall-intricatedetails_1.jpg (procedural)",
+        "birdfeeder-historicalbuilding-architectu_1.jpg (procedural)",
+        "sunlight-archway-historicalwall_1.jpg (procedural)"
+      ],
+      "posted": {}
     }
   ]
 }
