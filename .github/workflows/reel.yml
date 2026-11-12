@@ -1,9 +1,9 @@
-name: Daily Islamic Reel
+name: Engage (comments and DMs)
 
 on:
   schedule:
-    - cron: "30 13 * * *"    # roz shaam 7:00 baje (India time)
-  workflow_dispatch:          # manual run ke liye
+    - cron: "15 */2 * * *"   # har 2 ghante mein
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,9 +13,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  make-reel:
+  engage:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -23,41 +23,23 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install ffmpeg and fonts
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
-
       - name: Install Python libraries
-        run: pip install -r requirements.txt
+        run: pip install requests Pillow
 
-      - name: Make reel
+      - name: Reply to comments and DMs
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          YT_TOKEN: ${{ secrets.YT_TOKEN }}
-          TTS_VOICE: Arlo
-        run: python ig_bot.py
+        run: python engage.py
 
-      - name: Save reel and files
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: reel-${{ github.run_number }}
-          path: |
-            reel.mp4
-            caption.txt
-            script_review.txt
-          retention-days: 14
-          if-no-files-found: ignore
-
-      - name: Save data and image library
+      - name: Save state
         if: always()
         run: |
           git config user.name "reel-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A ig_data.json images
-          git commit -m "update data and images" || echo "nothing to commit"
+          git add engage_state.json
+          git commit -m "update engage state" || echo "nothing to commit"
           for i in 1 2 3; do git pull --rebase --autostash && git push && break || sleep 6; done
