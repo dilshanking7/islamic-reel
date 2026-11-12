@@ -3,10 +3,12 @@
  "dm_seen": [],
  "dm_users": {},
  "daily": {
-  "date": "2026-11-11",
+  "date": "2026-11-12",
   "comments": 0,
   "dms": 0,
   "private": 0
  },
- "flagged": []
+ "flagged": [],
+ "pending": {},
+ "delivered": {}
 }
