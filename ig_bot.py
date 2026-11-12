@@ -275,22 +275,31 @@ def score_of(m):
                  + 40 * (m.get("shares") or 0) + 40 * (m.get("saved") or 0))
 
 
+_ins = {"blocked": False}
+
+
 def fetch_metrics(mid, tok):
     out = {}
-    for metrics in ("views,reach,likes,comments,shares,saved,total_interactions", "reach,likes,comments,shares,saved"):
-        try:
-            r = requests.get(f"{META_BASE}/{mid}/insights", params={"metric": metrics, "access_token": tok}, timeout=60)
-        except Exception as e:
-            print("Insights network error:", str(e)[:100])
-            return out
-        if r.status_code == 200:
-            for it in r.json().get("data", []):
-                vals = it.get("values")
-                v = vals[0].get("value") if vals else (it.get("total_value") or {}).get("value")
-                if isinstance(v, (int, float)):
-                    out[it["name"]] = v
-            break
-        print("Insights nahi mile:", r.status_code, r.text[:160])
+    if not _ins["blocked"]:
+        for metrics in ("views,reach,likes,comments,shares,saved,total_interactions", "reach,likes,comments,shares,saved"):
+            try:
+                r = requests.get(f"{META_BASE}/{mid}/insights", params={"metric": metrics, "access_token": tok}, timeout=60)
+            except Exception as e:
+                print("Insights network error:", str(e)[:100])
+                break
+            if r.status_code == 200:
+                for it in r.json().get("data", []):
+                    vals = it.get("values")
+                    v = vals[0].get("value") if vals else (it.get("total_value") or {}).get("value")
+                    if isinstance(v, (int, float)):
+                        out[it["name"]] = v
+                break
+            if re.search(r"code[\"']?\s*:\s*(10|200)\b", r.text):
+                _ins["blocked"] = True
+                print("Views/reach ka data nahi mil sakta (instagram_manage_insights permission nahi). "
+                      "Abhi sirf likes/comments se seekhega. Ye normal hai, video par asar nahi.")
+                break
+            print("Insights nahi mile:", r.status_code, r.text[:160])
     if not out:
         try:
             r = requests.get(f"{META_BASE}/{mid}", params={"fields": "like_count,comments_count", "access_token": tok},
@@ -405,7 +414,7 @@ Rules:
 - pause_after: 0.1 se 0.35 second.
 - image_query: us scene ko dikhane wali tasveer ka English description (8-15 shabd). SIRF bejaan cheezein: imarat, kitaab, manuscript, instrument, naksha, registan, bagh, aasman, tiles, noor/roshni, dastarkhwan, shehar ka drishya.
   Insaan, chehra, Nabi/sahaba ki tasveer, likha hua text/akshar bilkul NAHI. Har scene ki image alag aur bol se mel khati ho.
-- image_tags: 3-5 chhote English keywords (jaise "lantern", "dates", "mosque", "tiles").
+- image_tags: 3-5 simple English shabd, har tag ek alag chhota shabd (jaise "lantern", "dates", "mosque", "tiles"). Shabd jodna mat (galat: "ottomanarchitecture").
 
 Sirf JSON do:
 {{"topic": "...", "caption": "Instagram caption, 2-3 line Hinglish", "hashtags": ["#IslamicFacts", "..."],
@@ -555,11 +564,17 @@ def save_lib(lib):
         json.dump(lib, f, ensure_ascii=False, indent=1)
 
 
+STOP = {"with", "from", "that", "this", "view", "image", "photo", "shot", "wide", "scene", "intricate", "details", "detail",
+        "historical", "ancient", "beautiful", "traditional", "showing", "featuring", "depicting", "illustration"}
+
+
 def clean_tags(tags, query=""):
+    """Gemini kabhi 'ottomanarchitecture' jaise jude hue tags deta hai. Unhe hata kar query ke asli shabd lete hain."""
     out = []
-    for t in list(tags or []) + re.findall(r"[a-zA-Z]{4,}", query or ""):
-        t = str(t).lower().strip()
-        if t and t not in out and t not in {"with", "from", "that", "this", "view", "image", "photo", "shot", "wide", "scene"}:
+    pool = [str(t).lower().strip() for t in (tags or [])] + re.findall(r"[a-zA-Z]{4,}", (query or "").lower())
+    for t in pool:
+        t = re.sub(r"[^a-z]", "", t)
+        if 3 <= len(t) <= 13 and t not in out and t not in STOP:
             out.append(t)
     return out[:8]
 
@@ -638,23 +653,38 @@ def gen_gemini_image(query, path):
     return None
 
 
+_pix = {"warned": False}
+GENERIC_QUERIES = ["islamic architecture", "mosque", "old manuscript", "arabic lantern", "desert sunset", "islamic pattern"]
+
+
 def fetch_pixabay(query, tags, path, lib):
     if not PIXABAY_KEY:
+        if not _pix["warned"]:
+            _pix["warned"] = True
+            print("PIXABAY_API_KEY nahi mili (secret khali ya galat naam). Isliye images khud banai art se aayengi.")
         return None, None
     have = {it.get("pixabay_id") for it in lib["items"] if it.get("pixabay_id")}
-    words = tags[:3] or re.findall(r"[a-zA-Z]{4,}", query)[:3]
-    tries = [" ".join(words[:3]), " ".join(words[:2]), words[0] if words else ""]
-    for q in [t for t in tries if t]:
+    qwords = [w for w in re.findall(r"[a-zA-Z]{4,}", query.lower()) if w not in STOP]
+    tries = []
+    for cand in (" ".join(tags[:2]), " ".join(qwords[:2]), " ".join(qwords[:1] + tags[:1]),
+                 (tags[0] if tags else ""), (qwords[0] if qwords else "")) + tuple(GENERIC_QUERIES[:2]):
+        if cand and cand not in tries:
+            tries.append(cand)
+    for q in tries:
         try:
             r = requests.get("https://pixabay.com/api/", params={
                 "key": PIXABAY_KEY, "q": q, "image_type": "all", "orientation": "horizontal", "safesearch": "true",
-                "min_width": 1000, "per_page": 30}, timeout=60)
+                "min_width": 900, "per_page": 30}, timeout=60)
             if r.status_code != 200:
                 print("Pixabay error:", r.status_code, r.text[:120])
+                if r.status_code in (400, 401, 403):
+                    return None, None
                 continue
-            hits = [h for h in r.json().get("hits", [])
+            all_hits = r.json().get("hits", [])
+            hits = [h for h in all_hits
                     if h["id"] not in have and not ({t.strip().lower() for t in h.get("tags", "").split(",")} & AVOID_TAGS)]
             if not hits:
+                print(f"Pixabay: '{q}' par koi kaam ki image nahi ({len(all_hits)} mile)")
                 continue
             h = random.choice(hits[:6])
             data = requests.get(h["largeImageURL"], timeout=90, headers={"User-Agent": "Mozilla/5.0"})
@@ -662,6 +692,7 @@ def fetch_pixabay(query, tags, path, lib):
             im = Image.open(io.BytesIO(data.content)).convert("RGB")
             im.thumbnail((1400, 1400))
             im.save(path, quality=82)
+            print(f"Pixabay: '{q}' se image mili.")
             return path, h["id"]
         except Exception as e:
             print("Pixabay image fail:", str(e)[:120])
@@ -1357,9 +1388,12 @@ def final_pass(inp, out, particles_kind="both", seed=11):
                     "[b][p]blend=all_mode=screen:all_opacity=0.9:shortest=1,format=yuv420p[v]")
     else:
         video_fc = "[0:v]subtitles=prog.ass[v]"
+    # Meta Reels rules: H.264 4:2:0, 30fps, closed GOP, AAC<=48kHz, moov atom shuru mein (faststart), edit list nahi
     cmd += ["-filter_complex", audio_fc + video_fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
-            "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-            "-t", f"{total:.2f}", out]
+            "-preset", "veryfast", "-crf", "20", "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
+            "-r", "30", "-g", "60", "-x264-params", "open-gop=0", "-maxrate", "8M", "-bufsize", "16M",
+            "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+            "-movflags", "+faststart", "-use_editlist", "0", "-t", f"{total:.2f}", out]
     run(cmd)
 
 
@@ -1455,12 +1489,56 @@ def attach_images(scenes, day, seed):
 # =====================================================================
 #  AUTO-POST: Instagram (Reel + Story) aur YouTube (Shorts)
 # =====================================================================
-def post_instagram(video_path, caption, media_type="REELS"):
-    uid = os.environ.get("IG_USER_ID", "").strip()
-    tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
-    if not (uid and tok):
-        print("Instagram: IG_USER_ID / IG_ACCESS_TOKEN secret nahi mile, auto-post skip.")
-        return None
+def mp4_report(path):
+    """File Meta ke rules par khari utarti hai ya nahi: moov shuru mein, edit list nahi, codec details."""
+    rep = {"size_mb": round(os.path.getsize(path) / 1e6, 2), "moov_first": None, "elst": None}
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+        pos, order, n = 0, [], len(data)
+        while pos + 8 <= n:
+            size = int.from_bytes(data[pos:pos + 4], "big")
+            typ = data[pos + 4:pos + 8].decode("latin1")
+            hdr = 8
+            if size == 1:
+                size, hdr = int.from_bytes(data[pos + 8:pos + 16], "big"), 16
+            elif size == 0:
+                size = n - pos
+            if typ == "moov":
+                rep["elst"] = b"elst" in data[pos:pos + size]
+            order.append(typ)
+            if size < hdr:
+                break
+            pos += size
+        if "moov" in order and "mdat" in order:
+            rep["moov_first"] = order.index("moov") < order.index("mdat")
+        pj = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+                                      "stream=codec_name,profile,pix_fmt,width,height,r_frame_rate,sample_rate,channels",
+                                      "-show_entries", "format=duration", "-of", "json", path])
+        rep["probe"] = json.loads(pj)
+    except Exception as e:
+        rep["error"] = str(e)[:100]
+    return rep
+
+
+def ensure_ig_ready(path):
+    rep = mp4_report(path)
+    streams = [(x.get("codec_name"), x.get("pix_fmt") or x.get("sample_rate")) for x in rep.get("probe", {}).get("streams", [])]
+    print(f"Video file check: {rep['size_mb']}MB | moov shuru mein: {rep['moov_first']} | edit list: {rep['elst']} | {streams}")
+    if rep.get("moov_first") is False or rep.get("elst"):
+        fixed = "reel_ig.mp4"
+        try:
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-c", "copy", "-avoid_negative_ts", "make_zero",
+                 "-movflags", "+faststart", "-use_editlist", "0", fixed])
+            r2 = mp4_report(fixed)
+            print(f"File theek ki gayi: moov shuru mein: {r2['moov_first']} | edit list: {r2['elst']}")
+            return fixed
+        except Exception as e:
+            print("File theek nahi ho paayi, original use ho rahi hai:", str(e)[:100])
+    return path
+
+
+def _ig_attempt(video_path, caption, media_type, uid, tok):
     payload = {"media_type": media_type, "upload_type": "resumable", "access_token": tok}
     if media_type == "REELS":
         payload["caption"] = caption[:2150]
@@ -1490,6 +1568,28 @@ def post_instagram(video_path, caption, media_type="REELS"):
             raise RuntimeError(f"Instagram processing fail: {s.text[:300]}")
     if status != "FINISHED":
         raise RuntimeError("Instagram processing time par khatam nahi hui")
+    return cid
+
+
+def post_instagram(video_path, caption, media_type="REELS"):
+    uid = os.environ.get("IG_USER_ID", "").strip()
+    tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if not (uid and tok):
+        print("Instagram: IG_USER_ID / IG_ACCESS_TOKEN secret nahi mile, auto-post skip.")
+        return None
+    video_path = ensure_ig_ready(video_path)
+    cid, last = None, None
+    for attempt in range(1, 4):               # upload/processing fail ho toh naye container ke saath dobara
+        try:
+            cid = _ig_attempt(video_path, caption, media_type, uid, tok)
+            break
+        except Exception as e:
+            last = e
+            print(f"Instagram {media_type} koshish {attempt}/3 fail: {str(e)[:260]}")
+            if attempt < 3:
+                time.sleep(30 * attempt)
+    if not cid:
+        raise last
     p = requests.post(f"{META_BASE}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=60)
     if p.status_code != 200:
         raise RuntimeError(f"Instagram publish fail: {p.status_code} {p.text[:300]}")
