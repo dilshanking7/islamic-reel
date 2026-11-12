@@ -1,6 +1,1 @@
-def load_data():
-    try:
-        with open("your_file.json", "r", encoding="utf-8") as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return {}  # अगर कोड में list (append) यूज़ हो रहा है, तो यहां [] लिखें
+{}
