@@ -56,6 +56,11 @@ def dd(x):
     return x if isinstance(x, dict) else {}
 
 
+def is_keyword_msg(text):
+    """Sirf chhota comment/message jisme keyword ho ('NOTES', 'notes please'). Lamba sawaal gate nahi hota."""
+    return len(re.findall(r"\w+", text)) <= 5 and bool(KEY_RE.search(text))
+
+
 def now():
     return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
@@ -290,7 +295,7 @@ def handle_comments(st, data, me):
         elif DISTRESS_RE.search(t):
             todo.append((it, "text", DISTRESS_REPLY))
             st["flagged"].append({"when": str(now()), "user": it["user"], "text": t[:200], "why": "distress comment"})
-        elif E["gated_notes"] and (KEY_RE.search(t) or NOTRECV_RE.search(t)):
+        elif E["gated_notes"] and (is_keyword_msg(t) or NOTRECV_RE.search(t)):
             todo.append((it, "gate", ""))
         elif FIQH_RE.search(t):
             todo.append((it, "text", FIQH_REPLY))
@@ -378,7 +383,7 @@ def gate_dm(st, data, frm, text):
         return None
     uname = str(frm.get("username") or "").lower()
     pend = dd(st["pending"].get(uname))
-    asked = bool(KEY_RE.search(text) or NOTRECV_RE.search(text))
+    asked = bool(is_keyword_msg(text) or NOTRECV_RE.search(text))
     claim = bool(pend and CLAIM_RE.search(text))
     if not (asked or claim):
         return None

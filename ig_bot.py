@@ -5,12 +5,27 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhan
 # =====================================================================
 #  SETTINGS  (inhe badalna ho toh ig_config.json badlo, code nahi)
 # =====================================================================
-GEMINI_KEYS = [k.strip() for k in [os.environ.get("GEMINI_API_KEY", ""), os.environ.get("GEMINI_API_KEY2", "")] if k.strip()]
-GEMINI_KEY = GEMINI_KEYS[0]
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_KEYS = [k.strip() for k in (os.environ.get("GEMINI_API_KEY", ""), os.environ.get("GEMINI_API_KEY2", "")) if k and k.strip()]
+if not GEMINI_KEYS:
+    raise SystemExit("GEMINI_API_KEY secret nahi mila.")
+_keyi = {"i": 0}
+
+
+def gkey():
+    return GEMINI_KEYS[_keyi["i"] % len(GEMINI_KEYS)]
+
+
+def rotate_key():
+    """Ek key ki limit khatam ho toh doosri key par chale jaata hai (agar do key hain)."""
+    if len(GEMINI_KEYS) > 1:
+        _keyi["i"] += 1
+        print(f"Gemini key #{_keyi['i'] % len(GEMINI_KEYS) + 1} par switch kiya (limit/quota).")
+        return True
+    return False
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
 TTS_VOICE = os.environ.get("TTS_VOICE", "Arlo")
-IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-3.8-flash-image")
+IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-2.5-flash-image")
 PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
 META_VERSION = os.environ.get("META_API_VERSION", "v25.0")
 META_BASE = f"https://graph.facebook.com/{META_VERSION}"
@@ -28,7 +43,8 @@ DEFAULT_CFG = {
     "intro_text": "Main hoon {name}, aur ye hai {series}.",
     "day_text": "Aaj ka fact, Day {day}.",
     "lead_text": "Chaliye, shuru se shuru karte hain.",
-    "cta_text": "Roz ek naya fact ke liye follow karo! Source chahiye toh comment mein SOURCE likho.",
+    "cta_text": "Is topic ke poore notes aur source chahiye? Comment mein {kw} likho, aur follow zaroor karna!",
+    "gate_keyword": "NOTES",
     "music_volume": 0.09,
     "theme": "random",                # "random" = har video alag rang, ya emerald/maroon/midnight/brown/plum
     "animation": True,
@@ -37,7 +53,8 @@ DEFAULT_CFG = {
                     "slightly fast and lively pace, clear Hindi-English (Hinglish) pronunciation"),
     "voice_backup": "skip",
     "tts_gap": 10,
-    "sticker_mode": "single",
+    "sticker_mode": "multi",           # "multi" = scene ke bhaav ke hisaab se alag-alag character, "single" = ek hi
+    "fact_check": "warn",              # "warn" = galti dikhe toh bhi video banega (log mein warning), "block" = rok dega, "off"
     "character": "st_explain.png",
     "scene_images": True,             # har scene ke hisaab se alag image
     "gemini_image": False,            # True = Gemini se AI image banwana (PAID, Google ki free limit nahi hai)
@@ -102,24 +119,26 @@ def pick_theme(data):
 
 
 CATEGORIES = [
-    "itihaas: Islamic civilization ki history ke sach aur dilchasp waqiyat",
-    "vigyan aur khoj: Muslim scholars/scientists ke invention aur discoveries",
-    "imarat aur jagah: mashhoor masjid, mahal, library, university ya shehar ki history",
-    "mashhoor shakhsiyat: Muslim scholars, scientists, explorers ya rulers ki zindagi ke sach (Nabi ya sahaba ke baare mein nahi)",
+    "hadees ka matlab: mashhoor hadees ka seedha matlab, kis kitaab mein hai, aur aaj ki zindagi ke liye seekh",
+    "sunnat ka tarika: roz ki zindagi ki sunnatein aur unka tarika (khana, sona, milna-julna, safar, safai)",
+    "akhlaq aur adab: sabr, shukr, maafi, sach, padosi aur walidain ke haqooq par seekh dene wali baatein",
+    "dua aur zikr: mashhoor duaon ka matlab, kab aur kyun padhi jaati hain",
+    "qissa aur sabaq: purane buzurgon, scholars ya mashhoor waqiyat (kisi ki tasveer nahi, sirf bayaan) se seekh",
+    "itihaas: Islamic civilization ke dilchasp aur kam sune waqiyat",
+    "vigyan aur khoj: Muslim scientists ke avishkar aur unki soch",
+    "jagah aur imarat: masjid, library, university, qila ya shehar ki kahani",
     "ganit aur astronomy: algebra, tare, calendar, naksha aur ginti ki kahaniyan",
-    "medicine aur health ki history: hospital, dawa aur doctors ki purani khoj",
-    "safar aur explorers: Ibn Battuta jaise musafir, vyapar ke raaste, samundri safar",
-    "kitaab, library aur likhai: manuscripts, paper, translation movement ki kahaniyan",
-    "kala aur design: calligraphy, tiles, carpet, geometric pattern ke piche ki kahani",
-    "khana, vyapar aur roz ki zindagi: bazaar, coffee, khushboo, kapde aur purane daur ki aadatein",
-    "engineering: paani ke system, bagh, pul, ghadi aur machine ke ajeeb avishkar",
+    "sehat aur khana: sunnat aur purane daur mein kya kaha ya mana jaata tha (dawa ka claim nahi)",
+    "Islamic mahine aur mauqe: Ramadan, Muharram, Rabi ul Awwal, Hajj jaise mauqon ki jankari aur tarika",
+    "Arabic ke alfaaz: aam shabdon, Allah ke naamon aur Islamic terms ka matlab aur kahani",
     "mahila scholars aur daanveer: ilm aur samaj ke liye kaam karne wali auratein",
-    "Arabic se aaye shabd: English/Hindi/Urdu mein aaye alfaaz aur unki kahani",
-    "duniya bhar mein Islamic virasat: Africa, Asia aur Europe ki mashhoor jagahein aur parampara",
+    "aam sawaal ka aasan jawab: logon ke aam sawal (jaise 'sabr kya hai', 'tauba kaise karein') par seedhi baat",
+    "safar aur explorers: Ibn Battuta jaise musafir, vyapar ke raaste",
+    "kala aur design: calligraphy, tiles, carpet, geometric pattern ke piche ki kahani",
 ]
 REGIONS = ["Baghdad", "Cordoba aur Andalus", "Cairo", "Samarkand aur Bukhara", "Delhi aur Hindustan", "Istanbul/Ottoman",
            "Fez aur Morocco", "Damascus", "Persia/Iran", "Timbuktu aur West Africa", "Mughal daur", "Yemen aur Arab",
-           "Indonesia aur Malaysia", "Sicily aur Mediterranean", "Central Asia", "Kashmir aur South Asia"]
+           "Indonesia aur Malaysia", "Makkah aur Madinah", "Central Asia", "Kashmir aur South Asia"]
 
 
 class VoiceError(Exception):
@@ -160,6 +179,26 @@ def save_data(d):
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
 
+def posted_ids(v):
+    """v['posted'] kabhi dict, kabhi True/False ho sakta hai. Hamesha dict deta hai."""
+    p = v.get("posted") if isinstance(v, dict) else None
+    return p if isinstance(p, dict) else {}
+
+
+def is_posted(v):
+    p = v.get("posted") if isinstance(v, dict) else None
+    if isinstance(p, dict):
+        return any(p.get(k) for k in ("instagram", "story", "youtube"))
+    return bool(p)
+
+
+def count_for_day(data):
+    """Auto-post chalu ho toh sirf asli post hue videos ginti mein aate hain (test run Day nahi khate)."""
+    vids = [v for v in data["videos"] if isinstance(v, dict)]
+    if CFG.get("post_instagram", True) or CFG.get("post_youtube", False):
+        return sum(1 for v in vids if is_posted(v))
+    return len(vids)
+
 
 # =====================================================================
 #  GEMINI TEXT
@@ -186,12 +225,14 @@ def parse_json_loose(text):
 
 
 def gemini(prompt, temperature=0.8):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     last_err = None
-    for attempt in range(4):
-        cur_key = GEMINI_KEYS[attempt % len(GEMINI_KEYS)]
+    rotations = 0
+    attempt = 0
+    while attempt < 5:
+        attempt += 1
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
         try:
-            r = requests.post(url, headers={"x-goog-api-key": cur_key, "Content-Type": "application/json"},
+            r = requests.post(url, headers={"x-goog-api-key": gkey(), "Content-Type": "application/json"},
                               json={"contents": [{"parts": [{"text": prompt}]}],
                                     "generationConfig": {"responseMimeType": "application/json",
                                                          "temperature": temperature}}, timeout=120)
@@ -199,6 +240,10 @@ def gemini(prompt, temperature=0.8):
             last_err = e
             print("Gemini network error:", str(e)[:120])
             time.sleep(10)
+            continue
+        if r.status_code == 429 and rotations < len(GEMINI_KEYS) - 1 and rotate_key():
+            rotations += 1
+            attempt -= 1
             continue
         if r.status_code in (429, 500, 502, 503, 504):
             print(f"Gemini busy ({r.status_code}), 20s ruk kar dobara...")
@@ -264,7 +309,7 @@ def refresh_metrics(data):
         return
     today = str(datetime.date.today())
     for v in data["videos"][-30:]:
-        mid = (v.get("posted") or {}).get("instagram")
+        mid = posted_ids(v).get("instagram")
         if not mid or (v.get("metrics") or {}).get("updated") == today:
             continue
         try:
@@ -306,8 +351,8 @@ def performance_hint(data):
     if len(rows) < 3:
         return ""
     rows.sort(key=lambda x: -x[0])
-    top = "; ".join(f"{v['topic']} (score {int(s)})" for s, v in rows[:3])
-    low = "; ".join(f"{v['topic']} (score {int(s)})" for s, v in rows[-2:])
+    top = "; ".join(f"{v.get('topic', '')} (score {int(s)})" for s, v in rows[:3])
+    low = "; ".join(f"{v.get('topic', '')} (score {int(s)})" for s, v in rows[-2:])
     note = data.get("learning", "")
     return (f"Ab tak ke sabse zyada chalne wale topics: {top}. Sabse kam chalne wale: {low}. "
             f"In se seekh (inhi jaisa angle/hook lo, par topic repeat nahi): {note}")
@@ -317,7 +362,7 @@ def update_learning(data):
     rows = [v for v in data["videos"] if v.get("metrics")]
     if len(rows) < 5 or len(data["videos"]) - data.get("learning_at", 0) < 7:
         return
-    table = [{"topic": v["topic"], "category": v.get("category"), "hook": v.get("hook"), "region": v.get("region"),
+    table = [{"topic": v.get("topic", ""), "category": v.get("category"), "hook": v.get("hook"), "region": v.get("region"),
               "theme": v.get("theme"), "score": int(score_of(v["metrics"]))} for v in rows[-30:]]
     try:
         res = gemini(f"""Tum ek Instagram Reels growth analyst ho. Mere Islamic facts channel ke videos ka data (JSON):
@@ -332,35 +377,40 @@ Sirf JSON: {{"notes": "Hinglish mein 3-4 line: kya chal raha hai, agle videos me
         print("Learning update fail:", str(e)[:100])
 
 
-def make_script(category, recent, region, hint):
-    prompt = f"""Tum ek Hinglish (Roman script) Islamic facts Instagram Reels creator ho. Audience: Hindi bolne wale log.
-Category: {category}
-Is baar ka focus (kuch naya aur alag chuno): {region}
-Pichle topics (inhe ya inse milte-julte topic bilkul repeat mat karna): {recent}
+def make_script(category, recent, region, hint, recent_lanes=""):
+    prompt = f"""Tum ek Hinglish (Roman script) Islamic Instagram Reels creator ho. Audience: Hindi/Urdu bolne wale log.
+Is baar ka lane (sirf ishara hai, apna topic KHUD chuno, bilkul naya aur specific): {category}
+Jagah ka ishara (sirf agar topic se mel khaye, warna ignore): {region}
+Pichle topics (inhe ya inse milte-julte topic repeat mat karna): {recent}
+Pichle videos ke lane: {recent_lanes}. Is baar bilkul alag qism ka topic lo (har baar jagah/qila/itihaas mat chuno).
 {hint}
 
-Ek reel ka content likho. Apna topic KHUD chuno (is category aur region ke andar), jo dilchasp aur kam sunne ko mile.
-Do hisse hain:
-(A) hook: reel ki sabse pehli line (8-14 shabd). Curiosity jagaye aur scroll rokne layak ho, lekin jawab poora na khole.
-(B) scenes: fact ki poori kahani SHURU SE (5-7 scenes, kul 45-75 shabd). Hook ki line dohrao mat.
-SAKHT RULES (galti ki gunjayish nahi):
-- Sirf wahi facts jo itihaas/vigyan ki mashhoor kitaabon mein pakke hon. Agar sure nahi ho toh wo fact mat likho.
-- Quran ki aayat ya hadees quote MAT karo. Fatwa, masla, halal/haram, fiqh ka koi zikr nahi.
-- Kisi nabi, sahaba ya ahl-e-bait ke baare mein kuch nahi. Kisi firqe ya doosre mazhab ki burai nahi. Rajneeti nahi.
-- Saal, naam aur jagah sahi ho. Exact figure pata na ho toh "lagbhag" likho.
+Ek reel ka content likho. Teen hisse:
+(A) hook: sabse pehli line (8-14 shabd). Curiosity jagaye, scroll rokne layak ho, lekin jawab poora na khole.
+(B) scenes: poori baat SHURU SE (5-7 scenes, kul 45-75 shabd). Hook ki line dohrao mat.
+(C) notes: is topic ke 5-7 chhote points aur source, taaki DM mein bheje ja sakein (kul 700 character se kam, har line alag).
+Rules:
+- Topic koi bhi Islamic ho sakta hai: hadees ka matlab, sunnat ka tarika, akhlaq, dua, qissa-sabaq, itihaas, vigyan, jagah, Arabic alfaaz.
+- Hadees ya aayat ka zikr karo toh sirf mashhoor aur pakki baat. Kitaab ka naam (jaise Sahih Bukhari, Sahih Muslim, Tirmidhi) source_note aur notes mein likho.
+  Hadees ka number ya darja pakka na ho toh mat likho. Khud se alfaaz ghadh kar "hadees" mat kaho. Pakka na ho toh topic badal do.
+- Nabi Kareem ka zikr aaye toh adab se: pehli baar "Nabi Kareem sallallahu alaihi wasallam", phir "Nabi Kareem".
+- Jin masail mein ulama ki raay alag hai wahan ek hi taraf ka faisla mat sunao, "ulama ki raay alag hai" kaho. Apni taraf se fatwa mat do.
+- Kisi firqe, mazhab ya insaan ki burai, nafrat aur rajneeti nahi.
+- Saal, naam, jagah sahi ho. Exact figure pata na ho toh "lagbhag".
 - speech: bolne wale andaz mein, Roman Hinglish, chhote vakya. Har scene mein 1-2 vakya (8-14 shabd).
-  Bhaav ke liye "..." (ruk kar) aur "!" (josh) ka istemal karo. Har scene mein 1-2 sabse khaas shabdon ko *star* se gher do.
+  Bhaav ke liye "..." (ruk kar) aur "!" (josh). Har scene mein 1-2 sabse khaas shabdon ko *star* se gher do.
 - Aakhir mein CTA mat likhna. Salam/intro bhi mat likhna, wo alag se judta hai.
-- emotion_en: English mein awaaz ka bhaav, har scene mein alag (jaise "excited and fast", "hushed and mysterious", "serious and deep", "proud and warm", "amazed").
+- emotion_en: English mein awaaz ka bhaav, har scene mein alag ("excited and fast", "hushed and mysterious", "serious and deep", "gentle and caring", "proud and warm").
 - mood: EK chuno: explain, serious, wow, happy, book, neutral.
 - pause_after: 0.1 se 0.35 second.
-- image_query: us scene ko dikhane wali tasveer ka English description (8-15 shabd). SIRF bejaan cheezein: imarat, manuscript, instrument, naksha, registan, bagh, aasman, tiles, shehar ka drishya.
-  Insaan, chehra, nabi/sahaba ki tasveer, likha hua text/akshar bilkul NAHI. Har scene ki image alag aur us scene ke bol se mel khati ho.
-- image_tags: 3-5 chhote English keywords (jaise "fez", "mosque", "courtyard", "tiles"), taaki wahi image dobara kaam aa sake.
+- image_query: us scene ko dikhane wali tasveer ka English description (8-15 shabd). SIRF bejaan cheezein: imarat, kitaab, manuscript, instrument, naksha, registan, bagh, aasman, tiles, noor/roshni, dastarkhwan, shehar ka drishya.
+  Insaan, chehra, Nabi/sahaba ki tasveer, likha hua text/akshar bilkul NAHI. Har scene ki image alag aur bol se mel khati ho.
+- image_tags: 3-5 chhote English keywords (jaise "lantern", "dates", "mosque", "tiles").
 
 Sirf JSON do:
 {{"topic": "...", "caption": "Instagram caption, 2-3 line Hinglish", "hashtags": ["#IslamicFacts", "..."],
- "source_note": "is fact ka source (kitaab/itihaaskaar/museum ka naam)",
+ "source_note": "is baat ka source (kitaab/itihaaskaar/museum ka naam)",
+ "notes": "- point 1\n- point 2\n- ...\nSource: ...",
  "hook": {{"speech": "...", "emotion_en": "mysterious and curious", "image_query": "...", "image_tags": ["..."]}},
  "scenes": [{{"speech": "...", "emotion_en": "...", "mood": "explain", "pause_after": 0.2,
               "image_query": "...", "image_tags": ["..."]}}]}}"""
@@ -369,12 +419,14 @@ Sirf JSON do:
 
 def fact_check(script):
     text = script["hook"]["speech"] + " " + " ".join(s["speech"] for s in script["scenes"])
-    prompt = f"""Tum ek strict fact-checker ho. Neeche ek Islamic itihaas/vigyan reel ka script hai.
+    prompt = f"""Tum Islamic itihaas, hadees aur vigyan ke ek strict fact-checker ho. Neeche ek reel ka script hai.
 Topic: {script['topic']}
 Source note: {script['source_note']}
 Script: {text}
+Notes: {str(script.get('notes', ''))[:700]}
 
-Har claim (saal, naam, jagah, invention) check karo. Agar koi bhi claim galat, shak wala, ya Quran/hadees/fiqh/nabi-sahaba se juda ho toh ok=false karo.
+Har claim check karo: saal, naam, jagah, avishkar, aur hadees/aayat ka hawala (kitaab ka naam, matlab sahi hai ya nahi, mashhoor hai ya nahi).
+Jahan galat ya shak ho wahan issues mein saaf likho. Sab theek ho toh ok=true.
 Sirf JSON: {{"ok": true/false, "issues": ["..."]}}"""
     return gemini(prompt, temperature=0.1)
 
@@ -399,10 +451,10 @@ def tts_gemini(text, style, out_wav):
     order = [_tts["idx"]] if _tts["idx"] is not None else [0, 1]
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{TTS_MODEL}:generateContent"
     for idx in order:
+        rotated = 0
         for retry in range(8):
-            cur_key = GEMINI_KEYS[retry % len(GEMINI_KEYS)]
             try:
-                r = requests.post(url, headers={"x-goog-api-key": cur_key, "Content-Type": "application/json"},
+                r = requests.post(url, headers={"x-goog-api-key": gkey(), "Content-Type": "application/json"},
                                   json=_tts_body(idx, text, style), timeout=180)
             except Exception as e:
                 print("TTS network error:", str(e)[:120])
@@ -420,6 +472,9 @@ def tts_gemini(text, style, out_wav):
                 except Exception as e:
                     print("TTS response samajh nahi aaya:", e)
                     break
+            if r.status_code == 429 and rotated < len(GEMINI_KEYS) - 1 and rotate_key():
+                rotated += 1
+                continue
             if r.status_code in (429, 500, 502, 503, 504):
                 wait = min(20 + 15 * retry, 75)
                 print(f"TTS busy/limit ({r.status_code}), {wait}s ruk kar dobara...")
@@ -564,7 +619,7 @@ def gen_gemini_image(query, path):
               "No people, no human figures, no faces, no text, no letters, no calligraphy, no logos.")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{IMAGE_MODEL}:generateContent"
     try:
-        r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
+        r = requests.post(url, headers={"x-goog-api-key": gkey(), "Content-Type": "application/json"},
                           json={"contents": [{"parts": [{"text": prompt}]}],
                                 "generationConfig": {"responseModalities": ["IMAGE"],
                                                      "imageConfig": {"aspectRatio": "16:9"}}}, timeout=180)
@@ -613,11 +668,30 @@ def fetch_pixabay(query, tags, path, lib):
     return None, None
 
 
-def make_procedural(path, seed):
-    """Key ya internet kuch na ho tab bhi: theme ke rang mein khud banai Islamic geometric/skyline art."""
+MOTIFS = {
+    "dunes": ("desert", "sand", "dune", "dunes", "caravan", "camel", "oasis", "travel", "journey", "trade"),
+    "night": ("night", "star", "stars", "sky", "astronomy", "observatory", "moon", "telescope", "constellation", "planet"),
+    "books": ("book", "books", "manuscript", "library", "paper", "scroll", "writing", "pen", "knowledge", "quran", "script"),
+    "arch": ("arch", "gate", "door", "courtyard", "palace", "fort", "castle", "gateway", "wall", "bridge"),
+    "mandala": ("tiles", "tile", "pattern", "geometric", "mosaic", "art", "design", "carpet", "ornament", "light", "noor"),
+    "palms": ("garden", "palm", "tree", "fountain", "water", "dates", "fruit", "nature", "river"),
+    "ship": ("ship", "sea", "ocean", "port", "voyage", "boat", "harbor", "navigation", "map"),
+}
+
+
+def make_procedural(path, seed, tags=()):
+    """Internet/Pixabay na ho tab bhi: topic ke tags se mel khati, theme ke rang mein khud banai Islamic art."""
     rnd = random.Random(seed)
-    w, h = 1280, 760
+    w, h = 1280, 720
     P, G, S = THEME["panel"], THEME["glow"], THEME["spark"]
+    words = [str(t).lower() for t in tags]
+    motif = None
+    for name, keys in MOTIFS.items():
+        if any(k in wd or wd in k for wd in words for k in keys if len(wd) > 3):
+            motif = name
+            break
+    if not motif:
+        motif = rnd.choice(["skyline", "mandala", "night", "arch"])
     c1 = tuple(min(255, int(x * rnd.uniform(1.4, 2.2)) + 25) for x in G)
     c2 = tuple(int(x * 0.55) for x in P)
     img = Image.new("RGB", (w, h))
@@ -625,42 +699,138 @@ def make_procedural(path, seed):
     for y in range(h):
         t = y / h
         d.line((0, y, w, y), fill=tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3)))
+    img = img.convert("RGBA")
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
     step = rnd.choice([100, 130, 160])
     for gy in range(0, h + step, step):
         for gx in range(0, w + step, step):
-            off = step // 2 if (gy // step) % 2 else 0
-            star(od, gx + off, gy, rnd.randint(22, 38), (255, 232, 180, 26))
-    img = Image.alpha_composite(img.convert("RGBA"), ov)
-    # chaand
-    mask = Image.new("L", (w, h), 0)
-    md = ImageDraw.Draw(mask)
-    mx, my, mr = rnd.randint(160, w - 160), rnd.randint(110, 250), rnd.randint(48, 78)
-    md.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=255)
-    md.ellipse((mx - mr + 24, my - mr - 8, mx + mr + 24, my + mr - 8), fill=0)
-    img.paste(Image.new("RGBA", (w, h), S + (240,)), (0, 0), mask)
+            star(od, gx + (step // 2 if (gy // step) % 2 else 0), gy, rnd.randint(22, 38), (255, 232, 180, 22))
+    img = Image.alpha_composite(img, ov)
+    dark = tuple(int(x * 0.30) for x in P) + (255,)
+    mid = tuple(min(255, int(x * 0.7) + 25) for x in P) + (255,)
+    lite = tuple(min(255, int(x * 1.5) + 50) for x in G) + (255,)
+
+    def crescent(cx, cy, r):
+        m = Image.new("L", (w, h), 0)
+        md = ImageDraw.Draw(m)
+        md.ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
+        md.ellipse((cx - r + 24, cy - r - 8, cx + r + 24, cy + r - 8), fill=0)
+        img.paste(Image.new("RGBA", (w, h), S + (240,)), (0, 0), m)
+
+    def sky_stars(n, ymax):
+        dd = ImageDraw.Draw(img)
+        for _ in range(n):
+            star(dd, rnd.randint(20, w - 20), rnd.randint(20, ymax), rnd.randint(3, 8), S + (215,))
+
     d = ImageDraw.Draw(img)
-    for _ in range(rnd.randint(14, 26)):
-        star(d, rnd.randint(20, w - 20), rnd.randint(20, 380), rnd.randint(3, 7), S + (210,))
-    # shehar ki skyline
-    col = tuple(int(x * 0.32) for x in P) + (255,)
-    x = rnd.randint(-40, 10)
-    while x < w:
-        kind = rnd.choice(["dome", "minaret", "block", "dome"])
-        bw = rnd.randint(90, 190)
-        top = h - rnd.randint(130, 300)
-        if kind == "dome":
-            d.rectangle((x, top + 60, x + bw, h), fill=col)
-            d.pieslice((x, top - 10, x + bw, top + 130), 180, 360, fill=col)
-            d.polygon([(x + bw // 2 - 4, top - 10), (x + bw // 2 + 4, top - 10), (x + bw // 2, top - 46)], fill=col)
-        elif kind == "minaret":
-            mw = rnd.randint(26, 40)
-            d.rectangle((x, top - 80, x + mw, h), fill=col)
-            d.polygon([(x - 6, top - 80), (x + mw + 6, top - 80), (x + mw // 2, top - 150)], fill=col)
-        else:
-            d.rectangle((x, top + 30, x + bw, h), fill=col)
-        x += bw + rnd.randint(-10, 18)
+    if motif == "night":
+        crescent(rnd.randint(250, w - 250), rnd.randint(130, 240), rnd.randint(60, 90))
+        sky_stars(rnd.randint(50, 80), h - 160)
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, h - 70, w, h), fill=dark)
+        for k in range(rnd.randint(2, 4)):
+            x = rnd.randint(60, w - 120)
+            d.rectangle((x, h - 260, x + 28, h - 60), fill=dark)
+            d.polygon([(x - 6, h - 260), (x + 34, h - 260), (x + 14, h - 330)], fill=dark)
+    elif motif == "dunes":
+        crescent(rnd.randint(200, w - 200), rnd.randint(120, 220), rnd.randint(50, 75))
+        sky_stars(rnd.randint(14, 24), 300)
+        d = ImageDraw.Draw(img)
+        for k in range(4):
+            y0 = h - 70 - k * 85
+            ph = rnd.uniform(0, 6.28)
+            amp = 40 + 14 * k
+            pts = [(0, h)] + [(x, y0 - amp * math.sin(x / (170 + 55 * k) + ph)) for x in range(0, w + 20, 20)] + [(w, h)]
+            d.polygon(pts, fill=tuple(int(c * (0.42 + 0.14 * (3 - k))) for c in P) + (255,))
+        for k in range(rnd.randint(3, 6)):   # kafila: chhote ooont jaise silhouette
+            x = 120 + k * rnd.randint(70, 110)
+            y = h - 215
+            d.rectangle((x, y, x + 34, y + 12), fill=dark)
+            d.ellipse((x + 10, y - 9, x + 24, y + 3), fill=dark)
+            d.line((x + 4, y + 12, x + 4, y + 30), fill=dark, width=3)
+            d.line((x + 28, y + 12, x + 28, y + 30), fill=dark, width=3)
+    elif motif == "books":
+        d.rectangle((0, h - 90, w, h), fill=dark)
+        by = h - 90
+        for i in range(rnd.randint(4, 6)):
+            bw, bh = rnd.randint(300, 520), rnd.randint(44, 66)
+            bx = (w - bw) // 2 + rnd.randint(-40, 40)
+            col = tuple(min(255, int(c * rnd.uniform(0.6, 1.3)) + 15) for c in S[:3]) + (255,)
+            by -= bh
+            d.rounded_rectangle((bx, by, bx + bw, by + bh - 4), radius=8, fill=col)
+            d.line((bx + 24, by + 8, bx + 24, by + bh - 12), fill=dark, width=3)
+            d.line((bx + bw - 24, by + 8, bx + bw - 24, by + bh - 12), fill=dark, width=3)
+        cx = w // 2
+        d.polygon([(cx - 200, by - 6), (cx, by - 40), (cx, by - 4), (cx - 200, by + 30)], fill=lite)
+        d.polygon([(cx + 200, by - 6), (cx, by - 40), (cx, by - 4), (cx + 200, by + 30)], fill=lite)
+        d.ellipse((cx - 160, by - 330, cx + 160, by - 10), fill=S + (40,))
+        crescent(w - 220, 150, 55)
+    elif motif == "arch":
+        cx, base = w // 2, h
+        for k, (rw, col) in enumerate(((330, dark), (270, mid), (215, lite))):
+            top = 170 + k * 55
+            d.rectangle((cx - rw, top + rw, cx + rw, base), fill=col)
+            d.pieslice((cx - rw, top, cx + rw, top + 2 * rw), 180, 360, fill=col)
+            d.polygon([(cx - rw, top + rw), (cx, top - 70), (cx + rw, top + rw)], fill=col)
+        d.rectangle((cx - 150, 330, cx + 150, base), fill=tuple(int(c * 0.5) for c in P) + (255,))
+        crescent(w - 200, 120, 50)
+    elif motif == "palms":
+        d.rectangle((0, h - 120, w, h), fill=tuple(int(c * 0.9) for c in G) + (255,))
+        for _ in range(rnd.randint(3, 5)):
+            x = rnd.randint(100, w - 100)
+            top = rnd.randint(220, 360)
+            d.line((x, h - 110, x + rnd.randint(-30, 30), top), fill=dark, width=14)
+            for a in range(-70, 71, 28):
+                ex = x + 150 * math.sin(math.radians(a)) * 1.2
+                ey = top - 20 + 90 * (1 - math.cos(math.radians(a))) + 40
+                d.line((x, top, ex, ey), fill=dark, width=8)
+        crescent(rnd.randint(200, w - 200), rnd.randint(110, 200), 55)
+    elif motif == "ship":
+        sky_stars(rnd.randint(20, 40), 260)
+        d = ImageDraw.Draw(img)
+        for k in range(5):
+            y0 = h - 190 + k * 42
+            pts = [(0, h)] + [(x, y0 + 12 * math.sin(x / 55 + k * 2)) for x in range(0, w + 20, 20)] + [(w, h)]
+            d.polygon(pts, fill=tuple(int(c * (0.45 + 0.09 * k)) for c in P) + (255,))
+        sx = w // 2 + rnd.randint(-150, 150)
+        d.polygon([(sx - 90, h - 190), (sx + 90, h - 190), (sx + 60, h - 150), (sx - 60, h - 150)], fill=dark)
+        d.line((sx, h - 190, sx, h - 400), fill=dark, width=8)
+        d.polygon([(sx + 6, h - 395), (sx + 130, h - 215), (sx + 6, h - 215)], fill=lite)
+        d.polygon([(sx - 6, h - 360), (sx - 100, h - 215), (sx - 6, h - 215)], fill=lite)
+        crescent(rnd.randint(150, w - 150), rnd.randint(110, 200), 55)
+    elif motif == "mandala":
+        cx, cy = w // 2, h // 2
+        for k in range(9, 0, -1):
+            r = 40 + k * 36
+            lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ld = ImageDraw.Draw(lay)
+            col = (S[0], S[1], S[2], 20 + k * 12) if k % 2 else (int(P[0] * 1.2), int(P[1] * 1.2), int(P[2] * 1.2), 120)
+            star(ld, cx, cy, r, col)
+            lay = lay.rotate(k * 7, center=(cx, cy))
+            img = Image.alpha_composite(img, lay)
+        d = ImageDraw.Draw(img)
+        d.ellipse((cx - 38, cy - 38, cx + 38, cy + 38), fill=S + (230,))
+    else:  # skyline
+        crescent(rnd.randint(160, w - 160), rnd.randint(110, 250), rnd.randint(48, 78))
+        sky_stars(rnd.randint(14, 26), 380)
+        d = ImageDraw.Draw(img)
+        x = rnd.randint(-40, 10)
+        while x < w:
+            kind = rnd.choice(["dome", "minaret", "block", "dome"])
+            bw = rnd.randint(90, 190)
+            top = h - rnd.randint(130, 300)
+            if kind == "dome":
+                d.rectangle((x, top + 60, x + bw, h), fill=dark)
+                d.pieslice((x, top - 10, x + bw, top + 130), 180, 360, fill=dark)
+                d.polygon([(x + bw // 2 - 4, top - 10), (x + bw // 2 + 4, top - 10), (x + bw // 2, top - 46)], fill=dark)
+            elif kind == "minaret":
+                mw = rnd.randint(26, 40)
+                d.rectangle((x, top - 80, x + mw, h), fill=dark)
+                d.polygon([(x - 6, top - 80), (x + mw + 6, top - 80), (x + mw // 2, top - 150)], fill=dark)
+            else:
+                d.rectangle((x, top + 30, x + bw, h), fill=dark)
+            x += bw + rnd.randint(-10, 18)
     img.convert("RGB").save(path, quality=88)
     return path
 
@@ -683,7 +853,7 @@ def get_scene_image(lib, query, tags, used, seed, day):
         if p:
             source, extra = "pixabay", {"pixabay_id": pid}
     if not source:
-        make_procedural(path, seed)
+        make_procedural(path, seed, tags)
         source = "procedural"
     it = lib_add(lib, path, tags, query, source, extra)
     it["uses"] = 1
@@ -692,25 +862,36 @@ def get_scene_image(lib, query, tags, used, seed, day):
     return path, source
 
 
+CARD_W, CARD_H = 400, 225
+CARD_POS = {"A": (340, 558), "B": (88, 868)}
+
+
 def prep_scene_image(src, out):
-    """Panel ke size mein crop, halka dark (text padhne ke liye), theme ka halka rang."""
+    """Image ko card ke size (thoda bada, Ken Burns movement ke liye) mein crop karta hai."""
     im = Image.open(src).convert("RGB")
-    tw, th = 1108, 660
-    s = max(tw / im.width, th / im.height)
-    im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
+    tw, th = 480, 270
+    sc = max(tw / im.width, th / im.height)
+    im = im.resize((int(im.width * sc) + 1, int(im.height * sc) + 1), Image.LANCZOS)
     l, t = (im.width - tw) // 2, (im.height - th) // 2
     im = im.crop((l, t, l + tw, t + th))
-    im = ImageEnhance.Brightness(im).enhance(0.55)
-    im = Image.blend(im, Image.new("RGB", (tw, th), THEME["panel"]), 0.16)
+    im = ImageEnhance.Contrast(im).enhance(1.06)
+    im = Image.blend(im, Image.new("RGB", (tw, th), THEME["panel"]), 0.07)
     im.save(out)
     return out
 
 
-def make_panel_mask(path="panel_mask.png"):
-    pw, ph = PANEL[2] - PANEL[0], PANEL[3] - PANEL[1]
-    m = Image.new("L", (pw, ph), 0)
-    ImageDraw.Draw(m).rounded_rectangle((0, 0, pw - 1, ph - 1), radius=30, fill=255)
-    m.save(path)
+def make_card_assets():
+    m = Image.new("L", (CARD_W, CARD_H), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, CARD_W - 1, CARD_H - 1), radius=22, fill=255)
+    m.save("card_mask.png")
+    for key, (x, y) in CARD_POS.items():
+        fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle((x + 4, y + 8, x + CARD_W + 4, y + CARD_H + 10), radius=24, fill=(0, 0, 0, 120))
+        fr = Image.alpha_composite(fr, sh.filter(ImageFilter.GaussianBlur(9)))
+        ImageDraw.Draw(fr).rounded_rectangle((x - 2, y - 2, x + CARD_W + 1, y + CARD_H + 1), radius=24,
+                                             outline=GOLD + (255,), width=3)
+        fr.save(f"card_frame_{key}.png")
 
 
 # =====================================================================
@@ -825,7 +1006,7 @@ def make_background(day, pattern="stars", glow_y=0, path="bg.png", frame_path="f
     for cx, cy in ((x0 + 16, y0 + 16), (x1 - 17, y0 + 16), (x0 + 16, y1 - 17), (x1 - 17, y1 - 17)):
         star(fd, cx, cy, 11, GOLD + (255,))
     fr.save(frame_path)
-    make_panel_mask()
+    make_card_assets()
     return path
 
 
@@ -839,13 +1020,27 @@ CREAM = "&H00A0CDE1&"
 GOLD_ASS = "&H0037AFD4&"
 
 TEMPLATES = {
-    "center":   dict(an=5, x=540, y=700, size=74, ml=110, mr=110),
-    "topleft":  dict(an=7, x=96, y=585, size=64, ml=96, mr=330),
-    "botleft":  dict(an=1, x=96, y=1075, size=56, ml=96, mr=420),
-    "topright": dict(an=9, x=984, y=585, size=60, ml=330, mr=96),
-    "big":      dict(an=5, x=540, y=770, size=100, ml=100, mr=100),
+    None: {   # card nahi (opening / CTA): poora panel
+        "center":   dict(an=5, x=540, y=700, size=74, ml=110, mr=110),
+        "topleft":  dict(an=7, x=96, y=585, size=64, ml=96, mr=330),
+        "botleft":  dict(an=1, x=96, y=1075, size=56, ml=96, mr=420),
+        "topright": dict(an=9, x=984, y=585, size=60, ml=330, mr=96),
+        "big":      dict(an=5, x=540, y=770, size=100, ml=100, mr=100),
+    },
+    "A": {    # card upar-beech, text neeche
+        "center": dict(an=8, x=434, y=805, size=66, ml=88, mr=300),
+        "left":   dict(an=7, x=88, y=805, size=60, ml=88, mr=300),
+        "right":  dict(an=9, x=780, y=805, size=58, ml=88, mr=300),
+        "big":    dict(an=8, x=434, y=820, size=84, ml=88, mr=300),
+    },
+    "B": {    # card neeche-baayen, text upar
+        "center": dict(an=5, x=540, y=700, size=72, ml=100, mr=100),
+        "left":   dict(an=7, x=96, y=585, size=64, ml=96, mr=120),
+        "right":  dict(an=9, x=984, y=585, size=62, ml=120, mr=96),
+        "big":    dict(an=5, x=540, y=715, size=96, ml=100, mr=100),
+    },
 }
-_last_tpl = {"name": None}
+_last_tpl = {}
 
 
 def ass_time(t):
@@ -884,14 +1079,16 @@ def make_pages(words, max_words=5):
     return pages
 
 
-def choose_template(nwords):
+def choose_template(nwords, layout=None):
+    zone = TEMPLATES[layout]
     if nwords <= 3:
         name = "big"
     else:
-        opts = [k for k in ("center", "topleft", "botleft", "topright", "center") if k != _last_tpl["name"]]
-        name = random.choice(opts)
-    _last_tpl["name"] = name
-    return TEMPLATES[name]
+        names = [k for k in zone if k != "big"]
+        pool = [k for k in names + ["center"] if k != _last_tpl.get(layout)]
+        name = random.choice(pool or names)
+    _last_tpl[layout] = name
+    return zone[name]
 
 
 ASS_HEAD = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
@@ -901,7 +1098,7 @@ ASS_HEAD = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n
 ASS_EVENTS = "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
 
 
-def make_scene_ass(speech, speech_dur, total_dur, path):
+def make_scene_ass(speech, speech_dur, total_dur, path, layout=None):
     words = parse_words(speech)
     pages = make_pages(words)
     total_chars = sum(len(w) + 1 for w, _ in words) or 1
@@ -909,7 +1106,7 @@ def make_scene_ass(speech, speech_dur, total_dur, path):
               "-1,0,0,0,100,100,2,0,1,3,1,5,110,110,0,1\n")
     t, lines = 0.1, []
     for k, pg in enumerate(pages):
-        tpl = choose_template(len(pg))
+        tpl = choose_template(len(pg), layout)
         size = tpl["size"]
         pchars = sum(len(w) + 1 for w, _ in pg)
         pdur = speech_dur * pchars / total_chars
@@ -917,7 +1114,7 @@ def make_scene_ass(speech, speech_dur, total_dur, path):
         txt = ""
         for w, em in pg:
             cs = max(5, int(round(pdur * (len(w) + 1) / pchars * 100)))
-            fs = int(size * 1.45) if em else size
+            fs = int(size * 1.35) if em else size
             col = GOLD_ASS if em else LIGHT
             txt += "{\\k%d\\fs%d\\1c%s}%s " % (cs, fs, col, w.upper())
         x, y, an = tpl["x"], tpl["y"], tpl["an"]
@@ -1060,29 +1257,33 @@ def build_scene(i, sc, force_backup=False):
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "44100", "-ac", "2",
          "-af", f"atempo={speed},adelay=100|100,apad=pad_dur={pause}", f"a{i}.wav"])
     dur = dur_of(f"a{i}.wav")
-    make_scene_ass(sc["speech"], speech_dur, dur, f"s{i}.ass")
 
     def loop_in(path):
         return ["-loop", "1", "-framerate", "30", "-t", f"{dur:.2f}", "-i", path]
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error"] + loop_in("bg.png")
     n, cur, fc = 1, "0:v", ""
-    img_file = None
-    if sc.get("image") and os.path.exists(sc["image"]):
+    img_file, layout = None, None
+    if sc.get("image") and os.path.exists(sc["image"]) and sc.get("layout") in CARD_POS:
         try:
             img_file = prep_scene_image(sc["image"], f"simg{i}.png")
+            layout = sc["layout"]
         except Exception as e:
             print("Scene image prep fail:", str(e)[:100])
+    make_scene_ass(sc["speech"], speech_dur, dur, f"s{i}.ass", layout)
     if img_file:
-        i_img, i_mask = n, n + 1
-        cmd += loop_in(img_file) + loop_in("panel_mask.png")
-        n += 2
-        kbx = f"50*t/{dur:.2f}" if i % 2 == 0 else f"50-50*t/{dur:.2f}"
-        kby = f"30*t/{dur:.2f}" if (i // 2) % 2 == 0 else f"30-30*t/{dur:.2f}"
-        fc += (f"[{i_img}:v]crop=1008:600:x='{kbx}':y='{kby}',format=rgba[kb];"
-               f"[{i_mask}:v]format=gray[mk];[kb][mk]alphamerge[kbm];"
-               f"[{cur}][kbm]overlay=36:520:format=auto[o1];")
-        cur = "o1"
+        cx, cy = CARD_POS[layout]
+        i_img, i_mask, i_cf = n, n + 1, n + 2
+        cmd += loop_in(img_file) + loop_in("card_mask.png") + loop_in(f"card_frame_{layout}.png")
+        n += 3
+        kbx = f"80*t/{dur:.2f}" if i % 2 == 0 else f"80-80*t/{dur:.2f}"
+        kby = f"45*t/{dur:.2f}" if (i // 2) % 2 == 0 else f"45-45*t/{dur:.2f}"
+        fc += (f"[{i_img}:v]crop={CARD_W}:{CARD_H}:x='{kbx}':y='{kby}',format=rgba[kb];"
+               f"[{i_mask}:v]format=gray[mk];"
+               f"[kb][mk]alphamerge,fade=t=in:st=0:d=0.3:alpha=1[kbm];"
+               f"[{cur}][kbm]overlay={cx}:{cy}:format=auto[o1];"
+               f"[o1][{i_cf}:v]overlay=0:0:format=auto[o1b];")
+        cur = "o1b"
     i_fr = n
     cmd += loop_in("frame.png")
     n += 1
@@ -1192,10 +1393,11 @@ def build_reel(scenes, day, style, out="reel.mp4"):
 #  SCRIPT -> SCENE LIST (hook, opening, story, cta) + images
 # =====================================================================
 def assemble_scenes(script, day):
-    single = str(CFG.get("sticker_mode", "single")).lower() == "single"
-    char = CFG.get("character")
+    single = str(CFG.get("sticker_mode", "multi")).lower() == "single"
+    char = CFG.get("character") or "st_explain.png"
     rs = CFG["role_stickers"]
     name, series = CFG["display_name"], CFG["series"]
+    kw = str(CFG.get("gate_keyword", "NOTES")).upper()
     opening = " ".join([CFG["salam_text"], CFG["intro_text"].format(name=name, series=series),
                         CFG["day_text"].format(day=day), CFG["lead_text"]])
     hook = script["hook"]
@@ -1206,41 +1408,44 @@ def assemble_scenes(script, day):
         {"kind": "opening", "speech": opening, "emotion_en": "warm, friendly and welcoming", "pause_after": 0.25,
          "sticker": char if single else rs.get("opening")},
     ]
-    last = None
+    last = scenes[0]["sticker"]
     for sc in script["scenes"]:
         if single:
             pick = char
         else:
             options = CFG["mood_stickers"].get(sc.get("mood", "neutral"), CFG["mood_stickers"]["neutral"])
-            options = [o for o in options if o != last] or options
+            allm = [x for lst in CFG["mood_stickers"].values() for x in lst]
+            options = [o for o in options if o != last] or [o for o in dict.fromkeys(allm) if o != last] or options
             pick = random.choice(options)
-            last = pick
+        last = pick
         scenes.append({"kind": "story", "speech": sc["speech"], "emotion_en": sc.get("emotion_en", "warm and clear"),
                        "pause_after": sc.get("pause_after", 0.2), "sticker": pick,
                        "image_query": sc.get("image_query", ""), "image_tags": sc.get("image_tags", [])})
-    scenes.append({"kind": "cta", "speech": CFG["cta_text"], "emotion_en": "warm, proud and inviting",
+    cta = CFG["cta_text"].replace("{kw}", kw)
+    scenes.append({"kind": "cta", "speech": cta, "emotion_en": "warm, proud and inviting",
                    "pause_after": 0.3, "sticker": char if single else rs.get("cta")})
     return scenes
 
 
 def attach_images(scenes, day, seed):
-    """Har scene ke bol ke hisaab se image: library -> (Gemini) -> Pixabay -> khud banai art."""
+    """Har scene ke bol ke hisaab se image: library -> (Gemini) -> Pixabay -> khud banai art. Card mein dikhti hai."""
+    for sc in scenes:
+        sc["image"], sc["layout"] = None, None
     if not CFG.get("scene_images", True):
         return []
     lib = load_lib()
-    used, names = set(), []
+    used, names, flip = set(), [], 0
     for k, sc in enumerate(scenes):
+        if sc["kind"] not in ("hook", "story") or not (sc.get("image_query") or sc.get("image_tags")):
+            continue
         try:
-            if sc["kind"] in ("hook", "story") and (sc.get("image_query") or sc.get("image_tags")):
-                path, src = get_scene_image(lib, sc.get("image_query", ""), sc.get("image_tags", []), used, seed + k, day)
-                sc["image"] = path
-                names.append(f"{os.path.basename(path)} ({src})")
-            else:  # opening / cta: khud banai theme-art (library mein nahi bharti)
-                p = os.path.join("tmp_art_%d.jpg" % k)
-                sc["image"] = make_procedural(p, seed * 7 + k)
+            path, src = get_scene_image(lib, sc.get("image_query", ""), sc.get("image_tags", []), used, seed + k, day)
+            sc["image"] = path
+            sc["layout"] = "A" if flip % 2 == 0 else "B"
+            flip += 1
+            names.append(f"{os.path.basename(path)} ({src})")
         except Exception as e:
             print("Scene image fail, bina image ke:", str(e)[:150])
-            sc["image"] = None
     lib_prune(lib)
     save_lib(lib)
     print("Images:", names)
@@ -1338,57 +1543,74 @@ def valid(cand):
 
 def main():
     data = load_data()
+    data["videos"] = [v for v in data["videos"] if isinstance(v, dict)]
     try:
         refresh_metrics(data)
         update_learning(data)
     except Exception as e:
         print("Metrics/learning step fail (video phir bhi banega):", str(e)[:150])
 
-    n = len(data["videos"])
-    day = int(CFG["start_day"]) + n
+    day = int(CFG["start_day"]) + count_for_day(data)
     theme = pick_theme(data)
     set_theme(theme)
     style = {"pattern": random.choice(PATTERNS), "glow_y": random.choice([-120, 0, 140]),
              "particles": random.choice(["both", "flowers", "sparkles", "both"]), "seed": random.randint(1, 10 ** 6)}
     category = choose_category(data)
     region = random.choice(REGIONS)
-    recent = [v["topic"] for v in data["videos"][-80:]]
+    recent = [v.get("topic", "") for v in data["videos"][-80:]]
+    recent_lanes = [str(v.get("category", ""))[:30] for v in data["videos"][-3:]]
     hint = performance_hint(data)
-    print(f"Day {day} | theme={theme} pattern={style['pattern']} | category={category[:40]} | region={region}")
+    print(f"Day {day} | theme={theme} pattern={style['pattern']} | lane={category[:45]}")
 
-    script = None
+    mode = str(CFG.get("fact_check", "warn")).lower()
+    script, issues = None, []
     for _ in range(5):
         try:
-            cand = make_script(category, recent, region, hint)
+            cand = make_script(category, recent, region, hint, recent_lanes)
             if not valid(cand):
                 continue
-            check = fact_check(cand)
+            ok, found = True, []
+            if mode != "off":
+                try:
+                    check = fact_check(cand)
+                    ok, found = bool(check.get("ok")), check.get("issues", [])
+                    print("Fact-check:", check)
+                except Exception as e:
+                    print("Fact-check call fail:", str(e)[:150])
+                    if mode == "block":
+                        continue
         except Exception as e:
-            print("Is koshish mein script/fact-check fail:", str(e)[:200])
+            print("Is koshish mein script fail:", str(e)[:200])
             continue
-        print("Fact-check:", check)
-        if check.get("ok"):
-            script = cand
+        if ok or mode != "block":
+            script, issues = cand, ([] if ok else found)
             break
     if not script:
-        raise SystemExit("5 koshish ke baad bhi script lambai/fact-check pass nahi hui. Aaj video nahi bana. "
-                         "Kal dobara chalega.")
+        raise SystemExit("5 koshish ke baad bhi script nahi bani. Aaj video nahi bana. Kal dobara chalega.")
+    if issues:
+        print("FACT-CHECK WARNING (video phir bhi ban raha hai, post ke baad khud check karna):", issues)
 
     print("Topic:", script["topic"])
     scenes = assemble_scenes(script, day)
     image_names = attach_images(scenes, day, style["seed"])
     build_reel(scenes, day, style)
 
+    kw = str(CFG.get("gate_keyword", "NOTES")).upper()
     tags = list(script.get("hashtags", []))
     if "#IslamicFacts" not in tags:
         tags.insert(0, "#IslamicFacts")
+    notes = str(script.get("notes") or "").strip()
+    if not notes:
+        notes = "\n".join("- " + sc["speech"].replace("*", "") for sc in script["scenes"])[:600] + f"\nSource: {script['source_note']}"
     caption = (f"Day {day} | {script['topic']}\n\n{script['caption']}\n\nSource: {script['source_note']}\n\n"
+               f"Poore notes chahiye? Comment mein {kw} likho aur page follow karo, notes DM mein mil jayenge.\n\n"
                f"Follow: {CFG['handle']}\n\n" + " ".join(tags))
     with open("caption.txt", "w", encoding="utf-8") as f:
         f.write(caption)
     with open("script_review.txt", "w", encoding="utf-8") as f:
-        f.write(f"DAY {day}\nTOPIC: {script['topic']}\nCATEGORY: {category}\nTHEME: {theme}\n"
-                f"SOURCE: {script['source_note']}\nIMAGES: {image_names}\n\n")
+        f.write(f"DAY {day}\nTOPIC: {script['topic']}\nLANE: {category}\nTHEME: {theme}\n"
+                f"SOURCE: {script['source_note']}\nIMAGES: {image_names}\n"
+                f"FACT-CHECK WARNINGS: {issues or 'koi nahi'}\n\nNOTES (DM mein jayenge):\n{notes}\n\n")
         f.write("\n".join(f"{k + 1}. {s['speech']}" for k, s in enumerate(scenes)))
 
     posted = {}
@@ -1413,6 +1635,7 @@ def main():
     data["videos"].append({"date": str(datetime.date.today()), "day": day, "topic": script["topic"],
                            "category": category, "region": region, "theme": theme, "pattern": style["pattern"],
                            "hook": script["hook"]["speech"], "source_note": script["source_note"],
+                           "notes": notes[:900], "check_issues": issues,
                            "facts": " ".join(sc["speech"].replace("*", "") for sc in script["scenes"])[:900],
                            "images": image_names, "posted": posted})
     save_data(data)
