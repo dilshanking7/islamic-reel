@@ -7,10 +7,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhan
 # =====================================================================
 GEMINI_KEYS = [k.strip() for k in [os.environ.get("GEMINI_API_KEY", ""), os.environ.get("GEMINI_API_KEY2", "")] if k.strip()]
 GEMINI_KEY = GEMINI_KEYS[0]
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-lite-tts")
 TTS_VOICE = os.environ.get("TTS_VOICE", "Arlo")
-IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-2.5-flash-image")
+IMAGE_MODEL = os.environ.get("IMAGE_MODEL", "gemini-3.8-flash-image")
 PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
 META_VERSION = os.environ.get("META_API_VERSION", "v25.0")
 META_BASE = f"https://graph.facebook.com/{META_VERSION}"
