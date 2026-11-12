@@ -194,7 +194,7 @@
    ],
    "desc": "Intricate Islamic calligraphy scroll or a beautifully bound ancient book on a wooden stand in a quiet setting.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-11",
    "last_day": 1
   },
@@ -320,9 +320,9 @@
    ],
    "desc": "Interior view of an old library with tall shelves filled with ancient books and scrolls.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-11",
-   "last_day": 15
+   "last_day": 1
   },
   {
    "file": "images/ancientcity-historicallandscape-urbanvis_1.jpg",
@@ -356,9 +356,9 @@
    ],
    "desc": "Ancient city of Damascus from an aerial view, showing old walls and lush greenery.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-11",
-   "last_day": 16
+   "last_day": 1
   },
   {
    "file": "images/caravan-desertcamp-tents_1.jpg",
@@ -642,6 +642,96 @@
     "unity"
    ],
    "desc": "Intricate mosaic tiles on a floor or wall, depicting geometric unity and beauty, empty.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/chest-scrolls-manuscripts_1.jpg",
+   "tags": [
+    "chest",
+    "scrolls",
+    "manuscripts",
+    "desert",
+    "cave",
+    "glowing",
+    "wooden",
+    "filled"
+   ],
+   "desc": "Ancient, glowing, intricate wooden chest filled with old scrolls and manuscripts, in a dimly lit desert cave.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/alley-shadows-mudbrick_1.jpg",
+   "tags": [
+    "alley",
+    "shadows",
+    "mudbrick",
+    "hidden",
+    "old",
+    "dark",
+    "narrow",
+    "winding"
+   ],
+   "desc": "A dark, narrow, winding alleyway in an old mud-brick town, with shadows and a sense of hidden activity.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/chest-desert-sand_1.jpg",
+   "tags": [
+    "chest",
+    "desert",
+    "sand",
+    "scroll",
+    "hidden",
+    "wooden",
+    "partially",
+    "buried"
+   ],
+   "desc": "An old wooden chest partially buried in desert sand, with a corner of an ancient scroll peeking out.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/manuscripts-stack-velvet_1.jpg",
+   "tags": [
+    "manuscripts",
+    "stack",
+    "velvet",
+    "preserved",
+    "old",
+    "beautifully",
+    "tied",
+    "ribbons"
+   ],
+   "desc": "A stack of beautifully preserved, ancient manuscripts tied with ribbons, resting on a velvet cloth.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/book-light-knowledge_1.jpg",
+   "tags": [
+    "book",
+    "light",
+    "knowledge",
+    "pedestal",
+    "grand",
+    "single",
+    "glowing",
+    "open"
+   ],
+   "desc": "A single, glowing ancient book open on a pedestal, emitting a soft, golden light, in a dark, grand hall.",
    "source": "procedural",
    "uses": 1,
    "created": "2026-11-12",
