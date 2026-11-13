@@ -194,11 +194,10 @@ def is_posted(v):
 
 
 def count_for_day(data):
-    """Auto-post chalu ho toh sirf asli post hue videos ginti mein aate hain (test run Day nahi khate)."""
-    vids = [v for v in data["videos"] if isinstance(v, dict)]
-    if CFG.get("post_instagram", True) or CFG.get("post_youtube", False):
-        return sum(1 for v in vids if is_posted(v))
-    return len(vids)
+    """Day counter: ig_data.json me har save hua video ek Day hai (NO_POST wale test run nahi)."""
+    if os.environ.get("NO_POST"):
+        return 0
+    return len([v for v in data["videos"] if isinstance(v, dict)])
 
 
 # =====================================================================
