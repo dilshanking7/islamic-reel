@@ -42,7 +42,7 @@ def rupload(path, label):
 
 variant("reel_new.mp4", "a20.mp4", secs=20)
 variant("reel_new.mp4", "a25.mp4", secs=25)
-variant("reel_new.mp4", "a600.mp4", vf="scale=600:1067")
+variant("reel_new.mp4", "a600.mp4", vf="scale=600:1066")
 
 print("\n=== 20s x2 ===")
 r20 = [rupload("a20.mp4", f"20s try{i+1}") for i in range(2)]
