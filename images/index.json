@@ -50,9 +50,9 @@
    ],
    "desc": "Stylized illustration of an ancient library interior with scrolls and books, no human figures.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-11",
-   "last_day": 15
+   "last_day": 4
   },
   {
    "file": "images/palace-courtyard-fatimid_1.jpg",
@@ -697,9 +697,9 @@
    ],
    "desc": "An old wooden chest partially buried in desert sand, with a corner of an ancient scroll peeking out.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-12",
-   "last_day": 1
+   "last_day": 4
   },
   {
    "file": "images/manuscripts-stack-velvet_1.jpg",
@@ -841,7 +841,7 @@
    ],
    "desc": "Abstract depiction of time passing, sand flowing in an hourglass, no specific dates or numbers",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
    "last_day": 4
   },
@@ -876,6 +876,78 @@
     "cushions"
    ],
    "desc": "An ancient, dignified meeting hall with low seating cushions, soft light filtering through windows, no people",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 4
+  },
+  {
+   "file": "images/desert-dawn-calm_1.jpg",
+   "tags": [
+    "desert",
+    "dawn",
+    "calm",
+    "stillness",
+    "still",
+    "landscape",
+    "soft",
+    "light"
+   ],
+   "desc": "A calm, still desert landscape at dawn, with soft light.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 4
+  },
+  {
+   "file": "images/minaret-mosque-sky_1.jpg",
+   "tags": [
+    "minaret",
+    "mosque",
+    "sky",
+    "spiritual",
+    "reaching",
+    "towards",
+    "clear",
+    "blue"
+   ],
+   "desc": "A beautiful mosque minaret reaching towards a clear blue sky.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 4
+  },
+  {
+   "file": "images/dewdrops-leaf-nature_1.jpg",
+   "tags": [
+    "dewdrops",
+    "leaf",
+    "nature",
+    "fresh",
+    "delicate",
+    "symbolizing",
+    "freshness",
+    "resilience"
+   ],
+   "desc": "Dewdrops on a delicate leaf, symbolizing freshness and resilience.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 4
+  },
+  {
+   "file": "images/mountains-sunset-strength_1.jpg",
+   "tags": [
+    "mountains",
+    "sunset",
+    "strength",
+    "resilience",
+    "majestic",
+    "mountain",
+    "range",
+    "standing"
+   ],
+   "desc": "A majestic mountain range standing strong against a vibrant sunset.",
    "source": "procedural",
    "uses": 1,
    "created": "2026-11-13",
