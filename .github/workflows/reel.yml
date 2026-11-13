@@ -38,6 +38,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           TTS_VOICE: Arlo
         run: python ig_bot.py
 
