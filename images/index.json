@@ -194,7 +194,7 @@
    ],
    "desc": "Intricate Islamic calligraphy scroll or a beautifully bound ancient book on a wooden stand in a quiet setting.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-11",
    "last_day": 1
   },
@@ -464,9 +464,9 @@
    ],
    "desc": "A peaceful garden with various birds perched on branches, a sense of calm.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-12",
-   "last_day": 7
+   "last_day": 1
   },
   {
    "file": "images/istanbul-ottomancity-minarets_1.jpg",
@@ -735,6 +735,78 @@
    "source": "procedural",
    "uses": 1,
    "created": "2026-11-12",
+   "last_day": 1
+  },
+  {
+   "file": "images/bread-dates-plate_1.jpg",
+   "tags": [
+    "bread",
+    "dates",
+    "plate",
+    "table",
+    "food",
+    "simple",
+    "clean",
+    "dining"
+   ],
+   "desc": "Simple, clean dining table with a single plate of modest food like barley bread and dates, with a glass of water.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 1
+  },
+  {
+   "file": "images/jug-fruit-bowl_1.jpg",
+   "tags": [
+    "jug",
+    "fruit",
+    "bowl",
+    "wood",
+    "ornate",
+    "clay",
+    "water",
+    "next"
+   ],
+   "desc": "An old, ornate clay water jug next to a small bowl of fresh fruit on a rustic wooden surface in soft light.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 1
+  },
+  {
+   "file": "images/honey-olive-jar_1.jpg",
+   "tags": [
+    "honey",
+    "olive",
+    "jar",
+    "wood",
+    "natural",
+    "transparent",
+    "golden",
+    "dark"
+   ],
+   "desc": "A transparent jar of golden honey and a dark glass bottle of olive oil on a rustic wooden table with natural light.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 1
+  },
+  {
+   "file": "images/clay-pots-shelf_1.jpg",
+   "tags": [
+    "clay",
+    "pots",
+    "shelf",
+    "ceramics",
+    "collection",
+    "ceramic",
+    "containers",
+    "possibly"
+   ],
+   "desc": "Collection of ancient clay pots and ceramic containers, possibly for storing medicines or oils, arranged on a stone shelf.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
    "last_day": 1
   }
  ]
