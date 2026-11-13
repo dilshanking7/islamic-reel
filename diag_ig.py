@@ -1,4 +1,4 @@
-"""Apni 9:16 reel ko public host karke video_url se upload test. Kuch publish NAHI karta."""
+"""Reproducibility + resolution threshold. Kuch publish NAHI karta."""
 import os, time, subprocess, requests
 
 META_VERSION = os.environ.get("META_API_VERSION", "v25.0")
@@ -7,54 +7,53 @@ uid = os.environ.get("IG_USER_ID", "").strip()
 tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
 print("IG_USER_ID set:", bool(uid), "| token set:", bool(tok))
 
-src = "reel_new.mp4"
-print("local file:", os.path.getsize(src), "bytes")
+
+def variant(src, dst, secs=None, vf=None):
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src,
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-profile:v", "high", "-level", "4.1",
+           "-pix_fmt", "yuv420p", "-r", "30", "-g", "60",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart"]
+    if vf:
+        cmd += ["-vf", vf]
+    if secs:
+        cmd += ["-t", str(secs)]
+    cmd += [dst]
+    subprocess.run(cmd, check=True)
+    print(f"  [{dst}] {os.path.getsize(dst)} bytes")
 
 
-def try_host(name, cmd):
-    try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
-        url = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else ""
-        print(f"  [{name}] rc={out.returncode} url={url[:120]} err={out.stderr[:150]}")
-        return url if url.startswith("http") else None
-    except Exception as e:
-        print(f"  [{name}] exception {e}")
-        return None
+def rupload(path, label):
+    payload = {"media_type": "REELS", "upload_type": "resumable", "access_token": tok,
+               "caption": "diag", "is_ai_generated": "true"}
+    r = requests.post(f"{META_BASE}/{uid}/media", data=payload, timeout=60)
+    if r.status_code != 200:
+        print(f"  {label}: container FAIL {r.status_code}")
+        return "container_fail"
+    j = r.json()
+    cid, up = j["id"], j.get("uri") or ""
+    size = os.path.getsize(path)
+    with open(path, "rb") as f:
+        r = requests.post(up, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
+                          data=f, timeout=600)
+    ok = r.status_code == 200
+    print(f"  {label}: rupload {r.status_code} {'OK' if ok else r.text[:140]}")
+    return "ok" if ok else "fail"
 
 
-url = None
-for name, cmd in (
-    ("0x0.st", ["curl", "-sS", "-F", f"file=@{src}", "https://0x0.st"]),
-    ("transfer.sh", ["curl", "-sS", "-T", src, f"https://transfer.sh/{src}"]),
-    ("file.io", ["curl", "-sS", "-F", f"file=@{src}", "https://file.io"]),
-):
-    url = try_host(name, cmd)
-    if url:
-        print("HOSTED:", url)
-        break
+variant("reel_new.mp4", "a20.mp4", secs=20)
+variant("reel_new.mp4", "a25.mp4", secs=25)
+variant("reel_new.mp4", "a600.mp4", vf="scale=600:1067")
 
-if not url:
-    print("\nKOI HOST NAHI CHALA — video_url test skip")
-    raise SystemExit(0)
+print("\n=== 20s x2 ===")
+r20 = [rupload("a20.mp4", f"20s try{i+1}") for i in range(2)]
+print("RESULT 20s:", r20)
 
-payload = {"media_type": "REELS", "video_url": url, "caption": "diag",
-           "is_ai_generated": "true", "access_token": tok}
-r = requests.post(f"{META_BASE}/{uid}/media", data=payload, timeout=120)
-print("\ncontainer:", r.status_code, r.text[:300])
-if r.status_code != 200:
-    raise SystemExit(0)
-cid = r.json()["id"]
-print("cid:", cid)
-for i in range(20):
-    time.sleep(6)
-    s = requests.get(f"{META_BASE}/{cid}", params={"fields": "id,status_code,status", "access_token": tok}, timeout=60)
-    try:
-        j = s.json()
-    except Exception:
-        print("  parse fail", s.text[:150])
-        continue
-    print(f"  status[{i}]:", j.get("status_code"), str(j.get("status", ""))[:120])
-    if j.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
-        break
+print("\n=== 25s x3 ===")
+r25 = [rupload("a25.mp4", f"25s try{i+1}") for i in range(3)]
+print("RESULT 25s:", r25)
+
+print("\n=== 46s @ 600x1067 ===")
+r600 = [rupload("a600.mp4", "46s 600x1067")]
+print("RESULT 600x1067:", r600)
 
 print("\nDONE")
