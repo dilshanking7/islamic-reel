@@ -913,9 +913,9 @@
    ],
    "desc": "A beautiful mosque minaret reaching towards a clear blue sky.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 4
+   "last_day": 5
   },
   {
    "file": "images/dewdrops-leaf-nature_1.jpg",
@@ -952,6 +952,94 @@
    "uses": 1,
    "created": "2026-11-13",
    "last_day": 4
+  },
+  {
+   "file": "images/manuscript-stars-beautifully_1.jpg",
+   "tags": [
+    "manuscript",
+    "stars",
+    "beautifully",
+    "illuminated",
+    "arabic",
+    "celestial",
+    "bodies"
+   ],
+   "desc": "A beautifully illuminated ancient Arabic manuscript showing celestial bodies and constellations.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 5
+  },
+  {
+   "file": "images/desert-night-stars_1.jpg",
+   "tags": [
+    "desert",
+    "night",
+    "stars",
+    "dunes",
+    "vast",
+    "silent",
+    "under",
+    "dark"
+   ],
+   "desc": "Vast, silent desert dunes under a dark, star-filled night sky.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 5
+  },
+  {
+   "file": "images/astrolabe-navigation-map_1.jpg",
+   "tags": [
+    "astrolabe",
+    "navigation",
+    "map",
+    "brass",
+    "intricately",
+    "designed",
+    "lying",
+    "world"
+   ],
+   "desc": "An ancient, intricately designed astrolabe, lying on a map of the world.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 5
+  },
+  {
+   "file": "images/observatory-celestial-astronomy_1.jpg",
+   "tags": [
+    "observatory",
+    "celestial",
+    "astronomy",
+    "detailed",
+    "spheres",
+    "people",
+    "visible"
+   ],
+   "desc": "Detailed illustration of an ancient observatory with celestial spheres, no people visible.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 5
+  },
+  {
+   "file": "images/oldmap-traderoutes-geography_1.jpg",
+   "tags": [
+    "oldmap",
+    "traderoutes",
+    "geography",
+    "precision",
+    "world",
+    "marked",
+    "trade",
+    "routes"
+   ],
+   "desc": "A historical map of the world with marked trade routes, showing geographical precision.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-13",
+   "last_day": 5
   }
  ]
 }

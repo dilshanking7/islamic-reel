@@ -105,6 +105,39 @@
       "posted": {
         "instagram": "18122740885994397",
         "story": "17967914187216026"
+      },
+      "metrics": {
+        "likes": 8,
+        "comments": 4,
+        "updated": "2026-11-13"
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "day": 5,
+      "topic": "Muslim Musafiron aur Sitaron ka Raaz: Qibla ki Talaash",
+      "category": "safar aur explorers: Ibn Battuta jaise musafir, vyapar ke raaste",
+      "region": "Yemen aur Arab",
+      "theme": "teal",
+      "pattern": "diamonds",
+      "hook": "Safar mein Qibla ki sahih *simt* kaise milte thi?",
+      "source_note": "Kitab al-Manazir (Ibn al-Haytham), Tarikh al-Hind (Al-Biruni) aur Islamic astronomy par contemporary research papers.",
+      "notes": "- Islam mein Qibla ki sahih simt (direction) namaz ke liye zaroori hai.\n- Purane Muslim ulama ne astronomy aur geography par gehri research ki.\n- Sitaron ki position (jaise Dhruv Tara ya Polaris) se simt ka andaza lagaya jata tha.\n- Astrolabe jaise instruments Qibla aur waqt pata karne mein madad karte the.\n- Al-Biruni aur Ibn al-Haytham jaise scientists ne is ilm ko aage badhaya.\n- Yeh ilm sirf ibadat nahi, safar aur map-making mein bhi kaam aaya.\nSource: Kitab al-Manazir, Tarikh al-Hind.",
+      "check_issues": [
+        "While Ibn al-Haytham (Alhazen) was a pivotal scientist, his primary contributions were in optics, mathematics, and physics, notably through his 'Kitab al-Manazir' (Book of Optics). He is not typically recognized as a central figure in *advancing specific methods or algorithms for Qibla determination* in the same direct manner as Al-Biruni or other dedicated astronomers. 'Kitab al-Manazir' itself is not a primary source for Qibla finding methods. His work on geometry provided foundational tools, but his direct involvement in Qibla calculation development is less prominent than implied in the context of this script."
+      ],
+      "facts": "Imagine... registaan mein, ghane andhere mein. Namaz ka waqt... par Qibla kidhar hai? Muslim ulama ne sitaron ko samjha. Unhone astronomy se Qibla dhoondha. Safar, science, aur ibadat ka khoobsurat mel!",
+      "images": [
+        "manuscript-stars-beautifully_1.jpg (procedural)",
+        "desert-night-stars_1.jpg (procedural)",
+        "astrolabe-navigation-map_1.jpg (procedural)",
+        "observatory-celestial-astronomy_1.jpg (procedural)",
+        "oldmap-traderoutes-geography_1.jpg (procedural)",
+        "minaret-mosque-sky_1.jpg (library)"
+      ],
+      "posted": {
+        "instagram": "18113829641592961",
+        "story": "17887134015625902"
       }
     }
   ]
