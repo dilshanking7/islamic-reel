@@ -40,10 +40,11 @@ DEFAULT_CFG = {
     "tagline": "Roz ek naya Islamic fact",
     "start_day": 1,
     "salam_text": "Assalamualaikum dosto!",
-    "intro_text": "Main hoon {name}, aur ye hai {series}.",
-    "day_text": "Aaj ka fact, Day {day}.",
-    "lead_text": "Chaliye, shuru se shuru karte hain.",
-    "cta_text": "Is topic ke poore notes aur source chahiye? Comment mein {kw} likho, aur follow zaroor karna!",
+    "max_seconds": 45,                 # isse lambi hui toh thoda tez kar dete hain (Meta kuch accounts par lambi Reels reject karta hai)
+    "intro_text": "Main hoon {name}, ye hai {series}.",
+    "day_text": "Aaj Day {day}.",
+    "lead_text": "Chaliye shuru karte hain.",
+    "cta_text": "Notes ke liye comment mein {kw} likho, aur follow karo!",
     "gate_keyword": "NOTES",
     "music_volume": 0.09,
     "theme": "random",                # "random" = har video alag rang, ya emerald/maroon/midnight/brown/plum
@@ -395,8 +396,8 @@ Pichle videos ke lane: {recent_lanes}. Is baar bilkul alag qism ka topic lo (har
 {hint}
 
 Ek reel ka content likho. Teen hisse:
-(A) hook: sabse pehli line (8-14 shabd). Curiosity jagaye, scroll rokne layak ho, lekin jawab poora na khole.
-(B) scenes: poori baat SHURU SE (5-7 scenes, kul 45-75 shabd). Hook ki line dohrao mat.
+(A) hook: sabse pehli line (6-12 shabd). Curiosity jagaye, scroll rokne layak ho, lekin jawab poora na khole.
+(B) scenes: poori baat SHURU SE (4-6 scenes, kul 30-55 shabd, chhoti aur tez). Hook ki line dohrao mat.
 (C) notes: is topic ke 5-7 chhote points aur source, taaki DM mein bheje ja sakein (kul 700 character se kam, har line alag).
 Rules:
 - Topic koi bhi Islamic ho sakta hai: hadees ka matlab, sunnat ka tarika, akhlaq, dua, qissa-sabaq, itihaas, vigyan, jagah, Arabic alfaaz.
@@ -406,7 +407,7 @@ Rules:
 - Jin masail mein ulama ki raay alag hai wahan ek hi taraf ka faisla mat sunao, "ulama ki raay alag hai" kaho. Apni taraf se fatwa mat do.
 - Kisi firqe, mazhab ya insaan ki burai, nafrat aur rajneeti nahi.
 - Saal, naam, jagah sahi ho. Exact figure pata na ho toh "lagbhag".
-- speech: bolne wale andaz mein, Roman Hinglish, chhote vakya. Har scene mein 1-2 vakya (8-14 shabd).
+- speech: bolne wale andaz mein, Roman Hinglish, chhote vakya. Har scene mein 1 vakya (6-11 shabd).
   Bhaav ke liye "..." (ruk kar) aur "!" (josh). Har scene mein 1-2 sabse khaas shabdon ko *star* se gher do.
 - Aakhir mein CTA mat likhna. Salam/intro bhi mat likhna, wo alag se judta hai.
 - emotion_en: English mein awaaz ka bhaav, har scene mein alag ("excited and fast", "hushed and mysterious", "serious and deep", "gentle and caring", "proud and warm").
@@ -1397,6 +1398,19 @@ def final_pass(inp, out, particles_kind="both", seed=11):
     run(cmd)
 
 
+def fit_duration(src, dst, max_s, max_factor=1.2):
+    total = dur_of(src)
+    f = min(total / max_s, max_factor)
+    if f <= 1.03:
+        return src
+    print(f"Video {total:.0f}s ki hai, {max_s}s ke andar laane ke liye {f:.2f}x tez kar rahe hain.")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex",
+         f"[0:v]setpts=PTS/{f:.4f}[v];[0:a]atempo={f:.4f}[a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
+         "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k",
+         "-ar", "44100", "-ac", "2", dst])
+    return dst
+
+
 def build_reel(scenes, day, style, out="reel.mp4"):
     make_background(day, pattern=style["pattern"], glow_y=style["glow_y"])
     engines = []
@@ -1418,7 +1432,8 @@ def build_reel(scenes, day, style, out="reel.mp4"):
         for i in range(len(scenes)):
             f.write(f"file 'sc{i}.mp4'\n")
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "raw.mp4"])
-    final_pass("raw.mp4", out, particles_kind=style["particles"], seed=style["seed"])
+    fitted = fit_duration("raw.mp4", "raw_fit.mp4", float(CFG.get("max_seconds", 45)))
+    final_pass(fitted, out, particles_kind=style["particles"], seed=style["seed"])
     print("Voice engines:", engines)
     return out
 
@@ -1538,8 +1553,62 @@ def ensure_ig_ready(path):
     return path
 
 
-def _ig_attempt(video_path, caption, media_type, uid, tok):
-    payload = {"media_type": media_type, "upload_type": "resumable", "access_token": tok}
+def make_safe_copy(src, dst="reel_safe.mp4"):
+    """Dobara encode: Main profile, level 4.0, steady 5 Mbps, AAC 48kHz 128k (Meta ke Reels spec ke andar)."""
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-c:v", "libx264", "-profile:v", "main", "-level", "4.0",
+         "-pix_fmt", "yuv420p", "-r", "30", "-g", "60", "-b:v", "4M", "-maxrate", "5M", "-bufsize", "10M",
+         "-x264-params", "open-gop=0", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+         "-movflags", "+faststart", "-use_editlist", "0", dst])
+    return dst
+
+
+def github_public_url(path):
+    """Private repo mein bhi kaam karta hai: GitHub Release asset ka thodi der ke liye public (signed) link banata hai.
+    Return: (url, cleanup_function)."""
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not (token and repo):
+        raise RuntimeError("GITHUB_TOKEN / GITHUB_REPOSITORY nahi mile (workflow mein GITHUB_TOKEN env chahiye)")
+    H = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    tag = f"tmp-reel-{int(time.time())}"
+    r = requests.post(f"https://api.github.com/repos/{repo}/releases", headers=H, timeout=60,
+                      json={"tag_name": tag, "name": tag, "prerelease": True, "draft": False})
+    if r.status_code not in (200, 201):
+        raise RuntimeError(f"Release nahi bani: {r.status_code} {r.text[:200]}")
+    rel = r.json()
+
+    def cleanup():
+        try:
+            requests.delete(f"https://api.github.com/repos/{repo}/releases/{rel['id']}", headers=H, timeout=30)
+            requests.delete(f"https://api.github.com/repos/{repo}/git/refs/tags/{tag}", headers=H, timeout=30)
+        except Exception:
+            pass
+
+    try:
+        up = rel["upload_url"].split("{")[0] + "?name=reel.mp4"
+        with open(path, "rb") as f:
+            a = requests.post(up, headers={**H, "Content-Type": "video/mp4"}, data=f, timeout=600)
+        if a.status_code not in (200, 201):
+            raise RuntimeError(f"Asset upload fail: {a.status_code} {a.text[:200]}")
+        asset = a.json()
+        d = requests.get(asset["url"], headers={**H, "Accept": "application/octet-stream"}, allow_redirects=False, timeout=60)
+        url = d.headers.get("Location") if d.status_code in (301, 302, 303, 307) else None
+        if not url:
+            url = asset.get("browser_download_url")
+        if not url:
+            raise RuntimeError(f"Public link nahi mila: {d.status_code}")
+        return url, cleanup
+    except Exception:
+        cleanup()
+        raise
+
+
+def _ig_attempt(video_path, caption, media_type, uid, tok, video_url=None):
+    payload = {"media_type": media_type, "access_token": tok}
+    if video_url:
+        payload["video_url"] = video_url
+    else:
+        payload["upload_type"] = "resumable"
     if media_type == "REELS":
         payload["caption"] = caption[:2150]
         if CFG.get("instagram_ai_label", True):
@@ -1549,13 +1618,14 @@ def _ig_attempt(video_path, caption, media_type, uid, tok):
         raise RuntimeError(f"Instagram {media_type} container nahi bana: {r.status_code} {r.text[:300]}")
     j = r.json()
     cid = j["id"]
-    up = j.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{META_VERSION}/{cid}"
-    size = os.path.getsize(video_path)
-    with open(video_path, "rb") as f:
-        r = requests.post(up, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
-                          data=f, timeout=600)
-    if r.status_code != 200:
-        raise RuntimeError(f"Instagram video upload fail: {r.status_code} {r.text[:300]}")
+    if not video_url:
+        up = j.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{META_VERSION}/{cid}"
+        size = os.path.getsize(video_path)
+        with open(video_path, "rb") as f:
+            r = requests.post(up, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
+                              data=f, timeout=600)
+        if r.status_code != 200:
+            raise RuntimeError(f"Instagram video upload fail: {r.status_code} {r.text[:300]}")
     status = ""
     for _ in range(60):
         time.sleep(10)
@@ -1578,16 +1648,35 @@ def post_instagram(video_path, caption, media_type="REELS"):
         print("Instagram: IG_USER_ID / IG_ACCESS_TOKEN secret nahi mile, auto-post skip.")
         return None
     video_path = ensure_ig_ready(video_path)
+    try:
+        dur = dur_of(video_path)
+        if dur > 45:
+            print(f"DHYAN: video {dur:.0f} second ki hai. Kuch accounts par Meta API 40-45 second se lambi Reels reject karta hai.")
+    except Exception:
+        pass
     cid, last = None, None
-    for attempt in range(1, 4):               # upload/processing fail ho toh naye container ke saath dobara
+    modes = ["direct", "safe", "link"]
+    for n, mode in enumerate(modes, 1):
+        cleanup = None
         try:
-            cid = _ig_attempt(video_path, caption, media_type, uid, tok)
+            if mode == "direct":
+                cid = _ig_attempt(video_path, caption, media_type, uid, tok)
+            elif mode == "safe":
+                cid = _ig_attempt(make_safe_copy(video_path), caption, media_type, uid, tok)
+            else:
+                url, cleanup = github_public_url(video_path)
+                print("Public link se koshish (GitHub Release)...")
+                cid = _ig_attempt(video_path, caption, media_type, uid, tok, video_url=url)
+            print(f"Instagram {media_type}: '{mode}' tareeke se upload/processing ho gayi.")
             break
         except Exception as e:
             last = e
-            print(f"Instagram {media_type} koshish {attempt}/3 fail: {str(e)[:260]}")
-            if attempt < 3:
-                time.sleep(30 * attempt)
+            print(f"Instagram {media_type} koshish {n}/3 ('{mode}') fail: {str(e)[:260]}")
+            if n < len(modes):
+                time.sleep(20)
+        finally:
+            if cleanup:
+                cleanup()
     if not cid:
         raise last
     p = requests.post(f"{META_BASE}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=60)
@@ -1632,7 +1721,7 @@ def valid(cand):
         hook_words = len(cand["hook"]["speech"].split())
         story_words = sum(len(s["speech"].split()) for s in cand["scenes"])
         n = len(cand["scenes"])
-        ok = 7 <= hook_words <= 18 and 40 <= story_words <= 85 and 4 <= n <= 8
+        ok = 6 <= hook_words <= 16 and 28 <= story_words <= 62 and 4 <= n <= 7
         if not ok:
             print(f"Script ki lambai theek nahi (hook {hook_words}, story {story_words} shabd, {n} scenes), dobara...")
         return ok
