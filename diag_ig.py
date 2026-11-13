@@ -1,42 +1,44 @@
-"""Repeatability test — same file ko baar baar upload karke success rate dekhta hai."""
+"""video_url (standard upload) raasta test — rupload bypass. Kuch publish NAHI karta."""
 import os, time, requests
 
 META_VERSION = os.environ.get("META_API_VERSION", "v25.0")
 META_BASE = f"https://graph.facebook.com/{META_VERSION}"
 uid = os.environ.get("IG_USER_ID", "").strip()
 tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+print("IG_USER_ID set:", bool(uid), "| token set:", bool(tok))
 
 
-def once(path, tag):
-    payload = {"media_type": "REELS", "upload_type": "resumable", "access_token": tok,
-               "caption": "diag", "is_ai_generated": "true"}
-    r = requests.post(f"{META_BASE}/{uid}/media", data=payload, timeout=60)
+def container_with_url(url, label, media_type="REELS"):
+    print(f"\n===== {label} | {media_type} =====")
+    payload = {"media_type": media_type, "video_url": url, "caption": "diag",
+               "is_ai_generated": "true", "access_token": tok}
+    r = requests.post(f"{META_BASE}/{uid}/media", data=payload, timeout=120)
+    print("  create:", r.status_code, r.text[:300])
     if r.status_code != 200:
-        print(f"  {tag}: container FAIL {r.status_code} {r.text[:120]}")
-        return "container_fail"
-    j = r.json()
-    cid, up = j["id"], j.get("uri") or ""
-    size = os.path.getsize(path)
-    with open(path, "rb") as f:
-        r = requests.post(up, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)},
-                          data=f, timeout=600)
-    ok = (r.status_code == 200)
-    print(f"  {tag}: rupload {r.status_code} {'OK' if ok else r.text[:160]}")
-    return "ok" if ok else "fail"
+        return None
+    cid = r.json()["id"]
+    print("  cid:", cid)
+    for i in range(12):
+        time.sleep(5)
+        s = requests.get(f"{META_BASE}/{cid}",
+                         params={"fields": "status_code,status,video_status", "access_token": tok}, timeout=60)
+        try:
+            j = s.json()
+        except Exception:
+            print("  status: parse fail", s.text[:150])
+            continue
+        sc = j.get("status_code", "")
+        print(f"  status[{i}]:", sc, str(j.get("status", ""))[:80])
+        if sc in ("FINISHED", "ERROR", "EXPIRED"):
+            print("  FULL:", str(j)[:800])
+            return sc
+    return "timeout"
 
 
-print("=== 46s reel (reel_new.mp4) ko 6 baar upload ===")
-res = []
-for i in range(1, 7):
-    res.append(once("reel_new.mp4", f"try{i}"))
-    time.sleep(3)
-print("RESULT 46s:", res, "-> success", res.count("ok"), "/ 6")
+container_with_url("https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+                   "60s public video via video_url")
 
-print("\n=== 25s reel ko 4 baar upload ===")
-res = []
-for i in range(1, 5):
-    res.append(once("t_25s.mp4", f"try{i}"))
-    time.sleep(3)
-print("RESULT 25s:", res, "-> success", res.count("ok"), "/ 4")
+container_with_url("https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+                   "596s public video via video_url")
 
 print("\nDONE")
