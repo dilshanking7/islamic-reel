@@ -75,9 +75,9 @@
         "story": "18141244306628674"
       },
       "metrics": {
-        "likes": 4,
+        "likes": 10,
         "comments": 4,
-        "updated": "2026-11-13"
+        "updated": "2026-11-14"
       }
     },
     {
@@ -109,7 +109,7 @@
       "metrics": {
         "likes": 8,
         "comments": 4,
-        "updated": "2026-11-13"
+        "updated": "2026-11-14"
       }
     },
     {
@@ -138,6 +138,41 @@
       "posted": {
         "instagram": "18113829641592961",
         "story": "17887134015625902"
+      },
+      "metrics": {
+        "likes": 5,
+        "comments": 4,
+        "updated": "2026-11-14"
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "day": 6,
+      "topic": "Qana'at (Contentment): Salman al-Farsi (RA) ka Sabaq",
+      "category": "qissa aur sabaq: purane buzurgon, scholars ya mashhoor waqiyat (kisi ki tasveer nahi, sirf bayaan) se seekh",
+      "region": "Mughal daur",
+      "theme": "brown",
+      "pattern": "dots",
+      "hook": "Ek *sipahsalar* ne sona-chandi kyun *thukra* diya?",
+      "source_note": "Seerat Sahaba (Hazrat Salman al-Farsi RA ke waqiyat), Hilyat al-Awliya wa Tabaqat al-Asfiya (Abu Nu'aym al-Isfahani)",
+      "notes": "- Hazrat Salman al-Farsi (RA) Iran se thay. Woh Nabi Kareem sallallahu alaihi wasallam ke *Sahabi* aur ahli bait mein se the.\n- Unhe Madeenah ke ilaaqe *Mada'in* ka Governor banaya gaya tha.\n- Hukumat ke dauran bhi unhone *saadgi* aur qana'at ko nahi chhoda.\n- Woh sirf utni cheezon par *guzara* karte the jo zarurat ke liye kaafi ho.\n- Qana'at ka matlab hai Allah ne jo diya us par *raazi* rehna aur dil ko sukoon dena.\n- Yeh daulat insaan ko *duniya* ki laalach se azad karti hai.\n- Nabi Kareem ne farmaya: \"Jisne Islam qubool kiya, jise *kaafi rizq* diya gaya aur Allah ne use us par qana'at di, woh kamyaab ho gaya.\" (Sahih Muslim)\nSource: Sahih Muslim (Hadith related to contentment), Seerat Sahaba, Hilyat al-Awliya.",
+      "check_issues": [
+        "Script mein kaha gaya hai ki Salman Farsi (RA) Madeenah ke Governor the, jabki sahih itihas ke mutabiq woh Mada'in (Persia ke ilaaqe mein) ke Governor the. Notes mein iski durustgi ki gayi hai, lekin script mein galti maujood hai.",
+        "Script mein 'Ek din unhone sone ki thaili dekhi. Salman (RA) ne use chhua tak nahi. Bole, \"Meri daulat mere dil mein hai!\"' is waqiye ka zikr hai. Jabki Salman (RA) ki qana'at aur duniya se be-raghbati mashhoor hai, is khaas waqiye aur is jumle ('Meri daulat mere dil mein hai!') ka koi mustanad aur seedha hawala (Seerat Sahaba ya Hilyat al-Awliya mein) wazeh taur par nahi milta. Yeh unke kirdar ki ek aam tasveer ho sakti hai, lekin ek khaas waqiye ke taur par iski tasdeeq mushkil hai."
+      ],
+      "facts": "Salman Farsi (RA) Madeenah ke Governor the. Log unki saadgi dekh kar hairaan hote. Ek din unhone sone ki thaili dekhi. Salman (RA) ne use chhua tak nahi. Bole, \"Meri daulat mere dil mein hai!\" Asal khushi qana'at mein chhipi hai.",
+      "images": [
+        "gold-silver-treasury_1.jpg (procedural)",
+        "map-city-landscape_1.jpg (procedural)",
+        "mud-house-simple_1.jpg (procedural)",
+        "pouch-gold-coins_1.jpg (procedural)",
+        "hand-empty-plain_1.jpg (procedural)",
+        "desert-dawn-calm_1.jpg (library)",
+        "flower-desert-bloom_1.jpg (procedural)"
+      ],
+      "posted": {
+        "instagram": "18112482635623236",
+        "story": "18229221424338198"
       }
     }
   ]

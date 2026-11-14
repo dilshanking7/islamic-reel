@@ -895,9 +895,9 @@
    ],
    "desc": "A calm, still desert landscape at dawn, with soft light.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 4
+   "last_day": 6
   },
   {
    "file": "images/minaret-mosque-sky_1.jpg",
@@ -1040,6 +1040,113 @@
    "uses": 1,
    "created": "2026-11-13",
    "last_day": 5
+  },
+  {
+   "file": "images/gold-silver-treasury_1.jpg",
+   "tags": [
+    "gold",
+    "silver",
+    "treasury",
+    "coins",
+    "grand",
+    "filled",
+    "artifacts",
+    "untouched"
+   ],
+   "desc": "An ancient, grand treasury filled with gold coins and silver artifacts, untouched.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-14",
+   "last_day": 6
+  },
+  {
+   "file": "images/map-city-landscape_1.jpg",
+   "tags": [
+    "map",
+    "city",
+    "landscape",
+    "region",
+    "madain",
+    "simple",
+    "serene"
+   ],
+   "desc": "A historical map showing the region of Madain, an ancient city with a simple, serene landscape.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-14",
+   "last_day": 6
+  },
+  {
+   "file": "images/mud-house-simple_1.jpg",
+   "tags": [
+    "mud",
+    "house",
+    "simple",
+    "dwelling",
+    "rustic",
+    "made",
+    "bricks",
+    "minimal"
+   ],
+   "desc": "Simple, rustic dwelling made of mud bricks, with minimal furnishings inside.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-14",
+   "last_day": 6
+  },
+  {
+   "file": "images/pouch-gold-coins_1.jpg",
+   "tags": [
+    "pouch",
+    "gold",
+    "coins",
+    "leather",
+    "small",
+    "filled",
+    "glimmering",
+    "lying"
+   ],
+   "desc": "A small, old leather pouch filled with glimmering gold coins, lying on a plain surface.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-14",
+   "last_day": 6
+  },
+  {
+   "file": "images/hand-empty-plain_1.jpg",
+   "tags": [
+    "hand",
+    "empty",
+    "plain",
+    "background",
+    "outstretched",
+    "symbolizing",
+    "rejection",
+    "against"
+   ],
+   "desc": "An empty, outstretched hand, symbolizing rejection, against a plain background.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-14",
+   "last_day": 6
+  },
+  {
+   "file": "images/flower-desert-bloom_1.jpg",
+   "tags": [
+    "flower",
+    "desert",
+    "bloom",
+    "joy",
+    "blooming",
+    "symbolizing",
+    "unexpected",
+    "richness"
+   ],
+   "desc": "A beautiful, blooming flower in a desert, symbolizing unexpected joy and richness in simplicity.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-14",
+   "last_day": 6
   }
  ]
 }
