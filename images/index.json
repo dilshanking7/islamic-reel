@@ -769,9 +769,9 @@
    ],
    "desc": "An old, ornate clay water jug next to a small bowl of fresh fruit on a rustic wooden surface in soft light.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 1
+   "last_day": 7
   },
   {
    "file": "images/honey-olive-jar_1.jpg",
@@ -787,9 +787,9 @@
    ],
    "desc": "A transparent jar of golden honey and a dark glass bottle of olive oil on a rustic wooden table with natural light.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 1
+   "last_day": 7
   },
   {
    "file": "images/clay-pots-shelf_1.jpg",
@@ -966,9 +966,9 @@
    ],
    "desc": "A beautifully illuminated ancient Arabic manuscript showing celestial bodies and constellations.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 5
+   "last_day": 7
   },
   {
    "file": "images/desert-night-stars_1.jpg",
@@ -1147,6 +1147,60 @@
    "uses": 1,
    "created": "2026-11-14",
    "last_day": 6
+  },
+  {
+   "file": "images/manuscript-patterns-gold_1.jpg",
+   "tags": [
+    "manuscript",
+    "patterns",
+    "gold",
+    "illuminated",
+    "quranic",
+    "page",
+    "geometric",
+    "visible"
+   ],
+   "desc": "An ancient, illuminated Quranic manuscript page with intricate geometric patterns, no visible text.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-14",
+   "last_day": 7
+  },
+  {
+   "file": "images/desert-palm-sun_1.jpg",
+   "tags": [
+    "desert",
+    "palm",
+    "sun",
+    "morning",
+    "serene",
+    "landscape",
+    "lone",
+    "date"
+   ],
+   "desc": "A serene desert landscape with a lone date palm tree, bathed in soft morning light.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-14",
+   "last_day": 7
+  },
+  {
+   "file": "images/mortar-pestle-brass_1.jpg",
+   "tags": [
+    "mortar",
+    "pestle",
+    "brass",
+    "herbs",
+    "antique",
+    "arabian",
+    "dried",
+    "beside"
+   ],
+   "desc": "An antique Arabian brass mortar and pestle with dried herbs beside it, on a wooden table.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-14",
+   "last_day": 7
   }
  ]
 }
