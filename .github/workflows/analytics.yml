@@ -1,0 +1,44 @@
+name: Reel Analytics & Learning Report
+
+on:
+  schedule:
+    - cron: "0 4 */5 * *" # approx every 5 days, 09:30 India time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reel-analytics
+  cancel-in-progress: false
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install analytics dependency
+        run: python -m pip install requests
+      - name: Collect metrics and create learning report
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          META_GRAPH_VERSION: v24.0
+          REPORT_SMTP_HOST: ${{ secrets.REPORT_SMTP_HOST }}
+          REPORT_SMTP_PORT: ${{ secrets.REPORT_SMTP_PORT }}
+          REPORT_SMTP_USER: ${{ secrets.REPORT_SMTP_USER }}
+          REPORT_SMTP_PASSWORD: ${{ secrets.REPORT_SMTP_PASSWORD }}
+          REPORT_TO_EMAIL: ${{ secrets.REPORT_TO_EMAIL }}
+        run: python analytics/run_analytics.py
+      - name: Save analytics history
+        run: |
+          git config user.name "reel-analytics-bot"
+          git config user.email "reel-analytics-bot@users.noreply.github.com"
+          git add analytics/history.json analytics/report.json
+          git diff --cached --quiet || git commit -m "update Reel analytics report"
+          git pull --rebase
+          git push
