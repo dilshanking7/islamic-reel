@@ -122,9 +122,9 @@
    ],
    "desc": "An ancient market square bustling with activity, showing societal life and prosperity.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-11",
-   "last_day": 15
+   "last_day": 8
   },
   {
    "file": "images/mediterranean-port-city_1.jpg",
@@ -733,9 +733,9 @@
    ],
    "desc": "A single, glowing ancient book open on a pedestal, emitting a soft, golden light, in a dark, grand hall.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-12",
-   "last_day": 1
+   "last_day": 8
   },
   {
    "file": "images/bread-dates-plate_1.jpg",
@@ -1201,6 +1201,77 @@
    "uses": 1,
    "created": "2026-11-14",
    "last_day": 7
+  },
+  {
+   "file": "images/library-manuscript-light_1.jpg",
+   "tags": [
+    "library",
+    "manuscript",
+    "light",
+    "dimly",
+    "beams",
+    "scientific",
+    "stand"
+   ],
+   "desc": "A dimly lit ancient library with light beams, an old scientific manuscript on a stand.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-15",
+   "last_day": 8
+  },
+  {
+   "file": "images/light-dark-room_1.jpg",
+   "tags": [
+    "light",
+    "dark",
+    "room",
+    "sunlight",
+    "streaming",
+    "through",
+    "small",
+    "hole"
+   ],
+   "desc": "Sunlight streaming through a small hole into a dark room, creating an inverted image on a wall.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-15",
+   "last_day": 8
+  },
+  {
+   "file": "images/diagram-optics-instrument_1.jpg",
+   "tags": [
+    "diagram",
+    "optics",
+    "instrument",
+    "science",
+    "drawing",
+    "optical",
+    "scientific",
+    "aged"
+   ],
+   "desc": "An intricate drawing of an optical diagram or an ancient scientific instrument, on aged parchment.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-15",
+   "last_day": 8
+  },
+  {
+   "file": "images/camera-obscura-diagram_1.jpg",
+   "tags": [
+    "camera",
+    "obscura",
+    "diagram",
+    "invention",
+    "simple",
+    "early",
+    "setup",
+    "light"
+   ],
+   "desc": "A simple, early diagram of a camera obscura setup with light rays and a projected image.",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-15",
+   "last_day": 8
   }
  ]
 }

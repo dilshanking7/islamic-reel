@@ -77,7 +77,7 @@
       "metrics": {
         "likes": 10,
         "comments": 4,
-        "updated": "2026-11-14"
+        "updated": "2026-11-15"
       }
     },
     {
@@ -109,7 +109,7 @@
       "metrics": {
         "likes": 8,
         "comments": 4,
-        "updated": "2026-11-14"
+        "updated": "2026-11-15"
       }
     },
     {
@@ -142,7 +142,7 @@
       "metrics": {
         "likes": 5,
         "comments": 4,
-        "updated": "2026-11-14"
+        "updated": "2026-11-15"
       }
     },
     {
@@ -175,9 +175,9 @@
         "story": "18229221424338198"
       },
       "metrics": {
-        "likes": 6,
-        "comments": 1,
-        "updated": "2026-11-14"
+        "likes": 8,
+        "comments": 2,
+        "updated": "2026-11-15"
       }
     },
     {
@@ -204,7 +204,43 @@
       "posted": {
         "instagram": "18230278786339738",
         "story": "18160544536510946"
+      },
+      "metrics": {
+        "likes": 17,
+        "comments": 4,
+        "updated": "2026-11-15"
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "day": 8,
+      "topic": "Camera ke buniyadi usool: Ibn al-Haytham ka nazariya",
+      "category": "vigyan aur khoj: Muslim scientists ke avishkar aur unki soch",
+      "region": "Indonesia aur Malaysia",
+      "theme": "maroon",
+      "pattern": "waves",
+      "hook": "Kya aap jaante hain... *camera* ka *pehla* khayal kahan se aaya?",
+      "source_note": "Kitab al-Manazir (Ibn al-Haytham), UNESCO, George Sarton (Introduction to the History of Science)",
+      "notes": "- Ibn al-Haytham (965-1040 AD) ko \"Father of Optics\" kaha jata hai. \n- Unhone roshni ke direct safar aur aankhon ke kaam karne ka sahi tareeka bataya. \n- Unka sabse mashhoor kaam \"Kitab al-Manazir\" (Book of Optics) hai. \n- Is kitaab mein camera obscura ka sabse pehla *detailed* description tha. \n- Camera obscura ne aage chal kar modern photography ki buniyad rakhi. \n- Unki khojon ne Europe ke Renaissance scientists ko bhi mutassir kiya. \nSource: Kitab al-Manazir (Ibn al-Haytham), UNESCO",
+      "check_issues": [
+        "Script mein '10vi sadi mein' kaha gaya hai, jabki Ibn al-Haytham ka sabse mashhoor kaam 'Kitab al-Manazir' (jismein roshni ke raaz aur camera obscura ka zikr hai) 11vi sadi (lagbhag 1021 AD) mein mukammal hua tha. Unka kaam 10vi aur 11vi sadi dono mein phaila hua tha, lekin mukhya avishkar 11vi sadi ke shuruat mein the.",
+        "Script mein 'Baghdad ke ek scientist ne' kaha gaya hai. Jabki Ibn al-Haytham Basra mein paida hue the aur unhone apna zyadatar kaam, jismein 'Kitab al-Manazir' bhi shamil hai, Cairo (Egypt) mein kiya tha. Baghdad mein bhi unka waqt guzra tha, lekin unke optics ke mukhya avishkar Cairo se zyada jude hain."
+      ],
+      "facts": "10vi sadi mein, Baghdad ke ek scientist ne... ...roshni ke raaz ko pehli baar samjha! Naam tha unka Ibn al-Haytham, jinhe Alhazen bhi kehte hain. Unhone Kitab al-Manazir mein optics ke usool likhe. Isi se camera obscura ka buniyadi idea nikla!",
+      "images": [
+        "library-manuscript-light_1.jpg (procedural)",
+        "market-city-ancient_1.jpg (library)",
+        "light-dark-room_1.jpg (procedural)",
+        "diagram-optics-instrument_1.jpg (procedural)",
+        "book-light-knowledge_1.jpg (library)",
+        "camera-obscura-diagram_1.jpg (procedural)"
+      ],
+      "posted": {
+        "instagram": "17919730761265359",
+        "story": "17961537393016620"
       }
     }
-  ]
+  ],
+  "learning": "Initial data se lagta hai ki 'sehat aur khana' category aur curiosity-driven, question-based hooks (jaise 'kya aap jaante hain?') kaafi achha perform kar rahe hain. 'Yemen aur Arab' region aur 'sand' jaise themes bhi high scores la rahe hain. Agle videos mein in areas par focus karna growth ke liye helpful ho sakta hai.",
+  "learning_at": 7
 }
