@@ -68,9 +68,9 @@
    ],
    "desc": "Ornate Fatimid palace courtyard architecture with intricate carvings and tiles.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-11",
-   "last_day": 15
+   "last_day": 9
   },
   {
    "file": "images/desk-scholarly-quill_1.jpg",
@@ -320,9 +320,9 @@
    ],
    "desc": "Interior view of an old library with tall shelves filled with ancient books and scrolls.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-11",
-   "last_day": 1
+   "last_day": 9
   },
   {
    "file": "images/ancientcity-historicallandscape-urbanvis_1.jpg",
@@ -823,9 +823,9 @@
    ],
    "desc": "Old parchment scroll with subtle Islamic geometric patterns, ancient map hints, illuminated manuscript style",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 4
+   "last_day": 9
   },
   {
    "file": "images/hourglass-sand-time_1.jpg",
@@ -1272,6 +1272,60 @@
    "uses": 1,
    "created": "2026-11-15",
    "last_day": 8
+  },
+  {
+   "file": "images/fez-medina-architecture_1.jpg",
+   "tags": [
+    "fez",
+    "medina",
+    "architecture",
+    "minaret",
+    "aerial",
+    "moroccan",
+    "minarets",
+    "visible"
+   ],
+   "desc": "Aerial view of ancient Fez medina with traditional Moroccan architecture, minarets visible",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-15",
+   "last_day": 9
+  },
+  {
+   "file": "images/university-fez-morocco_1.jpg",
+   "tags": [
+    "university",
+    "fez",
+    "morocco",
+    "building",
+    "grand",
+    "exterior",
+    "karaouine",
+    "moroccan"
+   ],
+   "desc": "Grand exterior of Al-Karaouine University, traditional Moroccan building, large wooden doors",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-15",
+   "last_day": 9
+  },
+  {
+   "file": "images/globe-knowledge-maps_1.jpg",
+   "tags": [
+    "globe",
+    "knowledge",
+    "maps",
+    "astrolabe",
+    "lines",
+    "indicating",
+    "spread",
+    "trade"
+   ],
+   "desc": "A globe with lines indicating spread of knowledge, ancient maps showing trade routes, compass and astrolabe",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-15",
+   "last_day": 9
   }
  ]
 }

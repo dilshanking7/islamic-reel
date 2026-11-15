@@ -238,6 +238,39 @@
       "posted": {
         "instagram": "17919730761265359",
         "story": "17961537393016620"
+      },
+      "metrics": {
+        "likes": 3,
+        "comments": 0,
+        "updated": "2026-11-15"
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "day": 9,
+      "topic": "Duniya ki Pehli University: Al-Karaouine",
+      "category": "itihaas: Islamic civilization ke dilchasp aur kam sune waqiyat",
+      "region": "Fez aur Morocco",
+      "theme": "midnight",
+      "pattern": "waves",
+      "hook": "Kya aap jaante hain duniya ki *pehli* university kahaan thi?",
+      "source_note": "UNESCO aur Guinness World Records ne Al-Karaouine ko duniya ki sabse purani, lagatar chalne wali degree-granting university mana hai. Tareekhi sources: Ibn Abi Zar's Rawd al-Qirtas.",
+      "notes": "- Al-Karaouine University ki buniyad 859 CE mein Fatima al-Fihri ne rakhi thi.\n- Ye Morocco ke Fez shahar mein waqei hai.\n- UNESCO aur Guinness World Records isse duniya ki sabse purani university mante hain jo lagatar ilm de rahi hai.\n- Shuruat mein ye ek masjid ke taur par bani thi jahan deeni aur dunyawi uloom sikhaye jaate the.\n- Yahaan se kai bade ulama aur danishwar faarigh huye, jinhone Europe mein ilm phailane mein madad ki.\nSource: UNESCO, Guinness World Records, Rawd al-Qirtas.",
+      "check_issues": [
+        "Script mein Al-Karaouine ko 'duniya ki pehli university' aur 'duniya ki sabse purani university' kaha gaya hai. Jabki UNESCO aur Guinness World Records ise 'duniya ki sabse purani, lagatar chalne wali degree-granting university' mante hain. Script mein 'lagatar chalne wali' aur 'degree-granting' jaise mahatvapurna sharton (qualifiers) ka zikr nahi hai. In sharton ke bina, 'pehli' ya 'sabse purani' ka daawa galatfehmi paida kar sakta hai, kyunki Plato's Academy ya Nalanda jaise kai prachin shiksha kendra Al-Karaouine se pehle maujood the, bhale hi ve modern university ki paribhasha mein na aate hon ya lagatar chalte na rahe hon."
+      ],
+      "facts": "Morocco ke Fez shahar mein, ek khaas masjid. Ye masjid ek aisi jagah bani, jahaan ilm baanta jaata tha. Ek Muslim aurat ne iski buniyad rakhi, saal 859 mein. Yehi the Al-Karaouine, duniya ki sabse purani university. Yahaan se kai uloom aur ilm phaila, sadiyon tak.",
+      "images": [
+        "scroll-parchment-map_1.jpg (library)",
+        "fez-medina-architecture_1.jpg (procedural)",
+        "ancientlibrary-bookshelves-knowledgecent_1.jpg (library)",
+        "palace-courtyard-fatimid_1.jpg (library)",
+        "university-fez-morocco_1.jpg (procedural)",
+        "globe-knowledge-maps_1.jpg (procedural)"
+      ],
+      "posted": {
+        "instagram": "17966461869249339",
+        "story": "18024597260942114"
       }
     }
   ],
