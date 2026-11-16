@@ -302,6 +302,40 @@
       "posted": {
         "instagram": "18107380397641037",
         "story": "17993738238120309"
+      },
+      "metrics": {
+        "likes": 5,
+        "comments": 0,
+        "updated": "2026-11-16"
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "day": 11,
+      "topic": "Begum Zubaydah: Baghdad ki *daanveer* aurat",
+      "category": "mahila scholars aur daanveer: ilm aur samaj ke liye kaam karne wali auratein",
+      "region": "Baghdad",
+      "theme": "emerald",
+      "pattern": "diamonds",
+      "hook": "Baghdad ki ek *raani* jiske naam se aaj bhi darya behte hain?",
+      "source_note": "Tarikh al-Rusul wa al-Muluk (History of Prophets and Kings) by al-Tabari; Al-Bidayah wa al-Nihayah by Ibn Kathir",
+      "notes": "- Zubaydah, Khalifa Harun al-Rashid ki chachi aur biwi thi.\n- Unka sabse bada kaam 'Darb Zubaydah' tha, jo Mecca tak Hajj ke raaste par paani ka intezam tha.\n- Ismein kuwein, talaab aur nahrein shamil the, jinse hajjiyon ko aasani hui.\n- Baghdad mein bhi unhone kai sarvajanik bhalaai ke kaam karwaye.\n- Wah ilm, fankaari aur adab ki bhi *patron* thi aur unhe khoob badhawa deti thi.\n- Unka naam Abbasid daur ki sabse *izzatdar* auraton mein shamil hai.\nSource: Islamic historical texts like Al-Tabari and Ibn Kathir.",
+      "check_issues": [
+        "Script claim 'jiske naam se aaj bhi darya behte hain?' is an exaggeration and factually incorrect. No rivers are named after Zubaydah or flow by her name. Her most famous work, Darb Zubaydah, was a pilgrimage route with water installations, not a river.",
+        "Notes claim 'Zubaydah, Khalifa Harun al-Rashid ki chachi aur biwi thi.' is incorrect. Zubaydah was Harun al-Rashid's paternal cousin (daughter of his uncle Ja'far) and his wife, not his aunt ('chachi')."
+      ],
+      "facts": "Ye thi Khalifa Harun al-Rashid ki begum, Zubaydah bint Ja'far. Unki daanveeriyan Abbasid daur mein mashhoor thi. Khaas taur par, Hajjiyon ke liye paani ka intezam kiya. Baghdad se Makkah tak safai aur kuwein banwaye. Ilm aur khairiyat ke liye bhi unka bada naam tha!",
+      "images": [
+        "map-city-landscape_1.jpg (library)",
+        "palace-courtyard-fatimid_1.jpg (library)",
+        "calligraphy-manuscript-book_1.jpg (library)",
+        "desertroad-journey-landscape_1.jpg (library)",
+        "ancientwell-desert-watersource_1.jpg (library)",
+        "ancientlibrary-bookshelves-knowledgecent_1.jpg (library)"
+      ],
+      "posted": {
+        "instagram": "18485525905118901",
+        "story": "18402030424162685"
       }
     }
   ],
