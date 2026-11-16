@@ -643,9 +643,9 @@
    ],
    "desc": "Intricate mosaic tiles on a floor or wall, depicting geometric unity and beauty, empty.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-12",
-   "last_day": 4
+   "last_day": 10
   },
   {
    "file": "images/chest-scrolls-manuscripts_1.jpg",
@@ -823,9 +823,9 @@
    ],
    "desc": "Old parchment scroll with subtle Islamic geometric patterns, ancient map hints, illuminated manuscript style",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-13",
-   "last_day": 9
+   "last_day": 10
   },
   {
    "file": "images/hourglass-sand-time_1.jpg",
@@ -1326,6 +1326,77 @@
    "uses": 1,
    "created": "2026-11-15",
    "last_day": 9
+  },
+  {
+   "file": "images/mosque-interior-tiles_1.jpg",
+   "tags": [
+    "mosque",
+    "interior",
+    "tiles",
+    "patterns",
+    "grand",
+    "detailed",
+    "geometric",
+    "tilework"
+   ],
+   "desc": "Grand mosque interior with detailed geometric tilework on walls and arches",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-16",
+   "last_day": 10
+  },
+  {
+   "file": "images/symmetry-design-abstract_1.jpg",
+   "tags": [
+    "symmetry",
+    "design",
+    "abstract",
+    "pattern",
+    "islamic",
+    "geometric",
+    "complex"
+   ],
+   "desc": "Symmetry in Islamic geometric design, abstract and complex pattern",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-16",
+   "last_day": 10
+  },
+  {
+   "file": "images/interlocking-pattern-unity_1.jpg",
+   "tags": [
+    "interlocking",
+    "pattern",
+    "unity",
+    "shapes",
+    "geometric",
+    "forming",
+    "infinite",
+    "representing"
+   ],
+   "desc": "Interlocking geometric shapes forming an infinite pattern, representing unity",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-16",
+   "last_day": 10
+  },
+  {
+   "file": "images/dome-ceiling-light_1.jpg",
+   "tags": [
+    "dome",
+    "ceiling",
+    "light",
+    "stars",
+    "star",
+    "shaped",
+    "geometric",
+    "pattern"
+   ],
+   "desc": "Star-shaped geometric pattern on a dome ceiling, bathed in soft light",
+   "source": "procedural",
+   "uses": 1,
+   "created": "2026-11-16",
+   "last_day": 10
   }
  ]
 }

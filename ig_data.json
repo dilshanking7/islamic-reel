@@ -77,7 +77,7 @@
       "metrics": {
         "likes": 10,
         "comments": 4,
-        "updated": "2026-11-15"
+        "updated": "2026-11-16"
       }
     },
     {
@@ -109,7 +109,7 @@
       "metrics": {
         "likes": 8,
         "comments": 4,
-        "updated": "2026-11-15"
+        "updated": "2026-11-16"
       }
     },
     {
@@ -142,7 +142,7 @@
       "metrics": {
         "likes": 5,
         "comments": 4,
-        "updated": "2026-11-15"
+        "updated": "2026-11-16"
       }
     },
     {
@@ -177,7 +177,7 @@
       "metrics": {
         "likes": 8,
         "comments": 2,
-        "updated": "2026-11-15"
+        "updated": "2026-11-16"
       }
     },
     {
@@ -206,9 +206,9 @@
         "story": "18160544536510946"
       },
       "metrics": {
-        "likes": 17,
+        "likes": 21,
         "comments": 4,
-        "updated": "2026-11-15"
+        "updated": "2026-11-16"
       }
     },
     {
@@ -242,7 +242,7 @@
       "metrics": {
         "likes": 3,
         "comments": 0,
-        "updated": "2026-11-15"
+        "updated": "2026-11-16"
       }
     },
     {
@@ -271,6 +271,37 @@
       "posted": {
         "instagram": "17966461869249339",
         "story": "18024597260942114"
+      },
+      "metrics": {
+        "likes": 5,
+        "comments": 2,
+        "updated": "2026-11-16"
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "day": 10,
+      "topic": "Islamic Geometric Patterns: A Divine Language",
+      "category": "kala aur design: calligraphy, tiles, carpet, geometric pattern ke piche ki kahani",
+      "region": "Istanbul/Ottoman",
+      "theme": "sand",
+      "pattern": "dots",
+      "hook": "Kya aap jaante hain in patterns ka *gehra raaz*?",
+      "source_note": "The Art and Architecture of Islam by Richard Ettinghausen, Oleg Grabar, Marilyn Jenkins-Madina",
+      "notes": "- Islamic geometric patterns riyazi usoolon par bani hain.\n- Ye aksar Allah ki wahdaniyat aur kaaynat ki be-antai dikhati hain.\n- But-parasti se bachne ke liye janwaron ya insaanon ki tasveer se parhez kiya jata hai.\n- Stars, polygons aur interlocking forms in mein aam hain.\n- Masjidon, mahal, aur kitabon mein ye khoobsurat naqsh milte hain.\n- Inki pechidgi Allah ki takhleeq mein nizam aur hamahangi ki nishani hai.\nSource: \"The Art and Architecture of Islam\"",
+      "check_issues": [],
+      "facts": "Masjidon aur imarton mein ye khoobsurat naqsh dekhe hain? Ye sirf sundarta nahi, in mein gehra matlab chupa hai. Har pattern Allah ki wahdaniyat aur uski behtareen takhleeq dikhata hai. Ye humein kaaynat ki nizam aur Allah ki qudrat yaad dilate hain. Agli baar dekhein, toh is gehre paigham par gaur karna.",
+      "images": [
+        "mosaic-tiles-pattern_1.jpg (library)",
+        "mosque-interior-tiles_1.jpg (procedural)",
+        "symmetry-design-abstract_1.jpg (procedural)",
+        "interlocking-pattern-unity_1.jpg (procedural)",
+        "dome-ceiling-light_1.jpg (procedural)",
+        "scroll-parchment-map_1.jpg (library)"
+      ],
+      "posted": {
+        "instagram": "18107380397641037",
+        "story": "17993738238120309"
       }
     }
   ],
