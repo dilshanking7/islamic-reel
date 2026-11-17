@@ -823,9 +823,9 @@
    ],
    "desc": "Old parchment scroll with subtle Islamic geometric patterns, ancient map hints, illuminated manuscript style",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-13",
-   "last_day": 10
+   "last_day": 11
   },
   {
    "file": "images/hourglass-sand-time_1.jpg",
@@ -895,9 +895,9 @@
    ],
    "desc": "A calm, still desert landscape at dawn, with soft light.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-13",
-   "last_day": 6
+   "last_day": 11
   },
   {
    "file": "images/minaret-mosque-sky_1.jpg",
@@ -913,9 +913,9 @@
    ],
    "desc": "A beautiful mosque minaret reaching towards a clear blue sky.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-13",
-   "last_day": 5
+   "last_day": 11
   },
   {
    "file": "images/dewdrops-leaf-nature_1.jpg",
@@ -1162,9 +1162,9 @@
    ],
    "desc": "An ancient, illuminated Quranic manuscript page with intricate geometric patterns, no visible text.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-14",
-   "last_day": 7
+   "last_day": 11
   },
   {
    "file": "images/desert-palm-sun_1.jpg",
@@ -1269,9 +1269,9 @@
    ],
    "desc": "A simple, early diagram of a camera obscura setup with light rays and a projected image.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-15",
-   "last_day": 8
+   "last_day": 11
   },
   {
    "file": "images/fez-medina-architecture_1.jpg",
@@ -1397,6 +1397,25 @@
    "uses": 1,
    "created": "2026-11-16",
    "last_day": 10
+  },
+  {
+   "file": "images/calligraphy-tools-pen_1.jpg",
+   "tags": [
+    "calligraphy",
+    "tools",
+    "pen",
+    "ink",
+    "art",
+    "close",
+    "calligrapher",
+    "reed"
+   ],
+   "desc": "Close-up of a calligrapher's tools: reed pen, inkwell, paper, focused on details, studio shot.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-17",
+   "stock_id": "unsplash:i4z3gAm7sKw",
+   "last_day": 11
   }
  ]
 }
