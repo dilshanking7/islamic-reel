@@ -77,7 +77,7 @@
       "metrics": {
         "likes": 10,
         "comments": 4,
-        "updated": "2026-11-16"
+        "updated": "2026-11-17"
       }
     },
     {
@@ -109,7 +109,7 @@
       "metrics": {
         "likes": 8,
         "comments": 4,
-        "updated": "2026-11-16"
+        "updated": "2026-11-17"
       }
     },
     {
@@ -142,7 +142,7 @@
       "metrics": {
         "likes": 5,
         "comments": 4,
-        "updated": "2026-11-16"
+        "updated": "2026-11-17"
       }
     },
     {
@@ -177,7 +177,7 @@
       "metrics": {
         "likes": 8,
         "comments": 2,
-        "updated": "2026-11-16"
+        "updated": "2026-11-17"
       }
     },
     {
@@ -208,7 +208,7 @@
       "metrics": {
         "likes": 21,
         "comments": 4,
-        "updated": "2026-11-16"
+        "updated": "2026-11-17"
       }
     },
     {
@@ -242,7 +242,7 @@
       "metrics": {
         "likes": 3,
         "comments": 0,
-        "updated": "2026-11-16"
+        "updated": "2026-11-17"
       }
     },
     {
@@ -273,9 +273,9 @@
         "story": "18024597260942114"
       },
       "metrics": {
-        "likes": 5,
+        "likes": 6,
         "comments": 2,
-        "updated": "2026-11-16"
+        "updated": "2026-11-17"
       }
     },
     {
@@ -306,7 +306,7 @@
       "metrics": {
         "likes": 5,
         "comments": 0,
-        "updated": "2026-11-16"
+        "updated": "2026-11-17"
       }
     },
     {
@@ -336,9 +336,62 @@
       "posted": {
         "instagram": "18485525905118901",
         "story": "18402030424162685"
+      },
+      "metrics": {
+        "likes": 8,
+        "comments": 2,
+        "updated": "2026-11-17"
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "day": 10,
+      "topic": "Ottoman Saltanat mein parindon ke liye waqf aur uski rehmat ka sabaq",
+      "title": "Parindon ke liye duniya ka sabse *dilchasp* waqf?",
+      "category": "qissa aur sabaq: purane buzurgon, scholars ya mashhoor waqiyat (kisi ki tasveer nahi, sirf bayaan) se seekh",
+      "region": "Istanbul/Ottoman",
+      "theme": "teal",
+      "pattern": "stars",
+      "hook": "Kya aap jaante hain *parindon* ke liye bhi waqf tha?",
+      "source_note": "Islamic Endowments in Ottoman History (e.g., studies by Ömer Lütfi Barkan)",
+      "hashtags": [
+        "#IslamicFacts",
+        "#IslamicReels",
+        "#Islam",
+        "#OttomanEmpire",
+        "#Waqf",
+        "#BirdCare",
+        "#IslamicCompassion",
+        "#QissaAurSabaq",
+        "#IstanbulHistory",
+        "#IslamicKnowledgeHindi",
+        "#DeeniMalumat"
+      ],
+      "posted_hour_ist": 17,
+      "notes": "- Ottoman Saltanat mein waqf sirf insaanon ke liye nahi the, balki janwaron aur parindon ke liye bhi the.\n- \"Kuş Köşkü\" (Bird Pavilions) ya \"Serçe Sarayları\" (Sparrow Palaces) khaas tor par parindon ke liye banaye jaate the.\n- In waqfon ka maqsad parindon ko khana, paani aur rehne ki jagah muhayya karna tha.\n- Kuch waqf toh itne munazzam the ki beemar parindon ka ilaj bhi karte the.\n- Ye Islam ki taleem hai ki har makhlooq par rehmat ki jaaye, chahe wo chhota ho ya bada.\nSource: Islamic Endowments in Ottoman History",
+      "check_issues": [],
+      "facts": "Purane zamane mein, log sirf insaanon ka khayal nahi rakhte the. Ottoman Saltanat mein, parindon ke liye bhi khaas waqf banaye gaye. Ye waqf unki sehat aur salamat ke liye zaroori khana-paani dete the. Kuch jagahon par, bimari mein parindon ka ilaj bhi hota tha. Ye hamein rehmat aur be-zubaan makhlooq se mohabbat ka sabaq deta hai.",
+      "images": [
+        "kuevi-mosquewall-intricatedetails_1.jpg (library)",
+        "palace-courtyard-fatimid_1.jpg (library)",
+        "birdhouse-ottomanarchitecture-stonecarvi_1.jpg (library)",
+        "garden-flowers-courtyard_1.jpg (library)",
+        "jug-fruit-bowl_1.jpg (library)",
+        "mediterranean-port-city_1.jpg (library)"
+      ],
+      "posted": {
+        "instagram": "17912899278584539",
+        "story": "18039187160896628"
       }
     }
   ],
   "learning": "Initial data se lagta hai ki 'sehat aur khana' category aur curiosity-driven, question-based hooks (jaise 'kya aap jaante hain?') kaafi achha perform kar rahe hain. 'Yemen aur Arab' region aur 'sand' jaise themes bhi high scores la rahe hain. Agle videos mein in areas par focus karna growth ke liye helpful ho sakta hai.",
-  "learning_at": 7
+  "learning_at": 7,
+  "followers": [
+    {
+      "date": "2026-11-17",
+      "followers": 35,
+      "media": 12
+    }
+  ]
 }
