@@ -7,7 +7,8 @@
   "theme": "random",
   "animation": true,
   "music_volume": 0.09,
-  "voice_speed": 1.1,
+  "voice_speed": 1.05,
+  "max_seconds": 48,
   "voice_backup": "skip",
   "sticker_mode": "multi",
   "scene_images": true,
@@ -18,5 +19,7 @@
   "instagram_ai_label": true,
   "post_youtube": false,
   "fact_check": "warn",
-  "gate_keyword": "NOTES"
+  "gate_keyword": "NOTES",
+  "thumb_offset_ms": 1500,
+  "ambient_fallback": false
 }

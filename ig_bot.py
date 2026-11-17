@@ -40,16 +40,20 @@ DEFAULT_CFG = {
     "tagline": "Roz ek naya Islamic fact",
     "start_day": 1,
     "salam_text": "Assalamualaikum dosto!",
-    "max_seconds": 45,                 # isse lambi hui toh thoda tez kar dete hain (Meta kuch accounts par lambi Reels reject karta hai)
+    "max_seconds": 48,                 # isse lambi hui toh thoda tez kar dete hain (Meta kuch accounts par lambi Reels reject karta hai)
     "intro_text": "Main hoon {name}, ye hai {series}.",
     "day_text": "Aaj Day {day}.",
     "lead_text": "Chaliye shuru karte hain.",
-    "cta_text": "Notes ke liye comment mein {kw} likho, aur follow karo!",
+    "cta_text": "Aisi aur videos dekhne ke liye page ko follow karein.",
+    "ambient_fallback": False,         # True = asli music na ho tab banawati music (iski wajah se hiss aa sakti hai)
+    "thumb_offset_ms": 1500,           # Reel ka cover is millisecond wale frame se banega
+    "tts_style_prefix": "",            # khaali rakho (normal awaaz). Likhne par TTS us andaz mein bolega
+    "hashtags_max": 12,
     "gate_keyword": "NOTES",
     "music_volume": 0.09,
     "theme": "random",                # "random" = har video alag rang, ya emerald/maroon/midnight/brown/plum
     "animation": True,
-    "voice_speed": 1.1,
+    "voice_speed": 1.05,
     "voice_style": ("an expressive, warm, adult male storyteller with natural emotion, "
                     "slightly fast and lively pace, clear Hindi-English (Hinglish) pronunciation"),
     "voice_backup": "skip",
@@ -194,10 +198,11 @@ def is_posted(v):
 
 
 def count_for_day(data):
-    """Day counter: ig_data.json me har save hua video ek Day hai (NO_POST wale test run nahi)."""
-    if os.environ.get("NO_POST"):
-        return 0
-    return len([v for v in data["videos"] if isinstance(v, dict)])
+    """Auto-post chalu ho toh sirf asli post hue videos ginti mein aate hain (test run Day nahi khate)."""
+    vids = [v for v in data["videos"] if isinstance(v, dict)]
+    if CFG.get("post_instagram", True) or CFG.get("post_youtube", False):
+        return sum(1 for v in vids if is_posted(v))
+    return len(vids)
 
 
 # =====================================================================
@@ -332,14 +337,21 @@ def refresh_metrics(data):
             print(f"Metrics: Day {v.get('day')} {v.get('topic', '')[:40]} -> {m}")
 
 
+def lane_key(c):
+    return str(c).split(":")[0].strip().lower()
+
+
 def choose_category(data):
     stats = {}
     for v in data["videos"]:
-        if v.get("metrics"):
+        if isinstance(v, dict) and v.get("metrics"):
             stats.setdefault(v.get("category"), []).append(score_of(v["metrics"]))
     avg = {c: sum(s) / len(s) for c, s in stats.items()}
     mx = max(avg.values()) if avg else 0
-    last = [v.get("category") for v in data["videos"][-2:]]
+    last = [v.get("category") for v in data["videos"][-2:] if isinstance(v, dict)]
+    pb = data.get("playbook") if isinstance(data.get("playbook"), dict) else {}
+    best = [str(x).strip().lower() for x in pb.get("best_lanes", []) if str(x).strip()]
+    avoid = [str(x).strip().lower() for x in pb.get("avoid_lanes", []) if str(x).strip()]
     weights = []
     for c in CATEGORIES:
         if c in last:
@@ -348,11 +360,87 @@ def choose_category(data):
             w = 1 + 3 * (avg[c] / mx if mx > 0 else 0)
         else:
             w = 2.0
+        k = lane_key(c)
+        if any(k.startswith(b) or b.startswith(k) for b in best):
+            w *= 2.0
+        if any(k.startswith(a) or a.startswith(k) for a in avoid):
+            w *= 0.3
         weights.append(w)
     if random.random() < 0.2:
         pool = [c for c in CATEGORIES if c not in last] or CATEGORIES
         return random.choice(pool)
     return random.choices(CATEGORIES, weights)[0]
+
+
+def playbook_hint(data):
+    """Hafte ki report se bani 'seekh' jo agle scripts mein jati hai."""
+    pb = data.get("playbook")
+    if not isinstance(pb, dict):
+        return ""
+    parts = []
+    if pb.get("summary"):
+        parts.append("Pichle hafte ki seekh: " + str(pb["summary"])[:400])
+    if pb.get("hook_styles"):
+        parts.append("Jo hook ke andaz chale: " + "; ".join(str(x) for x in pb["hook_styles"][:4]))
+    if pb.get("title_style"):
+        parts.append("Title ka jo andaz chala: " + str(pb["title_style"])[:200])
+    if pb.get("hashtags_top"):
+        parts.append("Jo hashtags achhe chale (inhe lo): " + " ".join(str(x) for x in pb["hashtags_top"][:10]))
+    if pb.get("hashtags_avoid"):
+        parts.append("In hashtags se bacho: " + " ".join(str(x) for x in pb["hashtags_avoid"][:8]))
+    return " ".join(parts)
+
+
+def snapshot_followers(data):
+    """Roz ek baar followers ginti save karta hai (hafte ki report mein badhat dikhane ke liye)."""
+    tok, uid = os.environ.get("IG_ACCESS_TOKEN", "").strip(), os.environ.get("IG_USER_ID", "").strip()
+    if not (tok and uid):
+        return
+    try:
+        r = requests.get(f"{META_BASE}/{uid}", params={"fields": "followers_count,media_count", "access_token": tok}, timeout=30)
+        if r.status_code != 200:
+            return
+        j = r.json()
+        fl = data.setdefault("followers", [])
+        today = str(datetime.date.today())
+        if not fl or fl[-1].get("date") != today:
+            fl.append({"date": today, "followers": j.get("followers_count"), "media": j.get("media_count")})
+        data["followers"] = fl[-120:]
+        print("Followers:", j.get("followers_count"))
+    except Exception as e:
+        print("Followers snapshot fail:", str(e)[:80])
+
+
+def make_cover(title, day, sticker, path="cover.png"):
+    """Cover/thumbnail tasveer (grid mein dikhne wali): bada title, DAY, character. Artifact mein save hoti hai."""
+    im = Image.open("bg.png").convert("RGBA")
+    d = ImageDraw.Draw(im)
+    f = font("DejaVuSerif-Bold.ttf", 82)
+    words, lines, cur = str(title).upper().split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) > 860 and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = t
+    if cur:
+        lines.append(cur)
+    lines = lines[:4]
+    y = 820 - len(lines) * 50
+    for ln in lines:
+        d.text((540, y), ln, font=f, fill=GOLD + (255,), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0, 255))
+        y += 100
+    sp = find_asset(sticker)
+    if sp:
+        try:
+            st = Image.open(sp).convert("RGBA")
+            st = st.resize((max(1, int(st.width * 300 / st.height)), 300), Image.LANCZOS)
+            im.alpha_composite(st, (1016 - st.width, 800))
+        except Exception as e:
+            print("Cover sticker fail:", str(e)[:80])
+    im.convert("RGB").save(path, quality=92)
+    return path
 
 
 def performance_hint(data):
@@ -394,32 +482,41 @@ Pichle topics (inhe ya inse milte-julte topic repeat mat karna): {recent}
 Pichle videos ke lane: {recent_lanes}. Is baar bilkul alag qism ka topic lo (har baar jagah/qila/itihaas mat chuno).
 {hint}
 
-Ek reel ka content likho. Teen hisse:
+Ek reel ka content likho. Chaar hisse:
 (A) hook: sabse pehli line (6-12 shabd). Curiosity jagaye, scroll rokne layak ho, lekin jawab poora na khole.
-(B) scenes: poori baat SHURU SE (4-6 scenes, kul 30-55 shabd, chhoti aur tez). Hook ki line dohrao mat.
+(B) scenes: poori baat SHURU SE (4-6 scenes, kul 35-60 shabd). Hook ki line dohrao mat.
 (C) notes: is topic ke 5-7 chhote points aur source, taaki DM mein bheje ja sakein (kul 700 character se kam, har line alag).
+(D) title aur hashtags (neeche).
+
+KAHANI POORI AUR TARK WALI HO (sabse zaroori):
+- Hook mein jo sawal ya ruchi jagayi, uska jawab aakhir tak SAAF mile. Kahani adhuri chhodna sakht mana hai.
+- Scenes ka kram: (1) sandarbh/pehle kya tha, (2) asli baat, (3) "kyun" ya "kaise" ki wajah, (4) ek thos misal ya detail,
+  (5) aakhri scene mein poora nichod/seekh jo hook ka jawab de aur baat ko mukammal kare.
+- Har scene pichle se judta ho (jaise "isliye", "kyunki", "phir", "is wajah se"). Bina wajah ke dawa mat karo, har baat ke peeche logic ho.
+- Har vaakya poora ho aur sahi punctuation (. ? !) par khatam ho. "..." par ya beech mein kaat kar khatam mat karna.
 Rules:
 - Topic koi bhi Islamic ho sakta hai: hadees ka matlab, sunnat ka tarika, akhlaq, dua, qissa-sabaq, itihaas, vigyan, jagah, Arabic alfaaz.
-- Hadees ya aayat ka zikr karo toh sirf mashhoor aur pakki baat. Kitaab ka naam (jaise Sahih Bukhari, Sahih Muslim, Tirmidhi) source_note aur notes mein likho.
+- Hadees ya aayat ka zikr karo toh sirf mashhoor, pakki baat. Kitaab ka naam (jaise Sahih Bukhari, Sahih Muslim, Tirmidhi) source_note aur notes mein likho.
   Hadees ka number ya darja pakka na ho toh mat likho. Khud se alfaaz ghadh kar "hadees" mat kaho. Pakka na ho toh topic badal do.
 - Nabi Kareem ka zikr aaye toh adab se: pehli baar "Nabi Kareem sallallahu alaihi wasallam", phir "Nabi Kareem".
 - Jin masail mein ulama ki raay alag hai wahan ek hi taraf ka faisla mat sunao, "ulama ki raay alag hai" kaho. Apni taraf se fatwa mat do.
 - Kisi firqe, mazhab ya insaan ki burai, nafrat aur rajneeti nahi.
 - Saal, naam, jagah sahi ho. Exact figure pata na ho toh "lagbhag".
-- speech: bolne wale andaz mein, Roman Hinglish, chhote vakya. Har scene mein 1 vakya (6-11 shabd).
-  Bhaav ke liye "..." (ruk kar) aur "!" (josh). Har scene mein 1-2 sabse khaas shabdon ko *star* se gher do.
+- speech: bolne wale andaz mein, simple Roman Hinglish, chhote vakya. Har scene mein 1 vakya (7-12 shabd). Koi emoji ya bracket nahi.
+  Har scene mein 1-2 sabse khaas shabdon ko *star* se gher do (sirf screen par bade dikhane ke liye).
 - Aakhir mein CTA mat likhna. Salam/intro bhi mat likhna, wo alag se judta hai.
-- emotion_en: English mein awaaz ka bhaav, har scene mein alag ("excited and fast", "hushed and mysterious", "serious and deep", "gentle and caring", "proud and warm").
-- mood: EK chuno: explain, serious, wow, happy, book, neutral.
-- pause_after: 0.1 se 0.35 second.
+- emotion_en: har scene ka bhaav English mein (sirf record ke liye). mood: EK chuno: explain, serious, wow, happy, book, neutral.
+- pause_after: 0.1 se 0.3 second.
 - image_query: us scene ko dikhane wali tasveer ka English description (8-15 shabd). SIRF bejaan cheezein: imarat, kitaab, manuscript, instrument, naksha, registan, bagh, aasman, tiles, noor/roshni, dastarkhwan, shehar ka drishya.
   Insaan, chehra, Nabi/sahaba ki tasveer, likha hua text/akshar bilkul NAHI. Har scene ki image alag aur bol se mel khati ho.
 - image_tags: 3-5 simple English shabd, har tag ek alag chhota shabd (jaise "lantern", "dates", "mosque", "tiles"). Shabd jodna mat (galat: "ottomanarchitecture").
+- title: 6-10 shabd ka curiosity wala Hinglish title (jaise "Padosi ka ye haq kitne log jaante hain?"). Hook se alag shabdon mein, lekin same baat par.
+- hashtags: 9-12. 3 bade (jaise #IslamicReels #IslamicFacts #Islam), 4-6 is topic ke khaas, 2 Hindi/Urdu (jaise #IslamicKnowledgeHindi). Pichli seekh mein jo hashtags achhe bataye gaye unhe lo.
 
 Sirf JSON do:
-{{"topic": "...", "caption": "Instagram caption, 2-3 line Hinglish", "hashtags": ["#IslamicFacts", "..."],
+{{"topic": "...", "title": "...", "caption": "Instagram caption, 2-3 line Hinglish", "hashtags": ["#IslamicFacts", "..."],
  "source_note": "is baat ka source (kitaab/itihaaskaar/museum ka naam)",
- "notes": "- point 1\n- point 2\n- ...\nSource: ...",
+ "notes": "- point 1\\n- point 2\\n- ...\\nSource: ...",
  "hook": {{"speech": "...", "emotion_en": "mysterious and curious", "image_query": "...", "image_tags": ["..."]}},
  "scenes": [{{"speech": "...", "emotion_en": "...", "mood": "explain", "pause_after": 0.2,
               "image_query": "...", "image_tags": ["..."]}}]}}"""
@@ -428,15 +525,19 @@ Sirf JSON do:
 
 def fact_check(script):
     text = script["hook"]["speech"] + " " + " ".join(s["speech"] for s in script["scenes"])
-    prompt = f"""Tum Islamic itihaas, hadees aur vigyan ke ek strict fact-checker ho. Neeche ek reel ka script hai.
+    prompt = f"""Tum Islamic itihaas, hadees aur vigyan ke ek strict fact-checker aur editor ho. Neeche ek reel ka script hai.
 Topic: {script['topic']}
 Source note: {script['source_note']}
-Script: {text}
+Hook: {script['hook']['speech']}
+Poora script: {text}
 Notes: {str(script.get('notes', ''))[:700]}
 
-Har claim check karo: saal, naam, jagah, avishkar, aur hadees/aayat ka hawala (kitaab ka naam, matlab sahi hai ya nahi, mashhoor hai ya nahi).
-Jahan galat ya shak ho wahan issues mein saaf likho. Sab theek ho toh ok=true.
-Sirf JSON: {{"ok": true/false, "issues": ["..."]}}"""
+Do kaam:
+1. FACTS: har claim check karo: saal, naam, jagah, avishkar, aur hadees/aayat ka hawala (kitaab ka naam, matlab sahi hai ya nahi, mashhoor hai ya nahi).
+   Galat ya shak ho toh issues mein saaf likho. Sab theek ho toh ok=true.
+2. KAHANI POORI HAI?: kya hook ka jawab aakhir tak mil jata hai? Kya baat ka kram logical hai (sandarbh -> asli baat -> wajah -> misal -> nichod)?
+   Kya koi vaakya adhura ya beech mein kata hua hai? Kya aakhri scene baat ko mukammal karta hai? Sab theek ho toh complete=true, warna false aur reason issues mein likho.
+Sirf JSON: {{"ok": true/false, "complete": true/false, "issues": ["..."]}}"""
     return gemini(prompt, temperature=0.1)
 
 
@@ -446,25 +547,42 @@ Sirf JSON: {{"ok": true/false, "issues": ["..."]}}"""
 _tts = {"idx": None}
 
 
-def _tts_body(idx, text, style):
+def clean_for_tts(text):
+    """TTS ko sirf saaf bolne wala text do: koi *, emoji, '...' nahi, aakhir mein punctuation."""
+    t = str(text).replace("*", "")
+    t = t.replace("...", ", ").replace("\u2026", ", ")
+    t = re.sub(r"[^\w\s,.!?'\-:;()\u0900-\u097F]", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\s+([,.!?])", r"\1", t)
+    t = re.sub(r"[,;:\-]+$", "", t).strip()
+    if t and t[-1] not in ".!?":
+        t += "."
+    return t
+
+
+def _tts_body(idx, transcript):
+    """Sirf script ka text jata hai (koi instruction nahi), taaki awaaz kabhi instruction na padhe."""
+    prefix = str(CFG.get("tts_style_prefix", "")).strip()
+    text = f"{prefix}: {transcript}" if prefix else transcript
     gc = {"responseModalities": ["AUDIO"]}
-    persona = CFG["voice_style"]
     if idx == 0:
-        return {"contents": [{"parts": [{"text": text, "speech_metadata": {"style": f"{persona}. Right now: {style}"}}]}],
-                "generationConfig": {**gc, "speechConfig": {"voiceConfig": {"voice": TTS_VOICE}}}}
-    return {"contents": [{"parts": [{"text": f"Say this as {persona}. Right now the feeling is {style}. Text: {text}"}]}],
-            "generationConfig": {**gc, "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_VOICE}}}}}
+        return {"contents": [{"parts": [{"text": text}]}],
+                "generationConfig": {**gc, "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_VOICE}}}}}
+    return {"contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {**gc, "speechConfig": {"voiceConfig": {"voice": TTS_VOICE}}}}
 
 
-def tts_gemini(text, style, out_wav):
+def tts_gemini(transcript, out_wav):
     order = [_tts["idx"]] if _tts["idx"] is not None else [0, 1]
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{TTS_MODEL}:generateContent"
+    words = max(1, len(transcript.split()))
+    odd = 0
     for idx in order:
         rotated = 0
-        for retry in range(8):
+        for retry in range(10):
             try:
                 r = requests.post(url, headers={"x-goog-api-key": gkey(), "Content-Type": "application/json"},
-                                  json=_tts_body(idx, text, style), timeout=180)
+                                  json=_tts_body(idx, transcript), timeout=240)
             except Exception as e:
                 print("TTS network error:", str(e)[:120])
                 time.sleep(15)
@@ -476,6 +594,15 @@ def tts_gemini(text, style, out_wav):
                         f.write(base64.b64decode(part["data"]))
                     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1",
                          "-i", "tmp.pcm", out_wav])
+                    d = dur_of(out_wav)
+                    spw = d / words
+                    if not (0.18 <= spw <= 0.95):      # bahut chhoti/lambi = kuch ajeeb bana, dobara
+                        odd += 1
+                        print(f"TTS awaaz ajeeb lagi ({d:.1f}s, {spw:.2f}s/shabd), dobara bana rahe hain ({odd}/3)")
+                        if odd >= 3:
+                            return False
+                        time.sleep(5)
+                        continue
                     _tts["idx"] = idx
                     return True
                 except Exception as e:
@@ -494,21 +621,127 @@ def tts_gemini(text, style, out_wav):
     return False
 
 
-def tts_backup(text, out_wav):
+def tts_backup(transcript, out_wav):
     from gtts import gTTS
-    gTTS(text, lang="en", tld="co.in").save("tmp.mp3")
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", "tmp.mp3", out_wav])
+    gTTS(transcript, lang="en", tld="co.in").save("tmp.mp3")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", "tmp.mp3", "-ar", "24000", "-ac", "1", out_wav])
 
 
-def tts_any(text, style, out_wav, force_backup=False):
-    clean = text.replace("*", "")
-    if force_backup:
-        tts_backup(clean, out_wav)
-        return "gtts"
-    if tts_gemini(clean, style, out_wav):
-        time.sleep(float(CFG.get("tts_gap", 10)))
+def synth_voice(scenes, force_backup=False):
+    """Poori script EK hi baar mein bolwata hai (ek jaisi, lagataar awaaz). Return: 'gemini' ya 'gtts'."""
+    transcript = "\n".join(clean_for_tts(sc["speech"]) for sc in scenes)
+    if not force_backup and tts_gemini(transcript, "voice_raw.wav"):
         return "gemini"
+    if force_backup or CFG.get("voice_backup", "skip") == "gtts":
+        tts_backup(transcript, "voice_raw.wav")
+        return "gtts"
     raise VoiceError("Gemini voice (%s) nahi chali" % TTS_VOICE)
+
+
+def voice_postprocess(src, dst, speed):
+    """Halka saaf-safai (hiss kam), speed, aur shuru/aakhir mein thodi khaali jagah. Ek hi lagataar track."""
+    base = f"highpass=f=70,lowpass=f=11000,{{dn}}atempo={speed:.3f},aresample=44100,adelay=150:all=1,apad=pad_dur=0.6"
+    for dn in ("afftdn=nr=10,", ""):
+        try:
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", base.format(dn=dn), "-ac", "1", dst])
+            return dst
+        except subprocess.CalledProcessError:
+            continue
+    raise RuntimeError("voice postprocess fail")
+
+
+def detect_silences(wav, noise="-38dB", d=0.14):
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af", f"silencedetect=noise={noise}:d={d}",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    out, start = [], None
+    for line in p.stderr.splitlines():
+        m = re.search(r"silence_start: ([\d.]+)", line)
+        if m:
+            start = float(m.group(1))
+            continue
+        m = re.search(r"silence_end: ([\d.]+)", line)
+        if m and start is not None:
+            out.append((start, float(m.group(1))))
+            start = None
+    if start is not None:
+        out.append((start, None))
+    return out
+
+
+def split_points(sil, total, weights):
+    """Ek lagataar awaaz ko scenes mein baantne ke liye sahi 'ruk-ne wali jagah' chunta hai (lambi khaamoshi, aur
+    text ke hisaab se jahan hone chahiye uske paas). Na mile toh text ke anupaat se kaat deta hai."""
+    n = len(weights)
+    if n <= 1:
+        return []
+    wts = [w + 5 for w in weights]          # har vaakya ke baad ka thoda ruk-na bhi ginte hain
+    tw = float(sum(wts)) or 1.0
+    exp, acc = [], 0.0
+    for w in wts[:-1]:
+        acc += w
+        exp.append(total * acc / tw)
+    cands = []
+    for s, e in sil:
+        if e is None:
+            continue
+        mid = (s + e) / 2
+        if 0.35 < mid < total - 0.35:
+            cands.append({"start": s, "end": e, "mid": mid, "real": True})
+    kn = n - 1
+    INF = 1e9
+    options = []
+    for k in range(kn):
+        opts = list(cands) + [{"start": exp[k], "end": exp[k], "mid": exp[k], "real": False}]
+        options.append(sorted(opts, key=lambda c: c["mid"]))
+
+    def cost(k, c):
+        if not c["real"]:
+            return 1.2
+        return (abs(c["mid"] - exp[k]) / (0.06 * total)) ** 2 - min(c["end"] - c["start"], 0.6) / 0.3
+
+    dp = [[INF] * len(options[k]) for k in range(kn)]
+    back = [[-1] * len(options[k]) for k in range(kn)]
+    for j, c in enumerate(options[0]):
+        dp[0][j] = cost(0, c)
+    for k in range(1, kn):
+        for j, c in enumerate(options[k]):
+            best, bi = INF, -1
+            for i, p in enumerate(options[k - 1]):
+                if p["mid"] + 0.6 <= c["mid"] and dp[k - 1][i] < best:
+                    best, bi = dp[k - 1][i], i
+            if bi >= 0:
+                dp[k][j] = best + cost(k, c)
+                back[k][j] = bi
+    j = min(range(len(options[-1])), key=lambda x: dp[-1][x])
+    if dp[-1][j] >= INF:
+        return [{"start": e, "end": e, "mid": e, "real": False} for e in exp]
+    path = [None] * kn
+    for k in range(kn - 1, -1, -1):
+        path[k] = options[k][j]
+        j = back[k][j] if k > 0 else -1
+    return path
+
+
+def plan_timing(bounds, total, sil):
+    cuts = [0.0] + [b["mid"] for b in bounds] + [total]
+    n = len(cuts) - 1
+    out = []
+    for i in range(n):
+        dur = cuts[i + 1] - cuts[i]
+        lead = 0.15 if i == 0 else max(0.0, bounds[i - 1]["end"] - bounds[i - 1]["mid"])
+        if i < n - 1:
+            tail = max(0.0, bounds[i]["mid"] - bounds[i]["start"])
+        else:
+            tail = 0.4
+            for s, e in sil:
+                if e is None or e >= total - 0.05:
+                    tail = max(0.1, total - s)
+                    break
+        out.append({"dur": dur, "lead": lead + 0.03, "speech_dur": max(0.8, dur - lead - tail)})
+    return out
+
+
+
 
 
 # =====================================================================
@@ -653,50 +886,179 @@ def gen_gemini_image(query, path):
     return None
 
 
-_pix = {"warned": False}
+PERSON_RE = re.compile(r"\b(man|men|woman|women|boy|girl|child|children|kid|kids|people|person|portrait|face|faces|crowd|family|"
+                       r"couple|wedding|model|selfie|praying|prayer|worship|baby|student|students|tourist|tourists|hijab|"
+                       r"bride|groom|lady|guy|player|players)\b", re.I)
+_stock = {"dead": set(), "warned": False}
 GENERIC_QUERIES = ["islamic architecture", "mosque", "old manuscript", "arabic lantern", "desert sunset", "islamic pattern"]
 
 
-def fetch_pixabay(query, tags, path, lib):
-    if not PIXABAY_KEY:
-        if not _pix["warned"]:
-            _pix["warned"] = True
-            print("PIXABAY_API_KEY nahi mili (secret khali ya galat naam). Isliye images khud banai art se aayengi.")
-        return None, None
-    have = {it.get("pixabay_id") for it in lib["items"] if it.get("pixabay_id")}
-    qwords = [w for w in re.findall(r"[a-zA-Z]{4,}", query.lower()) if w not in STOP]
-    tries = []
-    for cand in (" ".join(tags[:2]), " ".join(qwords[:2]), " ".join(qwords[:1] + tags[:1]),
-                 (tags[0] if tags else ""), (qwords[0] if qwords else "")) + tuple(GENERIC_QUERIES[:2]):
-        if cand and cand not in tries:
-            tries.append(cand)
-    for q in tries:
+def stock_queries(query, tags):
+    qwords = [w for w in re.findall(r"[a-zA-Z]{4,}", (query or "").lower()) if w not in STOP]
+    cands = [" ".join(tags[:2]), " ".join(qwords[:2]), " ".join(qwords[:1] + tags[:1]),
+             (tags[0] if tags else ""), (qwords[0] if qwords else "")]
+    out = []
+    for c in cands:
+        c = c.strip()
+        if c and c not in out:
+            out.append(c)
+    return out[:3] + ["islamic architecture"]
+
+
+def _save_image(content, path):
+    im = Image.open(io.BytesIO(content)).convert("RGB")
+    im.thumbnail((1400, 1400))
+    im.save(path, quality=82)
+
+
+def _download(url, headers=None):
+    d = requests.get(url, timeout=90, headers=headers or {"User-Agent": "Mozilla/5.0"})
+    d.raise_for_status()
+    return d.content
+
+
+def _stock_dead(name, r, label):
+    if r.status_code in (401, 403, 429):
+        why = "rate limit lag gaya" if r.status_code == 429 else "key galat/band"
+        print(f"{label}: {why} ({r.status_code}), is run mein dobara nahi try karenge.")
+        _stock["dead"].add(name)
+        return True
+    return False
+
+
+def stock_pexels(queries, path, have):
+    key = os.environ.get("PEXELS_API_KEY", "").strip()
+    if not key or "pexels" in _stock["dead"]:
+        return None
+    for q in queries:
+        r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": key}, timeout=60,
+                         params={"query": q, "orientation": "landscape", "per_page": 30})
+        if _stock_dead("pexels", r, "Pexels"):
+            return None
+        if r.status_code != 200:
+            print("Pexels error:", r.status_code, r.text[:100])
+            continue
+        photos = [p for p in r.json().get("photos", [])
+                  if f"pexels:{p['id']}" not in have and not PERSON_RE.search(p.get("alt") or "")]
+        if not photos:
+            print(f"Pexels: '{q}' par kaam ki image nahi")
+            continue
+        p = random.choice(photos[:8])
+        src = p.get("src", {})
+        _save_image(_download(src.get("large2x") or src.get("large") or src.get("original")), path)
+        print(f"Pexels: '{q}' se image mili.")
+        return path, f"pexels:{p['id']}"
+    return None
+
+
+def stock_unsplash(queries, path, have):
+    key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
+    if not key or "unsplash" in _stock["dead"]:
+        return None
+    H = {"Authorization": f"Client-ID {key}", "Accept-Version": "v1"}
+    for q in queries:
+        r = requests.get("https://api.unsplash.com/search/photos", headers=H, timeout=60,
+                         params={"query": q, "orientation": "landscape", "per_page": 30, "content_filter": "high"})
+        if _stock_dead("unsplash", r, "Unsplash"):
+            return None
+        if r.status_code != 200:
+            print("Unsplash error:", r.status_code, r.text[:100])
+            continue
+        res = [x for x in r.json().get("results", [])
+               if f"unsplash:{x['id']}" not in have
+               and not PERSON_RE.search((x.get("alt_description") or "") + " " + (x.get("description") or ""))]
+        if not res:
+            print(f"Unsplash: '{q}' par kaam ki image nahi")
+            continue
+        x = random.choice(res[:8])
+        _save_image(_download((x.get("urls") or {}).get("regular")), path)
+        try:   # Unsplash ke niyam: download register karna
+            requests.get((x.get("links") or {}).get("download_location"), headers=H, timeout=20)
+        except Exception:
+            pass
+        print(f"Unsplash: '{q}' se image mili.")
+        return path, f"unsplash:{x['id']}"
+    return None
+
+
+def stock_pixabay(queries, path, have):
+    if not PIXABAY_KEY or "pixabay" in _stock["dead"]:
+        return None
+    for q in queries:
+        r = requests.get("https://pixabay.com/api/", timeout=60, params={
+            "key": PIXABAY_KEY, "q": q, "image_type": "all", "orientation": "horizontal", "safesearch": "true",
+            "min_width": 900, "per_page": 30})
+        if _stock_dead("pixabay", r, "Pixabay"):
+            return None
+        if r.status_code != 200:
+            print("Pixabay error:", r.status_code, r.text[:100])
+            continue
+        hits = [h for h in r.json().get("hits", [])
+                if f"pixabay:{h['id']}" not in have and not ({t.strip().lower() for t in h.get("tags", "").split(",")} & AVOID_TAGS)]
+        if not hits:
+            print(f"Pixabay: '{q}' par kaam ki image nahi")
+            continue
+        h = random.choice(hits[:6])
+        _save_image(_download(h["largeImageURL"]), path)
+        print(f"Pixabay: '{q}' se image mili.")
+        return path, f"pixabay:{h['id']}"
+    return None
+
+
+def stock_wikimedia(queries, path, have):
+    """Bina key ke: Wikimedia Commons, sirf Public Domain / CC0 tasveerein (attribution ki zaroorat nahi)."""
+    if "wikimedia" in _stock["dead"]:
+        return None
+    H = {"User-Agent": "IslamicFactsReelBot/1.0 (educational project; GitHub Actions)"}
+    for q in queries:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=H, timeout=60, params={
+            "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{q} filetype:bitmap",
+            "gsrnamespace": 6, "gsrlimit": 30, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1400})
+        if _stock_dead("wikimedia", r, "Wikimedia"):
+            return None
+        if r.status_code != 200:
+            continue
+        pages = list(((r.json().get("query") or {}).get("pages") or {}).values())
+        good = []
+        for p in pages:
+            ii = (p.get("imageinfo") or [{}])[0]
+            meta = ii.get("extmetadata") or {}
+            lic = str((meta.get("LicenseShortName") or {}).get("value", "")).lower()
+            desc = re.sub(r"<[^>]+>", " ", p.get("title", "") + " " + str((meta.get("ImageDescription") or {}).get("value", "")))
+            free = lic.startswith("public domain") or lic.startswith("cc0") or lic in ("pd", "cc0 1.0") or "pdm" in lic
+            if not free or ii.get("mime") not in ("image/jpeg", "image/png") or (ii.get("width") or 0) < 900:
+                continue
+            if PERSON_RE.search(desc) or f"commons:{p.get('pageid')}" in have:
+                continue
+            good.append((p, ii))
+        if not good:
+            continue
+        p, ii = random.choice(good[:8])
+        _save_image(_download(ii.get("thumburl") or ii.get("url"), H), path)
+        print(f"Wikimedia (public domain): '{q}' se image mili.")
+        return path, f"commons:{p.get('pageid')}"
+    return None
+
+
+def fetch_stock(query, tags, path, lib):
+    """Pexels -> Unsplash -> Pixabay -> Wikimedia (bina key). Jo key ho wahi chalta hai. Return (path, provider, id)."""
+    have = {it.get("stock_id") for it in lib["items"] if it.get("stock_id")}
+    have |= {f"pixabay:{it.get('pixabay_id')}" for it in lib["items"] if it.get("pixabay_id")}
+    if not _stock["warned"] and not (os.environ.get("PEXELS_API_KEY") or os.environ.get("UNSPLASH_ACCESS_KEY") or PIXABAY_KEY):
+        _stock["warned"] = True
+        print("Koi stock-photo key nahi mili (PEXELS_API_KEY / UNSPLASH_ACCESS_KEY / PIXABAY_API_KEY). "
+              "Sirf Wikimedia (bina key) aur khud banai art chalegi.")
+    qs = stock_queries(query, tags)
+    for name, fn in (("pexels", stock_pexels), ("unsplash", stock_unsplash), ("pixabay", stock_pixabay),
+                     ("wikimedia", stock_wikimedia)):
         try:
-            r = requests.get("https://pixabay.com/api/", params={
-                "key": PIXABAY_KEY, "q": q, "image_type": "all", "orientation": "horizontal", "safesearch": "true",
-                "min_width": 900, "per_page": 30}, timeout=60)
-            if r.status_code != 200:
-                print("Pixabay error:", r.status_code, r.text[:120])
-                if r.status_code in (400, 401, 403):
-                    return None, None
-                continue
-            all_hits = r.json().get("hits", [])
-            hits = [h for h in all_hits
-                    if h["id"] not in have and not ({t.strip().lower() for t in h.get("tags", "").split(",")} & AVOID_TAGS)]
-            if not hits:
-                print(f"Pixabay: '{q}' par koi kaam ki image nahi ({len(all_hits)} mile)")
-                continue
-            h = random.choice(hits[:6])
-            data = requests.get(h["largeImageURL"], timeout=90, headers={"User-Agent": "Mozilla/5.0"})
-            data.raise_for_status()
-            im = Image.open(io.BytesIO(data.content)).convert("RGB")
-            im.thumbnail((1400, 1400))
-            im.save(path, quality=82)
-            print(f"Pixabay: '{q}' se image mili.")
-            return path, h["id"]
+            res = fn(qs, path, have)
         except Exception as e:
-            print("Pixabay image fail:", str(e)[:120])
-    return None, None
+            print(f"{name} fail:", str(e)[:100])
+            res = None
+        if res:
+            return res[0], name, res[1]
+    return None, None, None
 
 
 MOTIFS = {
@@ -880,9 +1242,9 @@ def get_scene_image(lib, query, tags, used, seed, day):
         if gen_gemini_image(query, path):
             source = "gemini"
     if not source:
-        p, pid = fetch_pixabay(query, tags, path, lib)
+        p, prov, sid = fetch_stock(query, tags, path, lib)
         if p:
-            source, extra = "pixabay", {"pixabay_id": pid}
+            source, extra = prov, {"stock_id": sid}
     if not source:
         make_procedural(path, seed, tags)
         source = "procedural"
@@ -1129,13 +1491,13 @@ ASS_HEAD = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n
 ASS_EVENTS = "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
 
 
-def make_scene_ass(speech, speech_dur, total_dur, path, layout=None):
+def make_scene_ass(speech, speech_dur, total_dur, path, layout=None, lead=0.1):
     words = parse_words(speech)
     pages = make_pages(words)
     total_chars = sum(len(w) + 1 for w, _ in words) or 1
     styles = (f"Style: T,{FONT_SERIF},70,{LIGHT},{UNSPOKEN},&H00000000,&H80000000,"
               "-1,0,0,0,100,100,2,0,1,3,1,5,110,110,0,1\n")
-    t, lines = 0.1, []
+    t, lines = lead, []
     for k, pg in enumerate(pages):
         tpl = choose_template(len(pg), layout)
         size = tpl["size"]
@@ -1279,18 +1641,11 @@ def make_particles(path="particles.mp4", kind="both", seed=11, seconds=8, fps=24
 STICKER_ANIMS = ["slide", "rise", "fade"]
 
 
-def build_scene(i, sc, force_backup=False):
-    src = f"v{i}.wav"
-    engine = tts_any(sc["speech"], sc.get("emotion_en", "warm and clear"), src, force_backup)
-    speed = float(CFG.get("voice_speed", 1.1))
-    pause = max(0.1, min(float(sc.get("pause_after", 0.2)), 0.6))
-    speech_dur = dur_of(src) / speed + 0.1
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ar", "44100", "-ac", "2",
-         "-af", f"atempo={speed},adelay=100|100,apad=pad_dur={pause}", f"a{i}.wav"])
-    dur = dur_of(f"a{i}.wav")
+def build_scene(i, sc, dur, speech_dur, lead):
+    """Sirf video (bina awaaz). Awaaz poore reel ki ek lagataar track hai."""
 
     def loop_in(path):
-        return ["-loop", "1", "-framerate", "30", "-t", f"{dur:.2f}", "-i", path]
+        return ["-loop", "1", "-framerate", "30", "-t", f"{dur:.3f}", "-i", path]
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error"] + loop_in("bg.png")
     n, cur, fc = 1, "0:v", ""
@@ -1301,7 +1656,7 @@ def build_scene(i, sc, force_backup=False):
             layout = sc["layout"]
         except Exception as e:
             print("Scene image prep fail:", str(e)[:100])
-    make_scene_ass(sc["speech"], speech_dur, dur, f"s{i}.ass", layout)
+    make_scene_ass(sc["speech"], speech_dur, dur, f"s{i}.ass", layout, lead)
     if img_file:
         cx, cy = CARD_POS[layout]
         i_img, i_mask, i_cf = n, n + 1, n + 2
@@ -1336,13 +1691,11 @@ def build_scene(i, sc, force_backup=False):
         fc += (f"[{i_st}:v]scale=-1:280:flags=lanczos,format=rgba,fade=t=in:st=0.05:d=0.3:alpha=1[st];"
                f"[{cur}][st]overlay=x='{ox}':y='{oy}':format=auto[o3];")
         cur = "o3"
-    cmd += ["-i", f"a{i}.wav"]
-    i_a = n
     fc += f"[{cur}]subtitles=s{i}.ass,format=yuv420p[v]"
-    cmd += ["-filter_complex", fc, "-map", "[v]", "-map", f"{i_a}:a", "-c:v", "libx264", "-preset", "veryfast",
-            "-crf", "20", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-t", f"{dur:.2f}", f"sc{i}.mp4"]
+    cmd += ["-filter_complex", fc, "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "veryfast",
+            "-crf", "20", "-r", "30", "-t", f"{dur:.3f}", f"sc{i}.mp4"]
     run(cmd)
-    return dur, engine
+    return dur
 
 
 def make_ambient(total, out="ambient.wav"):
@@ -1359,17 +1712,34 @@ def make_ambient(total, out="ambient.wav"):
 
 
 def pick_music(total):
+    """Asli music file ho tabhi music. Banawati (sine) music default band hai, kyunki usse 'chiss' jaisi awaaz aati thi."""
     files = glob.glob("music/*.mp3") + glob.glob("music/*.wav") + glob.glob("music/*.m4a") + glob.glob("*.mp3")
     if files:
         m = random.choice(files)
         print("Music:", m)
         return m
-    print("Music file nahi mili, halka ambient music bana rahe hain.")
-    return make_ambient(total)
+    if CFG.get("ambient_fallback", False):
+        print("Music file nahi mili, halka ambient music bana rahe hain.")
+        return make_ambient(total)
+    print("Music file nahi hai: sirf awaaz (saaf).")
+    return None
 
 
-def final_pass(inp, out, particles_kind="both", seed=11):
-    total = dur_of(inp)
+def _loud_measure(cmd_head, graph_fn):
+    """Loudness ek baar naap kar phir seedhi (linear) normalisation: khaamoshi mein shor nahi badhta."""
+    cmd = cmd_head + ["-filter_complex", graph_fn("loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json"), "-map", "[a]",
+                      "-f", "null", "-"]
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", p.stderr, re.S)
+    if not m:
+        return None
+    j = json.loads(m.group(0))
+    return (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+            f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+
+
+def final_pass(video, voice, out, particles_kind="both", seed=11):
+    total = dur_of(video)
     make_progress_ass(total)
     music = pick_music(total)
     vol = float(CFG.get("music_volume", 0.09))
@@ -1379,61 +1749,95 @@ def final_pass(inp, out, particles_kind="both", seed=11):
             parts = make_particles(kind=particles_kind, seed=seed)
         except Exception as e:
             print("Animation nahi ban paya, bina animation ke aage badh rahe hain:", str(e)[:150])
-    audio_fc = (f"[1:a]volume={vol},atrim=0:{total:.2f},afade=t=in:d=1.5,afade=t=out:st={max(total - 2, 0):.2f}:d=2[m];"
-                "[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a];")
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", inp, "-stream_loop", "-1", "-i", music]
+    ins = ["-i", video, "-i", voice]
+    nxt, mi, pi = 2, None, None
+    if music:
+        ins += ["-stream_loop", "-1", "-i", music]
+        mi, nxt = nxt, nxt + 1
     if parts:
-        cmd += ["-stream_loop", "-1", "-i", parts]
-        video_fc = ("[0:v]subtitles=prog.ass,format=gbrp[b];[2:v]scale=1080:1920:flags=bilinear,format=gbrp[p];"
-                    "[b][p]blend=all_mode=screen:all_opacity=0.9:shortest=1,format=yuv420p[v]")
+        ins += ["-stream_loop", "-1", "-i", parts]
+        pi = nxt
+
+    def agraph(loud):
+        g = (f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=whole_dur={total:.3f},"
+             f"atrim=0:{total:.3f}[v0];")
+        src = "v0"
+        if music:
+            g += (f"[{mi}:a]volume={vol},atrim=0:{total:.3f},afade=t=in:d=1.5,"
+                  f"afade=t=out:st={max(total - 2, 0):.2f}:d=2[m];[v0][m]amix=inputs=2:duration=first:normalize=0[mx];")
+            src = "mx"
+        return g + f"[{src}]{loud}[a]"
+
+    loud = None
+    try:
+        loud = _loud_measure(["ffmpeg", "-hide_banner", "-nostats"] + ins, agraph)
+    except Exception as e:
+        print("Loudness naap nahi payi:", str(e)[:80])
+    if not loud:
+        loud = "loudnorm=I=-16:TP=-1.5:LRA=11"
+    if parts:
+        vgraph = (f"[0:v]subtitles=prog.ass,format=gbrp[b];[{pi}:v]scale=1080:1920:flags=bilinear,format=gbrp[p];"
+                  "[b][p]blend=all_mode=screen:all_opacity=0.9:shortest=1,format=yuv420p[v]")
     else:
-        video_fc = "[0:v]subtitles=prog.ass[v]"
-    # Meta Reels rules: H.264 4:2:0, 30fps, closed GOP, AAC<=48kHz, moov atom shuru mein (faststart), edit list nahi
-    cmd += ["-filter_complex", audio_fc + video_fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
-            "-preset", "veryfast", "-crf", "20", "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
-            "-r", "30", "-g", "60", "-x264-params", "open-gop=0", "-maxrate", "8M", "-bufsize", "16M",
-            "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
-            "-movflags", "+faststart", "-use_editlist", "0", "-t", f"{total:.2f}", out]
+        vgraph = "[0:v]subtitles=prog.ass[v]"
+    # Meta Reels rules: H.264 4:2:0, 30fps, closed GOP, AAC<=48kHz, moov shuru mein (faststart), edit list nahi
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"] + ins + [
+        "-filter_complex", agraph(loud) + ";" + vgraph, "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
+        "-preset", "veryfast", "-crf", "20", "-profile:v", "high", "-level", "4.1", "-pix_fmt", "yuv420p",
+        "-r", "30", "-g", "60", "-x264-params", "open-gop=0", "-maxrate", "8M", "-bufsize", "16M",
+        "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+        "-movflags", "+faststart", "-use_editlist", "0", "-t", f"{total:.3f}", out]
     run(cmd)
 
 
-def fit_duration(src, dst, max_s, max_factor=1.2):
-    total = dur_of(src)
+def fit_duration(video, voice, max_s, max_factor=1.2):
+    """max_s se lambi ho toh video aur awaaz dono ko saath mein thoda tez karta hai."""
+    total = dur_of(video)
     f = min(total / max_s, max_factor)
     if f <= 1.03:
-        return src
-    print(f"Video {total:.0f}s ki hai, {max_s}s ke andar laane ke liye {f:.2f}x tez kar rahe hain.")
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex",
-         f"[0:v]setpts=PTS/{f:.4f}[v];[0:a]atempo={f:.4f}[a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
-         "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k",
-         "-ar", "44100", "-ac", "2", dst])
-    return dst
+        return video, voice
+    print(f"Video {total:.0f}s ki hai, {max_s:.0f}s ke andar laane ke liye {f:.2f}x tez kar rahe hain.")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-vf", f"setpts=PTS/{f:.4f}", "-an", "-c:v", "libx264",
+         "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30", "raw_fit.mp4"])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-af", f"atempo={f:.4f}", "voice_fit.wav"])
+    return "raw_fit.mp4", "voice_fit.wav"
 
 
 def build_reel(scenes, day, style, out="reel.mp4"):
     make_background(day, pattern=style["pattern"], glow_y=style["glow_y"])
-    engines = []
     try:
-        for i, sc in enumerate(scenes):
-            _, eng = build_scene(i, sc, force_backup=False)
-            engines.append(eng)
+        engine = synth_voice(scenes)
     except VoiceError as e:
         if CFG.get("voice_backup", "skip") == "gtts":
-            print(str(e), "- ek jaisi awaaz ke liye poori reel gTTS (backup) se bana rahe hain.")
-            engines = []
-            for i, sc in enumerate(scenes):
-                _, eng = build_scene(i, sc, force_backup=True)
-                engines.append(eng)
+            print(str(e), "- poori reel gTTS (backup) awaaz se bana rahe hain.")
+            engine = synth_voice(scenes, force_backup=True)
         else:
             raise SystemExit(f"{e}. Alag/robotic awaaz na aaye, isliye aaj ka video nahi bana. "
                              "Kal dobara chalega (ya 'voice_backup': 'gtts' set karo).")
+    voice_postprocess("voice_raw.wav", "voice_full.wav", float(CFG.get("voice_speed", 1.05)))
+    total = dur_of("voice_full.wav")
+    sil = detect_silences("voice_full.wav")
+    weights = [len(clean_for_tts(sc["speech"])) for sc in scenes]
+    bounds = split_points(sil, total, weights)
+    plan = plan_timing(bounds, total, sil)
+    fps = 30
+    cuts = [0.0] + [b["mid"] for b in bounds] + [total]
+    cf = [round(c * fps) for c in cuts]
+    for k in range(1, len(cf)):
+        cf[k] = max(cf[k], cf[k - 1] + 15)          # har scene kam se kam 0.5s
+    durs = [(cf[k + 1] - cf[k]) / fps for k in range(len(cf) - 1)]
+    for i, sc in enumerate(scenes):
+        p = plan[i]
+        sd = max(0.8, p["speech_dur"] - (p["dur"] - durs[i]))
+        build_scene(i, sc, durs[i], sd, p["lead"])
     with open("list.txt", "w") as f:
         for i in range(len(scenes)):
             f.write(f"file 'sc{i}.mp4'\n")
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "raw.mp4"])
-    fitted = fit_duration("raw.mp4", "raw_fit.mp4", float(CFG.get("max_seconds", 45)))
-    final_pass(fitted, out, particles_kind=style["particles"], seed=style["seed"])
-    print("Voice engines:", engines)
+    vfit, afit = fit_duration("raw.mp4", "voice_full.wav", float(CFG.get("max_seconds", 48)))
+    final_pass(vfit, afit, out, particles_kind=style["particles"], seed=style["seed"])
+    real = sum(1 for b in bounds if b["real"])
+    print(f"Voice engine: {engine} | {len(scenes)} scenes | kat-ne ki jagah: {real}/{len(bounds)} asli khaamoshi par")
     return out
 
 
@@ -1612,7 +2016,13 @@ def _ig_attempt(video_path, caption, media_type, uid, tok, video_url=None):
         payload["caption"] = caption[:2150]
         if CFG.get("instagram_ai_label", True):
             payload["is_ai_generated"] = "true"
+    if media_type == "REELS" and CFG.get("thumb_offset_ms"):
+        payload["thumb_offset"] = str(int(CFG["thumb_offset_ms"]))     # cover/thumbnail ke liye frame
     r = requests.post(f"{META_BASE}/{uid}/media", data=payload, timeout=60)
+    if r.status_code != 200 and "thumb_offset" in payload:
+        print("thumb_offset ke saath container nahi bana, bina uske dobara...")
+        payload.pop("thumb_offset")
+        r = requests.post(f"{META_BASE}/{uid}/media", data=payload, timeout=60)
     if r.status_code != 200:
         raise RuntimeError(f"Instagram {media_type} container nahi bana: {r.status_code} {r.text[:300]}")
     j = r.json()
@@ -1720,9 +2130,16 @@ def valid(cand):
         hook_words = len(cand["hook"]["speech"].split())
         story_words = sum(len(s["speech"].split()) for s in cand["scenes"])
         n = len(cand["scenes"])
-        ok = 6 <= hook_words <= 16 and 28 <= story_words <= 62 and 4 <= n <= 7
+        ok = 6 <= hook_words <= 16 and 30 <= story_words <= 70 and 4 <= n <= 7
+        last = cand["scenes"][-1]["speech"].strip()
+        for sc in cand["scenes"]:
+            sp = sc["speech"].strip().replace("*", "")
+            if not sp or sp[-1] not in ".!?" or sp.endswith("..."):
+                ok = False
+        if len(last.split()) < 5:
+            ok = False
         if not ok:
-            print(f"Script ki lambai theek nahi (hook {hook_words}, story {story_words} shabd, {n} scenes), dobara...")
+            print(f"Script theek nahi (hook {hook_words}, story {story_words} shabd, {n} scenes, ya vaakya adhura), dobara...")
         return ok
     except Exception as e:
         print("Script ka format galat:", e)
@@ -1734,6 +2151,7 @@ def main():
     data["videos"] = [v for v in data["videos"] if isinstance(v, dict)]
     try:
         refresh_metrics(data)
+        snapshot_followers(data)
         update_learning(data)
     except Exception as e:
         print("Metrics/learning step fail (video phir bhi banega):", str(e)[:150])
@@ -1747,21 +2165,23 @@ def main():
     region = random.choice(REGIONS)
     recent = [v.get("topic", "") for v in data["videos"][-80:]]
     recent_lanes = [str(v.get("category", ""))[:30] for v in data["videos"][-3:]]
-    hint = performance_hint(data)
+    hint = (performance_hint(data) + " " + playbook_hint(data)).strip()
     print(f"Day {day} | theme={theme} pattern={style['pattern']} | lane={category[:45]}")
 
     mode = str(CFG.get("fact_check", "warn")).lower()
     script, issues = None, []
-    for _ in range(5):
+    for _ in range(6):
         try:
             cand = make_script(category, recent, region, hint, recent_lanes)
             if not valid(cand):
                 continue
-            ok, found = True, []
+            ok, complete, found = True, True, []
             if mode != "off":
                 try:
                     check = fact_check(cand)
-                    ok, found = bool(check.get("ok")), check.get("issues", [])
+                    ok = bool(check.get("ok"))
+                    complete = check.get("complete", True) is not False
+                    found = check.get("issues", [])
                     print("Fact-check:", check)
                 except Exception as e:
                     print("Fact-check call fail:", str(e)[:150])
@@ -1770,11 +2190,14 @@ def main():
         except Exception as e:
             print("Is koshish mein script fail:", str(e)[:200])
             continue
+        if not complete:
+            print("Kahani poori/logical nahi lagi, dobara likhwa rahe hain:", found)
+            continue
         if ok or mode != "block":
             script, issues = cand, ([] if ok else found)
             break
     if not script:
-        raise SystemExit("5 koshish ke baad bhi script nahi bani. Aaj video nahi bana. Kal dobara chalega.")
+        raise SystemExit("6 koshish ke baad bhi poori, sahi script nahi bani. Aaj video nahi bana. Kal dobara chalega.")
     if issues:
         print("FACT-CHECK WARNING (video phir bhi ban raha hai, post ke baad khud check karna):", issues)
 
@@ -1784,19 +2207,28 @@ def main():
     build_reel(scenes, day, style)
 
     kw = str(CFG.get("gate_keyword", "NOTES")).upper()
-    tags = list(script.get("hashtags", []))
-    if "#IslamicFacts" not in tags:
-        tags.insert(0, "#IslamicFacts")
+    title = str(script.get("title") or script["topic"]).strip()
+    tags, seen = [], set()
+    for t in ["#IslamicFacts"] + list(script.get("hashtags", [])):
+        t = "#" + str(t).strip().lstrip("#").replace(" ", "")
+        if len(t) > 1 and t.lower() not in seen:
+            seen.add(t.lower())
+            tags.append(t)
+    tags = tags[: int(CFG.get("hashtags_max", 12))]
     notes = str(script.get("notes") or "").strip()
     if not notes:
         notes = "\n".join("- " + sc["speech"].replace("*", "") for sc in script["scenes"])[:600] + f"\nSource: {script['source_note']}"
-    caption = (f"Day {day} | {script['topic']}\n\n{script['caption']}\n\nSource: {script['source_note']}\n\n"
+    caption = (f"{title}\n\n{script['caption']}\n\nSource: {script['source_note']}\n\n"
                f"Poore notes chahiye? Comment mein {kw} likho aur page follow karo, notes DM mein mil jayenge.\n\n"
                f"Follow: {CFG['handle']}\n\n" + " ".join(tags))
     with open("caption.txt", "w", encoding="utf-8") as f:
         f.write(caption)
+    try:
+        make_cover(title, day, scenes[0].get("sticker"))
+    except Exception as e:
+        print("Cover image fail (video par asar nahi):", str(e)[:100])
     with open("script_review.txt", "w", encoding="utf-8") as f:
-        f.write(f"DAY {day}\nTOPIC: {script['topic']}\nLANE: {category}\nTHEME: {theme}\n"
+        f.write(f"DAY {day}\nTITLE: {title}\nTOPIC: {script['topic']}\nLANE: {category}\nTHEME: {theme}\n"
                 f"SOURCE: {script['source_note']}\nIMAGES: {image_names}\n"
                 f"FACT-CHECK WARNINGS: {issues or 'koi nahi'}\n\nNOTES (DM mein jayenge):\n{notes}\n\n")
         f.write("\n".join(f"{k + 1}. {s['speech']}" for k, s in enumerate(scenes)))
@@ -1815,14 +2247,16 @@ def main():
                 print("INSTAGRAM POST FAIL (video artifact mein save hai, manual daal sakte ho):", e)
         if CFG.get("post_youtube", False):
             try:
-                yt_title = f"{script['topic']} | Day {day} #Shorts"
+                yt_title = f"{title} | Day {day} #Shorts"
                 posted["youtube"] = post_youtube("reel.mp4", yt_title, caption, [t.lstrip("#") for t in tags])
             except Exception as e:
                 print("YOUTUBE POST FAIL (video artifact mein save hai, manual daal sakte ho):", e)
 
-    data["videos"].append({"date": str(datetime.date.today()), "day": day, "topic": script["topic"],
+    ist = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+    data["videos"].append({"date": str(datetime.date.today()), "day": day, "topic": script["topic"], "title": title,
                            "category": category, "region": region, "theme": theme, "pattern": style["pattern"],
                            "hook": script["hook"]["speech"], "source_note": script["source_note"],
+                           "hashtags": tags, "posted_hour_ist": ist.hour,
                            "notes": notes[:900], "check_issues": issues,
                            "facts": " ".join(sc["speech"].replace("*", "") for sc in script["scenes"])[:900],
                            "images": image_names, "posted": posted})
