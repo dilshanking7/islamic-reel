@@ -104,9 +104,9 @@
    ],
    "desc": "A beautiful Fatimid mosque or madrasa exterior, showcasing charitable foundations.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-11",
-   "last_day": 15
+   "last_day": 12
   },
   {
    "file": "images/market-city-ancient_1.jpg",
@@ -392,9 +392,9 @@
    ],
    "desc": "A long, winding desert road, stretching into the distance under a vast sky.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-11",
-   "last_day": 11
+   "last_day": 12
   },
   {
    "file": "images/ancientwell-desert-watersource_1.jpg",
@@ -733,9 +733,9 @@
    ],
    "desc": "A single, glowing ancient book open on a pedestal, emitting a soft, golden light, in a dark, grand hall.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-12",
-   "last_day": 8
+   "last_day": 12
   },
   {
    "file": "images/bread-dates-plate_1.jpg",
@@ -895,9 +895,9 @@
    ],
    "desc": "A calm, still desert landscape at dawn, with soft light.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-13",
-   "last_day": 11
+   "last_day": 12
   },
   {
    "file": "images/minaret-mosque-sky_1.jpg",
@@ -1416,6 +1416,44 @@
    "created": "2026-11-17",
    "stock_id": "unsplash:i4z3gAm7sKw",
    "last_day": 11
+  },
+  {
+   "file": "images/storm-sky-clouds_1.jpg",
+   "tags": [
+    "storm",
+    "sky",
+    "clouds",
+    "landscape",
+    "stormy",
+    "dark",
+    "over",
+    "empty"
+   ],
+   "desc": "A stormy, dark sky over an empty, rugged landscape, symbolizing overwhelming feelings and worries.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-18",
+   "stock_id": "unsplash:AtxeOe04PQ8",
+   "last_day": 12
+  },
+  {
+   "file": "images/sea-sunset-calm_1.jpg",
+   "tags": [
+    "sea",
+    "sunset",
+    "calm",
+    "water",
+    "vast",
+    "golden",
+    "light",
+    "reflecting"
+   ],
+   "desc": "A calm, vast sea at sunset, with golden light reflecting on the water, creating a sense of peace and tranquility.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-18",
+   "stock_id": "unsplash:QqD5zsQL16U",
+   "last_day": 12
   }
  ]
 }

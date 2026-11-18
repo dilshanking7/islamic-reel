@@ -77,7 +77,7 @@
       "metrics": {
         "likes": 10,
         "comments": 4,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -109,7 +109,7 @@
       "metrics": {
         "likes": 8,
         "comments": 4,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -142,7 +142,7 @@
       "metrics": {
         "likes": 5,
         "comments": 4,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -177,7 +177,7 @@
       "metrics": {
         "likes": 8,
         "comments": 2,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -208,7 +208,7 @@
       "metrics": {
         "likes": 21,
         "comments": 4,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -242,7 +242,7 @@
       "metrics": {
         "likes": 3,
         "comments": 0,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -275,7 +275,7 @@
       "metrics": {
         "likes": 6,
         "comments": 2,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -306,7 +306,7 @@
       "metrics": {
         "likes": 5,
         "comments": 0,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -340,7 +340,7 @@
       "metrics": {
         "likes": 8,
         "comments": 2,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -386,7 +386,7 @@
       "metrics": {
         "likes": 5,
         "comments": 0,
-        "updated": "2026-11-17"
+        "updated": "2026-11-18"
       }
     },
     {
@@ -428,6 +428,54 @@
       "posted": {
         "instagram": "18145262290720949",
         "story": "17977440738178073"
+      },
+      "metrics": {
+        "likes": 9,
+        "comments": 4,
+        "updated": "2026-11-18"
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "day": 12,
+      "topic": "Dua for relief from anxiety, sorrow, and debt (Allahumma inni a'udhu bika minal hammi wal hazan)",
+      "title": "Kya aapki *har pareshani* ka hal ek dua mein hai?",
+      "category": "dua aur zikr: mashhoor duaon ka matlab, kab aur kyun padhi jaati hain",
+      "region": "Cordoba aur Andalus",
+      "theme": "midnight",
+      "pattern": "stars",
+      "hook": "Kya aap jaante hain, ek dua aapke *dil* ko sukoon de sakti hai?",
+      "source_note": "Sahih Bukhari, Hadith No. 6369",
+      "hashtags": [
+        "#IslamicFacts",
+        "#IslamicReels",
+        "#Islam",
+        "#Dua",
+        "#Zikr",
+        "#Sukoon",
+        "#Pareshani",
+        "#AnxietyRelief",
+        "#PropheticDua",
+        "#IslamicKnowledgeHindi",
+        "#UrduReels"
+      ],
+      "posted_hour_ist": 16,
+      "notes": "- Dua: Allahumma inni a'udhu bika minal hammi wal hazan, wal 'ajzi wal kasal, wal bukhli wal jubn, wa dal'id-dayni wa ghalabatir-rijal.\n- Matlab: Ya Allah, main teri panah chahta hoon gham aur ranj se, kamzori aur susti se, bukhl aur buzdili se, aur karz ke bojh aur logon ke dabao se.\n- Yeh dua Nabi Kareem sallallahu alaihi wasallam subah aur sham padhte the.\n- Is dua mein insaan ki badi pareshaniyon aur kamzoriyon ka hal hai.\n- Isse dil ko roohani *sukoon* milta hai aur mushkilen aasaan hoti hain.\nSource: Sahih Bukhari",
+      "check_issues": [
+        "The claim 'Yeh dua Nabi Kareem sallallahu alaihi wasallam subah aur sham padhte the' is not explicitly stated in Sahih Bukhari, Hadith No. 6369 regarding the Prophet's (PBUH) *own* consistent practice at those specific times. While the Prophet (PBUH) did teach this dua and it is a highly recommended practice for Muslims to recite it in the morning and evening (as mentioned in other authentic narrations like Sunan Abi Dawud 1555), the specific Hadith cited (Bukhari 6369) only states that he 'used to say' it, implying a general practice, without specifying 'subah aur sham' for his personal recitation."
+      ],
+      "facts": "Har insaan zindagi mein mushkilaat ka saamna karta hai. Kabhi gham gher lete hain, kabhi karz aur bechaini. Lekin Islam ne humein har haal mein Allah se judne ka raasta diya hai. Nabi Kareem sallallahu alaihi wasallam ne ek khaas dua sikhaai. Yeh dua aapko har pareshani se nijaat aur dil ko sukoon degi.",
+      "images": [
+        "desert-dawn-calm_1.jpg (library)",
+        "desertroad-journey-landscape_1.jpg (library)",
+        "storm-sky-clouds_1.jpg (unsplash)",
+        "mosque-madrasa-fatimid_1.jpg (library)",
+        "book-light-knowledge_1.jpg (library)",
+        "sea-sunset-calm_1.jpg (unsplash)"
+      ],
+      "posted": {
+        "instagram": "17907945762671635",
+        "story": "18110046971459859"
       }
     }
   ],
@@ -438,6 +486,11 @@
       "date": "2026-11-17",
       "followers": 35,
       "media": 12
+    },
+    {
+      "date": "2026-11-18",
+      "followers": 36,
+      "media": 14
     }
   ]
 }
