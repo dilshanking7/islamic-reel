@@ -194,9 +194,9 @@
    ],
    "desc": "Intricate Islamic calligraphy scroll or a beautifully bound ancient book on a wooden stand in a quiet setting.",
    "source": "procedural",
-   "uses": 6,
+   "uses": 7,
    "created": "2026-11-11",
-   "last_day": 11
+   "last_day": 13
   },
   {
    "file": "images/timuridart-tilework-geometricpatterns_1.jpg",
@@ -464,9 +464,9 @@
    ],
    "desc": "A peaceful garden with various birds perched on branches, a sense of calm.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-12",
-   "last_day": 1
+   "last_day": 13
   },
   {
    "file": "images/istanbul-ottomancity-minarets_1.jpg",
@@ -1454,6 +1454,82 @@
    "created": "2026-11-18",
    "stock_id": "unsplash:QqD5zsQL16U",
    "last_day": 12
+  },
+  {
+   "file": "images/lamp-glow-mystery_1.jpg",
+   "tags": [
+    "lamp",
+    "glow",
+    "mystery",
+    "glowing",
+    "dimly",
+    "richly",
+    "decorated",
+    "room"
+   ],
+   "desc": "An ancient, glowing lamp in a dimly lit, richly decorated room.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-18",
+   "stock_id": "unsplash:ahUazctKkgw",
+   "last_day": 13
+  },
+  {
+   "file": "images/plant-green-thriving_1.jpg",
+   "tags": [
+    "plant",
+    "green",
+    "thriving",
+    "soil",
+    "single",
+    "lush",
+    "fertile",
+    "morning"
+   ],
+   "desc": "A single, lush green plant thriving in fertile soil with morning dew.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-18",
+   "stock_id": "unsplash:4pGcV8DfD0Y",
+   "last_day": 13
+  },
+  {
+   "file": "images/river-flow-calm_1.jpg",
+   "tags": [
+    "river",
+    "flow",
+    "calm",
+    "nature",
+    "flowing",
+    "nurturing",
+    "green",
+    "banks"
+   ],
+   "desc": "A calm, flowing river nurturing green banks under a clear blue sky.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-18",
+   "stock_id": "unsplash:9miBf7fe1b0",
+   "last_day": 13
+  },
+  {
+   "file": "images/fountain-water-flowers_1.jpg",
+   "tags": [
+    "fountain",
+    "water",
+    "flowers",
+    "beauty",
+    "clear",
+    "flowing",
+    "surrounded",
+    "blooming"
+   ],
+   "desc": "A beautiful, intricate fountain with clear water flowing, surrounded by blooming flowers.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-18",
+   "stock_id": "unsplash:JjBxrpJH5FU",
+   "last_day": 13
   }
  ]
 }
