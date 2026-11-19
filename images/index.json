@@ -1037,9 +1037,9 @@
    ],
    "desc": "A historical map of the world with marked trade routes, showing geographical precision.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 5
+   "last_day": 15
   },
   {
    "file": "images/gold-silver-treasury_1.jpg",
@@ -1587,6 +1587,101 @@
    "created": "2026-11-19",
    "stock_id": "unsplash:AX31yMBRfV8",
    "last_day": 14
+  },
+  {
+   "file": "images/kashmirishawl-pashmina-craft_1.jpg",
+   "tags": [
+    "kashmirishawl",
+    "pashmina",
+    "craft",
+    "beautifully",
+    "crafted",
+    "kashmiri",
+    "shawl",
+    "patterns"
+   ],
+   "desc": "A beautifully crafted Kashmiri Pashmina shawl with intricate patterns.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-19",
+   "stock_id": "unsplash:tmUyuQVlNU0",
+   "last_day": 15
+  },
+  {
+   "file": "images/farmland-agriculture-kashmir_1.jpg",
+   "tags": [
+    "farmland",
+    "agriculture",
+    "kashmir",
+    "vast",
+    "agricultural",
+    "fields",
+    "farming",
+    "valley"
+   ],
+   "desc": "Vast agricultural fields and traditional farming in ancient Kashmir valley.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-19",
+   "stock_id": "unsplash:elcVuEs24Bc",
+   "last_day": 15
+  },
+  {
+   "file": "images/artisans-travelers-mountains_1.jpg",
+   "tags": [
+    "artisans",
+    "travelers",
+    "mountains",
+    "tools",
+    "traveling",
+    "through",
+    "mountainous",
+    "regions"
+   ],
+   "desc": "A historical illustration of artisans traveling through mountainous regions, carrying tools.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-19",
+   "stock_id": "unsplash:TYrtuSwW8Ok",
+   "last_day": 15
+  },
+  {
+   "file": "images/carpetweaving-loom-hands_1.jpg",
+   "tags": [
+    "carpetweaving",
+    "loom",
+    "hands",
+    "close",
+    "weaving",
+    "detailed",
+    "kashmiri",
+    "carpet"
+   ],
+   "desc": "Close-up of hands weaving a detailed Kashmiri carpet on a traditional loom.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-19",
+   "stock_id": "unsplash:qZBR-zOEeJ4",
+   "last_day": 15
+  },
+  {
+   "file": "images/crafts-prosperity-heritage_1.jpg",
+   "tags": [
+    "crafts",
+    "prosperity",
+    "heritage",
+    "vibrant",
+    "kashmiri",
+    "market",
+    "street",
+    "showcasing"
+   ],
+   "desc": "A vibrant Kashmiri market street showcasing various traditional crafts and happy people.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-19",
+   "stock_id": "unsplash:T-uDkUaxLH8",
+   "last_day": 15
   }
  ]
 }
