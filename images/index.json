@@ -1180,9 +1180,9 @@
    ],
    "desc": "A serene desert landscape with a lone date palm tree, bathed in soft morning light.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-14",
-   "last_day": 7
+   "last_day": 14
   },
   {
    "file": "images/mortar-pestle-brass_1.jpg",
@@ -1469,10 +1469,10 @@
    ],
    "desc": "An ancient, glowing lamp in a dimly lit, richly decorated room.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-18",
    "stock_id": "unsplash:ahUazctKkgw",
-   "last_day": 13
+   "last_day": 14
   },
   {
    "file": "images/plant-green-thriving_1.jpg",
@@ -1526,10 +1526,67 @@
    ],
    "desc": "A beautiful, intricate fountain with clear water flowing, surrounded by blooming flowers.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-18",
    "stock_id": "unsplash:JjBxrpJH5FU",
-   "last_day": 13
+   "last_day": 14
+  },
+  {
+   "file": "images/book-old-tear_1.jpg",
+   "tags": [
+    "book",
+    "old",
+    "tear",
+    "symbol",
+    "forgiveness",
+    "worn",
+    "single",
+    "drop"
+   ],
+   "desc": "An old, worn book with a single tear drop symbol on its cover, suggesting sorrow or forgiveness.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-19",
+   "stock_id": "unsplash:hHL08lF7Ikc",
+   "last_day": 14
+  },
+  {
+   "file": "images/light-warm-abstract_1.jpg",
+   "tags": [
+    "light",
+    "warm",
+    "abstract",
+    "protection",
+    "womb",
+    "soft",
+    "emanating",
+    "protective"
+   ],
+   "desc": "A soft, warm light emanating from a protective, womb-like abstract shape in a dark space.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-19",
+   "stock_id": "unsplash:mKr8NWOiPcc",
+   "last_day": 14
+  },
+  {
+   "file": "images/hand-sprout-plant_1.jpg",
+   "tags": [
+    "hand",
+    "sprout",
+    "plant",
+    "gentle",
+    "nurture",
+    "nurturing",
+    "symbolically",
+    "covering"
+   ],
+   "desc": "A gentle, nurturing hand symbolically covering a small, fragile plant sprout in rich soil.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-19",
+   "stock_id": "unsplash:AX31yMBRfV8",
+   "last_day": 14
   }
  ]
 }
