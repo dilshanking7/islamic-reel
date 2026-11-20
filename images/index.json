@@ -86,9 +86,9 @@
    ],
    "desc": "An ancient scholarly desk with inkwell, quill, and open scrolls, bathed in soft light.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-11",
-   "last_day": 15
+   "last_day": 17
   },
   {
    "file": "images/mosque-madrasa-fatimid_1.jpg",
@@ -966,9 +966,9 @@
    ],
    "desc": "A beautifully illuminated ancient Arabic manuscript showing celestial bodies and constellations.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-13",
-   "last_day": 7
+   "last_day": 17
   },
   {
    "file": "images/desert-night-stars_1.jpg",
@@ -1720,6 +1720,82 @@
    "created": "2026-11-20",
    "stock_id": "unsplash:TeNtfZuCWe8",
    "last_day": 16
+  },
+  {
+   "file": "images/smartphone-map-manuscript_1.jpg",
+   "tags": [
+    "smartphone",
+    "map",
+    "manuscript",
+    "technology",
+    "modern",
+    "application",
+    "lines",
+    "calculations"
+   ],
+   "desc": "A modern smartphone showing a map application with lines and calculations overlaid, against a subtle ancient manuscript background.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-20",
+   "stock_id": "unsplash:xdEeISgxyBI",
+   "last_day": 17
+  },
+  {
+   "file": "images/digital-equations-algorithms_1.jpg",
+   "tags": [
+    "digital",
+    "equations",
+    "algorithms",
+    "technology",
+    "futuristic",
+    "interface",
+    "complex",
+    "mathematical"
+   ],
+   "desc": "A futuristic digital interface showing complex mathematical equations and algorithms.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-20",
+   "stock_id": "unsplash:OPpCbAAKWv8",
+   "last_day": 17
+  },
+  {
+   "file": "images/textbook-equations-diagrams_1.jpg",
+   "tags": [
+    "textbook",
+    "equations",
+    "diagrams",
+    "arabic",
+    "close",
+    "open",
+    "mathematics",
+    "script"
+   ],
+   "desc": "A close-up of an open ancient mathematics textbook with diagrams and Arabic script equations.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-20",
+   "stock_id": "unsplash:R5dKk1oXPAM",
+   "last_day": 17
+  },
+  {
+   "file": "images/cityscape-modern-lights_1.jpg",
+   "tags": [
+    "cityscape",
+    "modern",
+    "lights",
+    "vibrant",
+    "city",
+    "skyline",
+    "night",
+    "bridges"
+   ],
+   "desc": "A vibrant city skyline at night with modern infrastructure, bridges, and illuminated buildings, representing advancement.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-20",
+   "stock_id": "unsplash:rDudzYhHQG8",
+   "last_day": 17
   }
  ]
 }
