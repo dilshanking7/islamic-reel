@@ -733,9 +733,9 @@
    ],
    "desc": "A single, glowing ancient book open on a pedestal, emitting a soft, golden light, in a dark, grand hall.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-12",
-   "last_day": 12
+   "last_day": 16
   },
   {
    "file": "images/bread-dates-plate_1.jpg",
@@ -751,9 +751,9 @@
    ],
    "desc": "Simple, clean dining table with a single plate of modest food like barley bread and dates, with a glass of water.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 1
+   "last_day": 16
   },
   {
    "file": "images/jug-fruit-bowl_1.jpg",
@@ -769,9 +769,9 @@
    ],
    "desc": "An old, ornate clay water jug next to a small bowl of fresh fruit on a rustic wooden surface in soft light.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-13",
-   "last_day": 10
+   "last_day": 16
   },
   {
    "file": "images/honey-olive-jar_1.jpg",
@@ -1469,10 +1469,10 @@
    ],
    "desc": "An ancient, glowing lamp in a dimly lit, richly decorated room.",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-18",
    "stock_id": "unsplash:ahUazctKkgw",
-   "last_day": 14
+   "last_day": 16
   },
   {
    "file": "images/plant-green-thriving_1.jpg",
@@ -1682,6 +1682,44 @@
    "created": "2026-11-19",
    "stock_id": "unsplash:T-uDkUaxLH8",
    "last_day": 15
+  },
+  {
+   "file": "images/light-glow-blessings_1.jpg",
+   "tags": [
+    "light",
+    "glow",
+    "blessings",
+    "spiritual",
+    "ethereal",
+    "faint",
+    "outlines",
+    "symbolizing"
+   ],
+   "desc": "Ethereal glow with faint outlines of light, symbolizing unseen blessings.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-20",
+   "stock_id": "unsplash:mAj8xn5zXsk",
+   "last_day": 16
+  },
+  {
+   "file": "images/room-peace-purity_1.jpg",
+   "tags": [
+    "room",
+    "peace",
+    "purity",
+    "serene",
+    "minimalist",
+    "soft",
+    "light",
+    "evoking"
+   ],
+   "desc": "A serene, minimalist room with soft light, evoking peace and purity.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-20",
+   "stock_id": "unsplash:TeNtfZuCWe8",
+   "last_day": 16
   }
  ]
 }
