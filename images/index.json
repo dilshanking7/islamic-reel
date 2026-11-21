@@ -787,9 +787,9 @@
    ],
    "desc": "A transparent jar of golden honey and a dark glass bottle of olive oil on a rustic wooden table with natural light.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-13",
-   "last_day": 7
+   "last_day": 18
   },
   {
    "file": "images/clay-pots-shelf_1.jpg",
@@ -913,9 +913,9 @@
    ],
    "desc": "A beautiful mosque minaret reaching towards a clear blue sky.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-13",
-   "last_day": 11
+   "last_day": 18
   },
   {
    "file": "images/dewdrops-leaf-nature_1.jpg",
@@ -931,9 +931,9 @@
    ],
    "desc": "Dewdrops on a delicate leaf, symbolizing freshness and resilience.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 4
+   "last_day": 18
   },
   {
    "file": "images/mountains-sunset-strength_1.jpg",
@@ -1002,9 +1002,9 @@
    ],
    "desc": "An ancient, intricately designed astrolabe, lying on a map of the world.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 5
+   "last_day": 18
   },
   {
    "file": "images/observatory-celestial-astronomy_1.jpg",
@@ -1697,10 +1697,10 @@
    ],
    "desc": "Ethereal glow with faint outlines of light, symbolizing unseen blessings.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-20",
    "stock_id": "unsplash:mAj8xn5zXsk",
-   "last_day": 16
+   "last_day": 18
   },
   {
    "file": "images/room-peace-purity_1.jpg",
@@ -1796,6 +1796,25 @@
    "created": "2026-11-20",
    "stock_id": "unsplash:rDudzYhHQG8",
    "last_day": 17
+  },
+  {
+   "file": "images/toothbrush-toothpaste-bathroom_1.jpg",
+   "tags": [
+    "toothbrush",
+    "toothpaste",
+    "bathroom",
+    "hygiene",
+    "modern",
+    "tube",
+    "neatly",
+    "arranged"
+   ],
+   "desc": "A modern toothbrush and toothpaste tube neatly arranged on a clean bathroom counter.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-21",
+   "stock_id": "unsplash:S6vtdyE2u3g",
+   "last_day": 18
   }
  ]
 }
