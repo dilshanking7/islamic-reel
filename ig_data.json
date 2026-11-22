@@ -802,6 +802,11 @@
       "posted": {
         "instagram": "18120548024522562",
         "story": "17917797837500162"
+      },
+      "metrics": {
+        "likes": 6,
+        "comments": 6,
+        "updated": "2026-11-22"
       }
     }
   ],
@@ -838,5 +843,66 @@
       "followers": 39,
       "media": 22
     }
-  ]
+  ],
+  "playbook": {
+    "summary": "Pichle 7 din mein aapne 10 naye Reels post kiye, jisse media count 12 se 22 ho gaya. Followers mein 35 se 39 tak mamooli izafa hua hai. Videos ke scores mein kaafi farq hai, 40 se 240 tak. Jin videos mein hashtags ka istemal kiya gaya hai aur jinke hooks curiosity paida karte hain, unhone behtar perform kiya hai. Views, shares, aur saved data ki kami ki wajah se analysis ki gehrayi thodi kam hai.",
+    "worked": [
+      "Hooks jo sawal puchte hain ya 'raaz', 'pehli', 'khoobsurat', 'pareshani', 'sawaab' jaise shabdon se curiosity paida karte hain, jaise 'Kya aap jaante hain...?' ya 'Kya jaante ho...?', bahut asardar hain.",
+      "Titles jo sawal ke roop mein hain ya kisi 'raaz' ya 'tarike' ko batane ka wada karte hain, jaise 'Muskurana Sadqa Hai? Jaaniye Ye Gehra Raaz!' ya 'Kya aapki *har pareshani* ka hal ek dua mein hai?', achhe chal rahe hain.",
+      "Lanes jaise 'hadees ka matlab', 'kala aur design', 'dua aur zikr', 'mahila scholars aur daanveer', aur 'itihaas' ne achha perform kiya hai.",
+      "Relevant aur specific hashtags ka istemal karne wale videos ne behtar score kiya hai."
+    ],
+    "change": [
+      "Jin videos mein hashtags nahi the, unka performance mixed raha, kuch achhe the lekin zyada tar kam score wale the. Har video mein relevant hashtags zaroor istemal karein.",
+      "Lanes jaise 'vigyan aur khoj', 'arabic ke alfaaz', 'sunnat ka tarika', aur 'qissa aur sabaq' ke topics par content ya presentation ko behtar banane ki zaroorat hai, kyunki inke scores kam rahe hain.",
+      "Posting ke ghante mein consistency nahi hai. Kuch videos subah 1-3 baje achhe chale hain, lekin yeh aam taur par prime time nahi hota. Dopahar 3-5 baje ke beech ke samay par zyada focus karein."
+    ],
+    "best_lanes": [
+      "hadees ka matlab",
+      "kala aur design",
+      "dua aur zikr",
+      "mahila scholars aur daanveer",
+      "itihaas"
+    ],
+    "avoid_lanes": [
+      "vigyan aur khoj",
+      "arabic ke alfaaz",
+      "sunnat ka tarika",
+      "qissa aur sabaq"
+    ],
+    "hook_styles": [
+      "Question-based hooks jo 'Kya aap jaante hain...?' se shuru hote hain aur 'raaz', 'pehli', 'khoobsurat', 'pareshani', 'sawaab', 'dil', 'faide', 'tarika' jaise shabdon se curiosity badhate hain."
+    ],
+    "title_style": "Question-based titles ya aise titles jo kisi 'raaz', 'tarika', ya 'faide' ko ujagar karne ka wada karte hain, aksar emphasis ke liye asterisks ka istemal karte hain.",
+    "hashtags_top": [
+      "#IslamicFacts",
+      "#IslamicReels",
+      "#Islam",
+      "#IslamicKnowledgeHindi",
+      "#ArabicCalligraphy",
+      "#Dua",
+      "#Sunnah",
+      "#Hadees",
+      "#Waqf",
+      "#Kashmir",
+      "#Algebra"
+    ],
+    "hashtags_avoid": [
+      "Koi specific hashtag avoid karne jaisa nahi hai, balki hamesha relevant hashtags ka istemal karein kyunki bina hashtags wale videos ka performance kam raha hai."
+    ],
+    "thumbnail_advice": "Apne cover/thumbnail par video ka main hook ya ek sawal bold aur clear text mein likhein. Aise colors ka istemal karein jo video ke theme se match karein lekin thumbnail par alag se dikhein. Ek relevant visual element zaroor shamil karein jo topic ka hint de.",
+    "best_post_hour_ist": 16,
+    "next_week": [
+      "Nabi (SAW) ki pasandida rang: Kya aap jaante hain? (hadees ka matlab)",
+      "Islamic Architecture: Masjid ke design mein kya raaz chupa hai? (kala aur design)",
+      "Subah ki dua: Aapke din ko kaise behtar banaye? (dua aur zikr)",
+      "Rabia Basri: Islam ki pehli sufi aurat ka qissa (mahila scholars aur daanveer)",
+      "Andalus ka sona: Spain mein Muslims ka kya asar tha? (itihaas)",
+      "Islamic Astronomy: Sitare dekhne ka purana ilm (ganit aur astronomy)",
+      "Hatim Tai: Sakhawat ki misaal (qissa aur sabaq)"
+    ],
+    "confidence": "madhyam",
+    "updated": "2026-11-22"
+  },
+  "last_report": "2026-11-22"
 }
