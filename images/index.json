@@ -1215,9 +1215,9 @@
    ],
    "desc": "A dimly lit ancient library with light beams, an old scientific manuscript on a stand.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-15",
-   "last_day": 8
+   "last_day": 19
   },
   {
    "file": "images/light-dark-room_1.jpg",
@@ -1469,10 +1469,10 @@
    ],
    "desc": "An ancient, glowing lamp in a dimly lit, richly decorated room.",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-18",
    "stock_id": "unsplash:ahUazctKkgw",
-   "last_day": 16
+   "last_day": 19
   },
   {
    "file": "images/plant-green-thriving_1.jpg",
@@ -1545,10 +1545,10 @@
    ],
    "desc": "An old, worn book with a single tear drop symbol on its cover, suggesting sorrow or forgiveness.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-19",
    "stock_id": "unsplash:hHL08lF7Ikc",
-   "last_day": 14
+   "last_day": 19
   },
   {
    "file": "images/light-warm-abstract_1.jpg",
@@ -1815,6 +1815,63 @@
    "created": "2026-11-21",
    "stock_id": "unsplash:S6vtdyE2u3g",
    "last_day": 18
+  },
+  {
+   "file": "images/coins-charity-market_1.jpg",
+   "tags": [
+    "coins",
+    "charity",
+    "market",
+    "hand",
+    "tradition",
+    "placing",
+    "into",
+    "metal"
+   ],
+   "desc": "A hand placing coins into a traditional metal charity box, with a background of a bustling market street.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-22",
+   "stock_id": "unsplash:6jegMsYM6CY",
+   "last_day": 19
+  },
+  {
+   "file": "images/garden-sunlight-path_1.jpg",
+   "tags": [
+    "garden",
+    "sunlight",
+    "path",
+    "interaction",
+    "peace",
+    "people",
+    "seen",
+    "behind"
+   ],
+   "desc": "Two people, seen from behind, walking in a beautiful, sunlit garden, one slightly turning towards the other, implying interaction.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-22",
+   "stock_id": "unsplash:4iCDnx_kPKM",
+   "last_day": 19
+  },
+  {
+   "file": "images/sunrise-hills-landscape_1.jpg",
+   "tags": [
+    "sunrise",
+    "hills",
+    "landscape",
+    "hope",
+    "serenity",
+    "serene",
+    "over",
+    "rolling"
+   ],
+   "desc": "A serene landscape with a sunrise over rolling hills, symbolizing new beginnings and opportunities.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-22",
+   "stock_id": "unsplash:fsKfMNgQ97g",
+   "last_day": 19
   }
  ]
 }
