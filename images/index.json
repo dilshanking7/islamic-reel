@@ -392,9 +392,9 @@
    ],
    "desc": "A long, winding desert road, stretching into the distance under a vast sky.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-11",
-   "last_day": 12
+   "last_day": 22
   },
   {
    "file": "images/ancientwell-desert-watersource_1.jpg",
@@ -859,9 +859,9 @@
    ],
    "desc": "Ancient desert landscape at dusk with a lone caravan, evoking historical events and journeys",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 4
+   "last_day": 22
   },
   {
    "file": "images/hall-council-decision_1.jpg",
@@ -1526,10 +1526,10 @@
    ],
    "desc": "A beautiful, intricate fountain with clear water flowing, surrounded by blooming flowers.",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-18",
    "stock_id": "unsplash:JjBxrpJH5FU",
-   "last_day": 14
+   "last_day": 22
   },
   {
    "file": "images/book-old-tear_1.jpg",
@@ -1910,6 +1910,63 @@
    "created": "2026-11-24",
    "stock_id": "unsplash:r6E98l8RjBc",
    "last_day": 21
+  },
+  {
+   "file": "images/desert-dry-rocks_1.jpg",
+   "tags": [
+    "desert",
+    "dry",
+    "rocks",
+    "sparse",
+    "rocky",
+    "terrain",
+    "resilient",
+    "plants"
+   ],
+   "desc": "Dry, rocky desert terrain with sparse, resilient desert plants under a clear sky.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-24",
+   "stock_id": "unsplash:UhgS9R8yicw",
+   "last_day": 22
+  },
+  {
+   "file": "images/cistern-dry-water_1.jpg",
+   "tags": [
+    "cistern",
+    "dry",
+    "water",
+    "empty",
+    "storage",
+    "cisterns",
+    "made",
+    "stone"
+   ],
+   "desc": "Empty ancient water storage cisterns made of stone, showing cracks and dryness.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-24",
+   "stock_id": "unsplash:Se1nDkJwQdA",
+   "last_day": 22
+  },
+  {
+   "file": "images/architecture-drawing-plan_1.jpg",
+   "tags": [
+    "architecture",
+    "drawing",
+    "plan",
+    "channel",
+    "architectural",
+    "blueprint",
+    "water",
+    "system"
+   ],
+   "desc": "An old, intricate architectural drawing or blueprint of a historical water channel system.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-24",
+   "stock_id": "unsplash:fteR0e2BzKo",
+   "last_day": 22
   }
  ]
 }

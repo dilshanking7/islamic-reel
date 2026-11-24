@@ -895,6 +895,54 @@
       "posted": {
         "instagram": "18211237612374919",
         "story": "18175825867454879"
+      },
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "updated": "2026-11-24"
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "day": 22,
+      "topic": "Ain Zubaydah: Makkah ka Qadeem Pani ka Nizaam",
+      "title": "Makkah ka *raaz* jo sadiyon tak *paani* deta raha!",
+      "category": "itihaas: Islamic civilization ke dilchasp aur kam sune waqiyat",
+      "region": "Makkah aur Madinah",
+      "theme": "brown",
+      "pattern": "dots",
+      "hook": "Makkah mein *hazaron saal* pehle pani kaise pahuncha?",
+      "source_note": "Tarikh Makkah, Al-Azraqi (History of Makkah)",
+      "hashtags": [
+        "#IslamicFacts",
+        "#IslamicReels",
+        "#Islam",
+        "#IslamicKnowledgeHindi",
+        "#HistoryOfIslam",
+        "#Makkah",
+        "#AinZubaydah",
+        "#WaterManagement",
+        "#IslamicEngineering",
+        "#BegumZubaydah",
+        "#AncientWonders"
+      ],
+      "posted_hour_ist": 6,
+      "notes": "- Ain Zubaydah Abbasid khaleefa Harun al-Rashid ki biwi Begum Zubaydah ne banwayi thi.\n- Is nizaam ne Makkah aur Hajiyon ko lagbhag 1200 saal tak paani faraham kiya.\n- Paani 160 km door Wadi Nu'man aur Jabal Kara se surangen aur naharon ke zariye laya gaya.\n- Is mein engineers aur hazaron mazdoor shamil the.\n- Begum Zubaydah ne is project par apni zaati daulat ka bara hissa kharch kiya.\n- Yeh Islamic engineering aur khidmat ka ek *shandar* namuna hai.\nSource: Tarikh Makkah, Al-Azraqi",
+      "check_issues": [
+        "Factual Inaccuracy: The phrase \"hazaron saal pehle\" (thousands of years ago) used in the hook and the first sentence of the script is inaccurate. Ain Zubaydah was constructed around 800 CE, which is approximately 1200-1220 years ago. This should be corrected to \"sadiyon pehle\" (centuries ago) or \"ek hazaar do sau saal pehle\" (1200 years ago), as \"hazaron saal\" implies 2000+ years."
+      ],
+      "facts": "Makkah hamesha ek khushk ilaqa raha hai. Hajj ke dauran pani ki killat ek bada masla thi. Tab Begum Zubaydah ne yeh mushkil hal karne ka azim faisla kiya. Unhone Ain Zubaydah banwayi, 10 saal ki mehnat ke baad. Ye paani ka nizaam Makkah ko sadiyon tak pani deta raha.",
+      "images": [
+        "desert-caravan-dusk_1.jpg (library)",
+        "desert-dry-rocks_1.jpg (unsplash)",
+        "cistern-dry-water_1.jpg (unsplash)",
+        "architecture-drawing-plan_1.jpg (unsplash)",
+        "desertroad-journey-landscape_1.jpg (library)",
+        "fountain-water-flowers_1.jpg (library)"
+      ],
+      "posted": {
+        "instagram": "18225314101344875",
+        "story": "18107065133546941"
       }
     }
   ],
