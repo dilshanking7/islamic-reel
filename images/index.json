@@ -50,9 +50,9 @@
    ],
    "desc": "Stylized illustration of an ancient library interior with scrolls and books, no human figures.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-11",
-   "last_day": 4
+   "last_day": 21
   },
   {
    "file": "images/palace-courtyard-fatimid_1.jpg",
@@ -1019,9 +1019,9 @@
    ],
    "desc": "Detailed illustration of an ancient observatory with celestial spheres, no people visible.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 5
+   "last_day": 21
   },
   {
    "file": "images/oldmap-traderoutes-geography_1.jpg",
@@ -1037,9 +1037,9 @@
    ],
    "desc": "A historical map of the world with marked trade routes, showing geographical precision.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-13",
-   "last_day": 15
+   "last_day": 21
   },
   {
    "file": "images/gold-silver-treasury_1.jpg",
@@ -1162,9 +1162,9 @@
    ],
    "desc": "An ancient, illuminated Quranic manuscript page with intricate geometric patterns, no visible text.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-14",
-   "last_day": 11
+   "last_day": 21
   },
   {
    "file": "images/desert-palm-sun_1.jpg",
@@ -1872,6 +1872,44 @@
    "created": "2026-11-22",
    "stock_id": "unsplash:fsKfMNgQ97g",
    "last_day": 19
+  },
+  {
+   "file": "images/abacus-counting-numbers_1.jpg",
+   "tags": [
+    "abacus",
+    "counting",
+    "numbers",
+    "empty",
+    "spaces",
+    "beads",
+    "pushed",
+    "side"
+   ],
+   "desc": "An ancient abacus with empty spaces or beads pushed to one side, signifying absence or zero.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-24",
+   "stock_id": "unsplash:i3rBo3b9QbA",
+   "last_day": 21
+  },
+  {
+   "file": "images/counting-pebbles-sticks_1.jpg",
+   "tags": [
+    "counting",
+    "pebbles",
+    "sticks",
+    "arranged",
+    "small",
+    "groups",
+    "rough",
+    "stone"
+   ],
+   "desc": "Ancient counting sticks or pebbles arranged in small groups on a rough stone surface.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-24",
+   "stock_id": "unsplash:r6E98l8RjBc",
+   "last_day": 21
   }
  ]
 }
