@@ -464,9 +464,9 @@
    ],
    "desc": "A peaceful garden with various birds perched on branches, a sense of calm.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-12",
-   "last_day": 13
+   "last_day": 24
   },
   {
    "file": "images/istanbul-ottomancity-minarets_1.jpg",
@@ -895,9 +895,9 @@
    ],
    "desc": "A calm, still desert landscape at dawn, with soft light.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-13",
-   "last_day": 12
+   "last_day": 24
   },
   {
    "file": "images/minaret-mosque-sky_1.jpg",
@@ -1072,9 +1072,9 @@
    ],
    "desc": "A historical map showing the region of Madain, an ancient city with a simple, serene landscape.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-14",
-   "last_day": 11
+   "last_day": 24
   },
   {
    "file": "images/mud-house-simple_1.jpg",
@@ -1215,9 +1215,9 @@
    ],
    "desc": "A dimly lit ancient library with light beams, an old scientific manuscript on a stand.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-15",
-   "last_day": 19
+   "last_day": 24
   },
   {
    "file": "images/light-dark-room_1.jpg",
@@ -2001,10 +2001,10 @@
    ],
    "desc": "A clean, serene mosque interior with soft light, perhaps showing an ablution area or prayer mat.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-24",
    "stock_id": "unsplash:iYvdyteYZ1M",
-   "last_day": 23
+   "last_day": 24
   },
   {
    "file": "images/ittar-oud-rose_1.jpg",
@@ -2062,6 +2062,25 @@
    "created": "2026-11-24",
    "stock_id": "unsplash:K-VoxgZMhYQ",
    "last_day": 23
+  },
+  {
+   "file": "images/tasbih-prayer-beads_1.jpg",
+   "tags": [
+    "tasbih",
+    "prayer",
+    "beads",
+    "spirituality",
+    "meditation",
+    "hand",
+    "holding",
+    "islamic"
+   ],
+   "desc": "A hand holding Islamic prayer beads (tasbih) against a soft, unfocused background.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-26",
+   "stock_id": "unsplash:kSHB4y4MB0Y",
+   "last_day": 24
   }
  ]
 }
