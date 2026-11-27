@@ -1072,9 +1072,9 @@
    ],
    "desc": "A historical map showing the region of Madain, an ancient city with a simple, serene landscape.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-14",
-   "last_day": 24
+   "last_day": 26
   },
   {
    "file": "images/mud-house-simple_1.jpg",
@@ -1198,9 +1198,9 @@
    ],
    "desc": "An antique Arabian brass mortar and pestle with dried herbs beside it, on a wooden table.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-14",
-   "last_day": 7
+   "last_day": 26
   },
   {
    "file": "images/library-manuscript-light_1.jpg",
@@ -1341,9 +1341,9 @@
    ],
    "desc": "Grand mosque interior with detailed geometric tilework on walls and arches",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-16",
-   "last_day": 10
+   "last_day": 26
   },
   {
    "file": "images/symmetry-design-abstract_1.jpg",
@@ -1394,9 +1394,9 @@
    ],
    "desc": "Star-shaped geometric pattern on a dome ceiling, bathed in soft light",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-16",
-   "last_day": 20
+   "last_day": 26
   },
   {
    "file": "images/calligraphy-tools-pen_1.jpg",
@@ -1792,10 +1792,10 @@
    ],
    "desc": "A vibrant city skyline at night with modern infrastructure, bridges, and illuminated buildings, representing advancement.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-20",
    "stock_id": "unsplash:rDudzYhHQG8",
-   "last_day": 17
+   "last_day": 26
   },
   {
    "file": "images/toothbrush-toothpaste-bathroom_1.jpg",
@@ -2138,6 +2138,25 @@
    "created": "2026-11-26",
    "stock_id": "unsplash:dvULgNPJPak",
    "last_day": 25
+  },
+  {
+   "file": "images/laboratory-glassware-science_1.jpg",
+   "tags": [
+    "laboratory",
+    "glassware",
+    "science",
+    "islamic",
+    "glass",
+    "retorts",
+    "distillation",
+    "apparatus"
+   ],
+   "desc": "Reconstruction of an ancient Islamic laboratory with glass retorts, distillation apparatus, and scientific instruments, no people.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-27",
+   "stock_id": "unsplash:1bvlalKUEfQ",
+   "last_day": 26
   }
  ]
 }
