@@ -104,9 +104,9 @@
    ],
    "desc": "A beautiful Fatimid mosque or madrasa exterior, showcasing charitable foundations.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-11",
-   "last_day": 20
+   "last_day": 27
   },
   {
    "file": "images/market-city-ancient_1.jpg",
@@ -643,9 +643,9 @@
    ],
    "desc": "Intricate mosaic tiles on a floor or wall, depicting geometric unity and beauty, empty.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-12",
-   "last_day": 20
+   "last_day": 27
   },
   {
    "file": "images/chest-scrolls-manuscripts_1.jpg",
@@ -1072,9 +1072,9 @@
    ],
    "desc": "A historical map showing the region of Madain, an ancient city with a simple, serene landscape.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-14",
-   "last_day": 26
+   "last_day": 27
   },
   {
    "file": "images/mud-house-simple_1.jpg",
@@ -1358,9 +1358,9 @@
    ],
    "desc": "Symmetry in Islamic geometric design, abstract and complex pattern",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-16",
-   "last_day": 10
+   "last_day": 27
   },
   {
    "file": "images/interlocking-pattern-unity_1.jpg",
@@ -1659,10 +1659,10 @@
    ],
    "desc": "Close-up of hands weaving a detailed Kashmiri carpet on a traditional loom.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-19",
    "stock_id": "unsplash:qZBR-zOEeJ4",
-   "last_day": 15
+   "last_day": 27
   },
   {
    "file": "images/crafts-prosperity-heritage_1.jpg",
@@ -2157,6 +2157,25 @@
    "created": "2026-11-27",
    "stock_id": "unsplash:1bvlalKUEfQ",
    "last_day": 26
+  },
+  {
+   "file": "images/archway-dome-illumination_1.jpg",
+   "tags": [
+    "archway",
+    "dome",
+    "illumination",
+    "beauty",
+    "grand",
+    "beautifully",
+    "illuminated",
+    "islamic"
+   ],
+   "desc": "A grand, beautifully illuminated Islamic archway or dome, showcasing spiritual beauty.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-28",
+   "stock_id": "unsplash:TfMOFsujcco",
+   "last_day": 27
   }
  ]
 }
