@@ -1294,7 +1294,7 @@
   }
  ],
  "playbook": {
-  "summary": "Aapka channel Islamic educational Reels ke liye accha potential dikha raha hai. Kuch lanes (sehat aur khana, dua aur zikr) aur posting times (dopahar) mein kaafi acchi engagement mil rahi hai. Pichle 7 din mein mean score thoda behtar hua hai, lekin comments bilkul band ho gaye hain, jo ek chinta ka vishay hai. Views ka data na hone ki wajah se, hum sirf likes aur comments (score) par hi focus kar",
+  "summary": "Aapka channel Islamic educational Reels ke liye potential dikha raha hai, khaas kar 'sehat aur khana' aur 'dua aur zikr' jaise lanes mein. Dopahar mein post karna zyada faydemand hai. Pichle 7 din mein average score thoda behtar hua hai, lekin comments ka bilkul band ho jaana ek badi chinta hai. Views ka data na hone ki wajah se, hum sirf likes aur comments (score) par hi focus kar rahe hain, aur ",
   "best_lanes": [
    "sehat aur khana",
    "dua aur zikr"
@@ -1303,12 +1303,12 @@
    "itihaas"
   ],
   "hook_styles": [
-   "\"Kya aap jaante hain...?\" (Current successful style)",
-   "\"Ye galti aapko nuksaan pahuncha sakti hai!\" (Problem-solution hook)",
-   "\"Islam ka ye raaz aapki zindagi badal dega!\" (Intrigue/Benefit-driven hook)",
-   "\"Sirf 30 seconds mein seekhein...\" (Quick value proposition)"
+   "Sawaal + Hairatangez Raaz: \"Kya aap jaante hain ki *falaan* cheez mein kya *hairatangez* raaz chhupa hai?\"",
+   "Benefit-Oriented Question: \"Apni zindagi mein *barkat* kaise layein? Jaaniye ye asaan tareeka!\"",
+   "Myth vs. Fact: \"Kya ye sach hai ki *falaan* baat Islam mein hai? Sachai jaan kar hairan reh jayenge!\"",
+   "Direct Challenge/Intrigue: \"Agar aap ye nahi jaante, toh aap bahut kuch miss kar rahe hain!\""
   ],
-  "title_style": "Aapke titles jo sawaal ke format mein hain aur 'raaz', 'taaqat', 'hairatangez' jaise shabdon ka istemal karte hain, accha kaam kar rahe hain. Asterisks (*) se emphasis dena bhi effective hai. Isi style ko maintain rakhein aur audience ki curiosity badhayein.",
+  "title_style": "Titles jo sawaal ke format mein hon, aur 'raaz', 'taaqat', 'shifa', 'gehra matlab', 'hairatangez', 'pehli baar', 'kahaani' jaise shabdon ka istemal karte hon, accha perform kar rahe hain. Ek intriguing question ya benefit-driven statement ke saath title rakhein.",
   "hashtags_top": [
    "#RoohaniSukoon",
    "#Dua",
