@@ -1,0 +1,386 @@
+{
+ "updated": "2026-11-29T12:44:49+05:30",
+ "confidence": "zyada",
+ "reels_with_metrics": 27,
+ "summary": "Aapka channel Islamic educational Reels ke liye accha potential dikha raha hai. Kuch lanes (sehat aur khana, dua aur zikr) aur posting times (dopahar) mein kaafi acchi engagement mil rahi hai. Pichle 7 din mein mean score thoda behtar hua hai, lekin comments bilkul band ho gaye hain, jo ek chinta ka vishay hai. Views ka data na hone ki wajah se, hum sirf likes aur comments (score) par hi focus kar rahe hain.",
+ "ai_narration": true,
+ "what_working": [
+  "Topics jaise 'sehat aur khana' (mean 285.0) aur 'dua aur zikr' (mean 216.7) bahut accha perform kar rahe hain, although samples kam hain.",
+  "Dopahar (12-17 IST) mein post kiye gaye Reels ka mean score (225.0, n=4) subah ke Reels (94.6, n=13) se kaafi zyada hai.",
+  "Specific hashtags jaise '#RoohaniSukoon' (mean 310.0), '#Dua' (mean 285.0), '#Zikr' (mean 285.0), aur '#Hadees' (mean 202.0) high engagement la rahe hain.",
+  "Themes jaise 'sand' (mean 175.0), 'midnight' (mean 160.0), aur 'teal' (mean 156.0) accha perform kar rahe hain.",
+  "Intriguing titles jo 'raaz', 'taaqat', 'hairatangez' jaise shabdon ka istemal karte hain aur sawaal ke format mein hain, top Reels mein dikhe hain."
+ ],
+ "what_improve": [
+  "Pichle 7 din mein comments ki sankhya zero ho gayi hai, jo engagement ke liye ek bada concern hai.",
+  "Kuch lanes jaise 'itihaas' (mean 80.0) aur 'ganit aur astronomy' (mean 70.0) ki engagement kaafi kam hai.",
+  "Hook types aur duration ke baare mein koi data nahi hai, isliye in areas mein experiments ki zaroorat hai.",
+  "Weak Reels mein 'ruhani sukoon' jaise topic par bhi kam score mila hai (score 30.0), jo content delivery ya angle mein sudhar ka ishara ho sakta hai."
+ ],
+ "recommendations": [
+  {
+   "text": "Apne content focus ko 'sehat aur khana' aur 'dua aur zikr' jaise high-performing lanes par badhayein.",
+   "reason": "Inn lanes mein sabse zyada engagement score mila hai (sehat aur khana: mean 285.0, n=2; dua aur zikr: mean 216.7, n=3).",
+   "metrics": "by_lane: sehat aur khana (mean 285.0), dua aur zikr (mean 216.7)"
+  },
+  {
+   "text": "Apne Reels ko dopahar (12-17 IST) ke samay post karne ko priority dein.",
+   "reason": "Dopahar mein post kiye gaye Reels ka mean score subah ke Reels se kaafi zyada hai (dopahar: mean 225.0, n=4; subah: mean 94.6, n=13).",
+   "metrics": "by_hour_ist: dopahar (mean 225.0)"
+  },
+  {
+   "text": "Apne Reels mein '#RoohaniSukoon', '#Dua', '#Zikr', aur '#Hadees' jaise specific aur high-performing hashtags ka zyada istemal karein.",
+   "reason": "Ye hashtags sabse zyada engagement score la rahe hain (RoohaniSukoon: mean 310.0, n=2; Dua/Zikr: mean 285.0, n=2; Hadees: mean 202.0, n=5).",
+   "metrics": "by_hashtag: #RoohaniSukoon (mean 310.0), #Dua (mean 285.0), #Zikr (mean 285.0), #Hadees (mean 202.0)"
+  },
+  {
+   "text": "Comments ki engagement ko dobara badhane par focus karein. Reels ke end mein direct questions poochein ya audience ko comment karne ke liye encourage karein.",
+   "reason": "Pichle 7 din mein comments ki sankhya zero ho gayi hai, jabki usse pehle 20 comments the (last_7_days: comments 0; previous_7_days: comments 20).",
+   "metrics": "last_7_days: totals (comments 0), previous_7_days: totals (comments 20)"
+  },
+  {
+   "text": "Naye hook types (sawaal ke alawa) aur alag-alag duration ke Reels ke saath experiment karein.",
+   "reason": "Abhi tak sirf 'sawaal' hook type ka data hai aur duration ka koi data nahi hai. Naye experiments se pata chalega ki kya aur accha kaam kar sakta hai.",
+   "metrics": "by_hook_type: sirf 'sawaal' (n=27); by_duration: {} (empty)"
+  }
+ ],
+ "next_topics": [
+  "Istighfar ki fazilat aur uske fayde (Dua aur Zikr)",
+  "Shehad ke ilawa Quran mein zikr kiye gaye aur sehatmand ghiza (Sehat aur Khana)",
+  "Nabi Kareem (SAW) ki Sunnat se sabaq: Muskurane ki ahmiyat (Hadees ka Matlab/Qissa aur Sabaq)",
+  "Wuzu ke hairatangez fayde: Scientific aur roohani pehlu (Sehat aur Khana)",
+  "Allah ke naam aur unki taaqat: Zikr aur Dua ka naya andaaz (Dua aur Zikr)",
+  "Islam mein safai ki ahmiyat: Deeni aur dunyawi fayde (Sehat aur Khana)"
+ ],
+ "hook_ideas": [
+  "\"Kya aap jaante hain...?\" (Current successful style)",
+  "\"Ye galti aapko nuksaan pahuncha sakti hai!\" (Problem-solution hook)",
+  "\"Islam ka ye raaz aapki zindagi badal dega!\" (Intrigue/Benefit-driven hook)",
+  "\"Sirf 30 seconds mein seekhein...\" (Quick value proposition)",
+  "\"Aapki soch badal degi ye haqeeqat...\" (Perspective-changing hook)"
+ ],
+ "title_style": "Aapke titles jo sawaal ke format mein hain aur 'raaz', 'taaqat', 'hairatangez' jaise shabdon ka istemal karte hain, accha kaam kar rahe hain. Asterisks (*) se emphasis dena bhi effective hai. Isi style ko maintain rakhein aur audience ki curiosity badhayein.",
+ "hashtag_advice": "Apne Reels mein 3-5 high-performing aur specific hashtags (jaise #Dua, #Hadees, #RoohaniSukoon) ke saath 2-3 general hashtags (jaise #IslamicReels, #Islam) ka mix istemal karein. Kam engagement wale hashtags ko kam karein aur naye relevant hashtags explore karein.",
+ "thumbnail_advice": "Thumbnail par clear, readable text ka istemal karein jo Reel ke main point ya hook ko highlight kare. Consistent branding aur relevant visuals ka use karein jo educational aur respectful tone ko maintain rakhe. Bright aur engaging colours (jaise 'sand', 'teal') ko priority dein.",
+ "stats": {
+  "by_lane": {
+   "sehat aur khana": {
+    "n": 2,
+    "mean": 285.0,
+    "median": 285.0
+   },
+   "arabic ke alfaaz": {
+    "n": 3,
+    "mean": 110.0,
+    "median": 70.0
+   },
+   "qissa aur sabaq": {
+    "n": 2,
+    "mean": 110.0,
+    "median": 110.0
+   },
+   "itihaas": {
+    "n": 4,
+    "mean": 80.0,
+    "median": 80.0
+   },
+   "kala aur design": {
+    "n": 5,
+    "mean": 136.0,
+    "median": 100.0
+   },
+   "dua aur zikr": {
+    "n": 3,
+    "mean": 216.7,
+    "median": 190.0
+   },
+   "ganit aur astronomy": {
+    "n": 2,
+    "mean": 70.0,
+    "median": 70.0
+   },
+   "hadees ka matlab": {
+    "n": 2,
+    "mean": 155.0,
+    "median": 155.0
+   }
+  },
+  "by_hook_type": {
+   "sawaal": {
+    "n": 27,
+    "mean": 137.4,
+    "median": 110.0
+   }
+  },
+  "by_duration": {},
+  "by_hour_ist": {
+   "subah (<12)": {
+    "n": 13,
+    "mean": 94.6,
+    "median": 70.0
+   },
+   "dopahar (12-17)": {
+    "n": 4,
+    "mean": 225.0,
+    "median": 220.0
+   }
+  },
+  "by_theme": {
+   "emerald": {
+    "n": 4,
+    "mean": 120.0,
+    "median": 110.0
+   },
+   "maroon": {
+    "n": 5,
+    "mean": 140.0,
+    "median": 110.0
+   },
+   "teal": {
+    "n": 5,
+    "mean": 156.0,
+    "median": 120.0
+   },
+   "brown": {
+    "n": 3,
+    "mean": 100.0,
+    "median": 110.0
+   },
+   "sand": {
+    "n": 4,
+    "mean": 175.0,
+    "median": 155.0
+   },
+   "midnight": {
+    "n": 2,
+    "mean": 160.0,
+    "median": 160.0
+   },
+   "plum": {
+    "n": 4,
+    "mean": 107.5,
+    "median": 75.0
+   }
+  },
+  "by_hashtag": {
+   "#IslamicFacts": {
+    "n": 18,
+    "mean": 122.2,
+    "median": 90.0
+   },
+   "#IslamicReels": {
+    "n": 15,
+    "mean": 128.7,
+    "median": 100.0
+   },
+   "#Islam": {
+    "n": 16,
+    "mean": 125.6,
+    "median": 85.0
+   },
+   "#IslamicKnowledgeHindi": {
+    "n": 17,
+    "mean": 122.4,
+    "median": 80.0
+   },
+   "#IslamicArt": {
+    "n": 3,
+    "mean": 123.3,
+    "median": 100.0
+   },
+   "#DeenKiBaat": {
+    "n": 2,
+    "mean": 155.0,
+    "median": 155.0
+   },
+   "#Dua": {
+    "n": 2,
+    "mean": 285.0,
+    "median": 285.0
+   },
+   "#Zikr": {
+    "n": 2,
+    "mean": 285.0,
+    "median": 285.0
+   },
+   "#Sukoon": {
+    "n": 2,
+    "mean": 125.0,
+    "median": 125.0
+   },
+   "#IslamicKnowledge": {
+    "n": 2,
+    "mean": 95.0,
+    "median": 95.0
+   },
+   "#SpiritualJourney": {
+    "n": 2,
+    "mean": 40.0,
+    "median": 40.0
+   },
+   "#HinglishIslam": {
+    "n": 2,
+    "mean": 150.0,
+    "median": 150.0
+   },
+   "#IslamicHistory": {
+    "n": 2,
+    "mean": 75.0,
+    "median": 75.0
+   },
+   "#Kashmir": {
+    "n": 2,
+    "mean": 110.0,
+    "median": 110.0
+   },
+   "#Sunnah": {
+    "n": 7,
+    "mean": 174.3,
+    "median": 110.0
+   },
+   "#IslamicLifestyle": {
+    "n": 3,
+    "mean": 143.3,
+    "median": 110.0
+   },
+   "#CleanlinessInIslam": {
+    "n": 2,
+    "mean": 95.0,
+    "median": 95.0
+   },
+   "#Hadees": {
+    "n": 5,
+    "mean": 202.0,
+    "median": 240.0
+   },
+   "#Mathematics": {
+    "n": 2,
+    "mean": 70.0,
+    "median": 70.0
+   },
+   "#HistoryOfScience": {
+    "n": 2,
+    "mean": 70.0,
+    "median": 70.0
+   },
+   "#Baghdad": {
+    "n": 2,
+    "mean": 30.0,
+    "median": 30.0
+   },
+   "#RoohaniSukoon": {
+    "n": 2,
+    "mean": 310.0,
+    "median": 310.0
+   }
+  },
+  "top_reels": [
+   {
+    "title": "Istighfar ki *hairatangez* taaqat kya hai?",
+    "day": 24,
+    "score": 380.0,
+    "metrics": {
+     "likes": 38,
+     "comments": 0
+    }
+   },
+   {
+    "title": "Shehad: Quran aur Sunnat se Shifa ka Raaz",
+    "day": 7,
+    "score": 340.0,
+    "metrics": {
+     "likes": 22,
+     "comments": 4
+    }
+   },
+   {
+    "title": "Muskurana Sadqa Hai? Jaaniye Ye Gehra Raaz!",
+    "day": 19,
+    "score": 250.0,
+    "metrics": {
+     "likes": 7,
+     "comments": 6
+    }
+   }
+  ],
+  "weak_reels": [
+   {
+    "title": "Masjid ki roshni mein chhupa *ruhani sukoon* ka raaz?",
+    "day": 20,
+    "score": 30.0,
+    "metrics": {
+     "likes": 3,
+     "comments": 0
+    }
+   },
+   {
+    "title": "Zero ki ye *kahaani* kya aap jaante hain?",
+    "day": 21,
+    "score": 30.0,
+    "metrics": {
+     "likes": 3,
+     "comments": 0
+    }
+   },
+   {
+    "title": "*Duniya ki Pehli* Pharmacy ka Raaz: Islam ka Tohfa!",
+    "day": 26,
+    "score": 30.0,
+    "metrics": {
+     "likes": 3,
+     "comments": 0
+    }
+   }
+  ]
+ },
+ "period_compare": {
+  "last_7_days": {
+   "videos": 7,
+   "mean_score": 125.7,
+   "totals": {
+    "likes": 88,
+    "comments": 0
+   }
+  },
+  "previous_7_days": {
+   "videos": 13,
+   "mean_score": 119.2,
+   "totals": {
+    "likes": 95,
+    "comments": 20
+   }
+  }
+ },
+ "missing_metrics": [
+  "ig_reels_avg_watch_time",
+  "reach",
+  "saved",
+  "shares",
+  "views"
+ ],
+ "experiments": {
+  "active": {
+   "id": "exp1",
+   "type": "hook_type",
+   "variants": [
+    "sawaal",
+    "bayaan",
+    "number"
+   ],
+   "start": "2026-11-29",
+   "min_per_variant": 3
+  },
+  "last_result": null,
+  "history": []
+ },
+ "notes": [
+  "Views/reach ka data nahi, isliye score likes/comments par based hai."
+ ],
+ "history": [
+  {
+   "date": "2026-11-29",
+   "confidence": "zyada",
+   "summary": "Aapka channel Islamic educational Reels ke liye accha potential dikha raha hai. Kuch lanes (sehat aur khana, dua aur zikr) aur posting times (dopahar) mein kaafi acchi engagement mil rahi hai. Pichle 7 din mein mean score thoda behtar hua hai, lekin comments bilkul band ho gaye hain, jo ek chinta ka"
+  }
+ ]
+}
