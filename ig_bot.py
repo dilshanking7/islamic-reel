@@ -40,11 +40,11 @@ DEFAULT_CFG = {
     "tagline": "Roz ek naya Islamic fact",
     "start_day": 1,
     "salam_text": "Assalamualaikum dosto!",
-    "max_seconds": 48,                 # isse lambi hui toh thoda tez kar dete hain (Meta kuch accounts par lambi Reels reject karta hai)
+    "max_seconds": 58,                 # thodi lambi kahani ke liye 58s (Meta ke liye safe limit)
     "intro_text": "Main hoon {name}, ye hai {series}.",
     "day_text": "Aaj Day {day}.",
     "lead_text": "Chaliye shuru karte hain.",
-    "cta_text": "Aisi aur videos dekhne ke liye page ko follow karein.",
+    "cta_text": "Aisi aur videos ke liye page ko follow karein, comment mein apni baat zaroor likhein aur ye reel kisi ko bhi share kar dein.",
     "ambient_fallback": False,         # True = asli music na ho tab banawati music (iski wajah se hiss aa sakti hai)
     "thumb_offset_ms": 1500,           # Reel ka cover is millisecond wale frame se banega
     "tts_style_prefix": "",            # khaali rakho (normal awaaz). Likhne par TTS us andaz mein bolega
@@ -551,9 +551,9 @@ Pichle videos ke lane: {recent_lanes}. Is baar bilkul alag qism ka topic lo (har
 {hint}
 
 Ek reel ka content likho. Chaar hisse:
-(A) hook: sabse pehli line (6-12 shabd). Curiosity jagaye, scroll rokne layak ho, lekin jawab poora na khole.
-(B) scenes: poori baat SHURU SE (4-6 scenes, kul 35-60 shabd). Hook ki line dohrao mat.
-(C) notes: is topic ke 5-7 chhote points aur source, taaki DM mein bheje ja sakein (kul 700 character se kam, har line alag).
+(A) hook: sabse pehli line (5-9 shabd). Chhoti, tez, scroll rokne wali — ek hi saans mein poori baat mat kholna. Sirf ek raaz/sawal chhodo, jawab aakhir tak chhupa rakho, taaki log poora sunne ke liye rukein.
+(B) scenes: poori kahani SHURU SE AAKHIR TAK (6-9 scenes, kul 75-110 shabd). Adhuri ya beech se shuru mat karna. Hook ki line dohrao mat. Isme ek mashhoor hadith ya ek chhoti dua ka zikr bhi ho (topic se mel khaye to), aur uska saaf matlab scenes mein do.
+(C) notes: is topic ke 6-9 chhote points, hadith/dua ka matlab aur source, taaki DM mein bheje ja sakein (kul 900 character se kam, har line alag).
 (D) title aur hashtags (neeche).
 
 KAHANI POORI AUR TARK WALI HO (sabse zaroori):
@@ -563,16 +563,17 @@ KAHANI POORI AUR TARK WALI HO (sabse zaroori):
 - Har scene pichle se judta ho (jaise "isliye", "kyunki", "phir", "is wajah se"). Bina wajah ke dawa mat karo, har baat ke peeche logic ho.
 - Har vaakya poora ho aur sahi punctuation (. ? !) par khatam ho. "..." par ya beech mein kaat kar khatam mat karna.
 Rules:
-- Topic koi bhi Islamic ho sakta hai: hadees ka matlab, sunnat ka tarika, akhlaq, dua, qissa-sabaq, itihaas, vigyan, jagah, Arabic alfaaz.
+- Topic koi bhi Islamic ho sakta hai: hadees ka matlab, sunnat ka tarika, akhlaq, dua, qissa-sabaq, itihaas, vigyan, jagah, Arabic alfaaz. "Hadees ka matlab", "dua aur zikr", "qissa aur sabaq" lanes bhi zaroor chuno — sirf jagah/itihaas mat dohrao.
+- Har reel me kahani ke saath ek chhoti hadith ya dua ka matlab bhi shamil karo (jab tak pakka/source wala ho). Hadith mashhoor ho, source_note mein kitaab ka naam ho.
 - Hadees ya aayat ka zikr karo toh sirf mashhoor, pakki baat. Kitaab ka naam (jaise Sahih Bukhari, Sahih Muslim, Tirmidhi) source_note aur notes mein likho.
   Hadees ka number ya darja pakka na ho toh mat likho. Khud se alfaaz ghadh kar "hadees" mat kaho. Pakka na ho toh topic badal do.
 - Nabi Kareem ka zikr aaye toh adab se: pehli baar "Nabi Kareem sallallahu alaihi wasallam", phir "Nabi Kareem".
 - Jin masail mein ulama ki raay alag hai wahan ek hi taraf ka faisla mat sunao, "ulama ki raay alag hai" kaho. Apni taraf se fatwa mat do.
 - Kisi firqe, mazhab ya insaan ki burai, nafrat aur rajneeti nahi.
 - Saal, naam, jagah sahi ho. Exact figure pata na ho toh "lagbhag".
-- speech: bolne wale andaz mein, simple Roman Hinglish, chhote vakya. Har scene mein 1 vakya (7-12 shabd). Koi emoji ya bracket nahi.
+- speech: bolne wale andaz mein, simple Roman Hinglish, chhote vakya. Har scene mein 1 poora vakya (8-14 shabd). Koi emoji ya bracket nahi.
   Har scene mein 1-2 sabse khaas shabdon ko *star* se gher do (sirf screen par bade dikhane ke liye).
-- Aakhir mein CTA mat likhna. Salam/intro bhi mat likhna, wo alag se judta hai.
+- Script mein CTA mat likhna — follow, comment aur share ka CTA alag se judta hai. Salam/intro bhi alag se judta hai.
 - emotion_en: har scene ka bhaav English mein (sirf record ke liye). mood: EK chuno: explain, serious, wow, happy, book, neutral.
 - pause_after: 0.1 se 0.3 second.
 - image_query: us scene ko dikhane wali tasveer ka English description (8-15 shabd). SIRF bejaan cheezein: imarat, kitaab, manuscript, instrument, naksha, registan, bagh, aasman, tiles, noor/roshni, dastarkhwan, shehar ka drishya.
@@ -593,16 +594,16 @@ Sirf JSON do:
 
 def fact_check(script):
     text = script["hook"]["speech"] + " " + " ".join(s["speech"] for s in script["scenes"])
-    prompt = f"""Tum Islamic itihaas, hadees aur vigyan ke ek strict fact-checker aur editor ho. Neeche ek reel ka script hai.
+    prompt = f"""Tum Islamic itihaas, hadees aur dua ke ek madadgaar fact-checker aur editor ho. Neeche ek reel ka script hai.
 Topic: {script['topic']}
 Source note: {script['source_note']}
 Hook: {script['hook']['speech']}
 Poora script: {text}
 Notes: {str(script.get('notes', ''))[:700]}
 
-Do kaam:
-1. FACTS: har claim check karo: saal, naam, jagah, avishkar, aur hadees/aayat ka hawala (kitaab ka naam, matlab sahi hai ya nahi, mashhoor hai ya nahi).
-   Galat ya shak ho toh issues mein saaf likho. Sab theek ho toh ok=true.
+Do kaam (sirf pakki galti par rokna hai, chhoti baat par nahi):
+1. FACTS: sirf tab issue do jab naam, saal, jagah, ya hadees/aayat ka matlab ya darja pakka galat ho, ya koi firqana/burai wali baat ho.
+   Mashhoor Islamic baat, kahani ka bayan, "lagbhag" wala andaza, aur dua/hadees ka aam matlab — agar source_note mein kitaab/dua ka naam hai to ye theek hai. Chhoti tafseel ya style par video rokne ki zarurat nahi. Sab theek ya halki si shak ho to ok=true.
 2. KAHANI POORI HAI?: kya hook ka jawab aakhir tak mil jata hai? Kya baat ka kram logical hai (sandarbh -> asli baat -> wajah -> misal -> nichod)?
    Kya koi vaakya adhura ya beech mein kata hua hai? Kya aakhri scene baat ko mukammal karta hai? Sab theek ho toh complete=true, warna false aur reason issues mein likho.
 Sirf JSON: {{"ok": true/false, "complete": true/false, "issues": ["..."]}}"""
@@ -2198,7 +2199,7 @@ def valid(cand):
         hook_words = len(cand["hook"]["speech"].split())
         story_words = sum(len(s["speech"].split()) for s in cand["scenes"])
         n = len(cand["scenes"])
-        ok = 6 <= hook_words <= 16 and 30 <= story_words <= 70 and 4 <= n <= 7
+        ok = 5 <= hook_words <= 14 and 70 <= story_words <= 120 and 5 <= n <= 10
         last = cand["scenes"][-1]["speech"].strip()
         for sc in cand["scenes"]:
             sp = sc["speech"].strip().replace("*", "")
