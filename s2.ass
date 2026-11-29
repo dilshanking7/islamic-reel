@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,DejaVu Serif,70,&H00F2F2F2&,&H78F2F2F2&,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,3,1,5,110,110,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.27,0:00:01.94,T,,100,100,0,,{\an5\pos(540,700)\fscx60\fscy60\fad(120,0)\t(0,260,\fscx100\fscy100)}{\k33\fs72\1c&H00F2F2F2&}SABR {\k20\fs72\1c&H00F2F2F2&}KA {\k47\fs72\1c&H00F2F2F2&}MATLAB {\k27\fs72\1c&H00F2F2F2&}HAI {\k40\fs72\1c&H00F2F2F2&}SAATH
+Dialogue: 0,0:00:01.94,0:00:03.67,T,,96,120,0,,{\an7\pos(96,585)\fad(220,0)}{\k33\fs64\1c&H00F2F2F2&}DENA {\k40\fs64\1c&H00F2F2F2&}ALLAH {\k27\fs64\1c&H00F2F2F2&}HAR {\k53\fs64\1c&H00F2F2F2&}MUSHKIL {\k20\fs64\1c&H00F2F2F2&}KE
+Dialogue: 0,0:00:03.67,0:00:05.33,T,,100,100,0,,{\an5\pos(540,700)\fscx60\fscy60\fad(120,0)\t(0,260,\fscx100\fscy100)}{\k33\fs72\1c&H00F2F2F2&}BAAD {\k47\fs72\1c&H00F2F2F2&}AASANI {\k33\fs72\1c&H00F2F2F2&}DETA {\k27\fs72\1c&H00F2F2F2&}HAI {\k27\fs72\1c&H00F2F2F2&}AAJ
+Dialogue: 0,0:00:05.33,0:00:07.31,T,,96,120,0,,{\an7\pos(96,585)\fad(220,0)}{\k20\fs64\1c&H00F2F2F2&}EK {\k40\fs64\1c&H00F2F2F2&}ACHHA {\k33\fs64\1c&H00F2F2F2&}KAAM {\k40\fs64\1c&H00F2F2F2&}KARKE {\k40\fs64\1c&H00F2F2F2&}DEKHO

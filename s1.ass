@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,DejaVu Serif,70,&H00F2F2F2&,&H78F2F2F2&,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,3,1,5,110,110,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:02.92,T,,96,420,0,,{\an1\move(96,1130,96,1075,0,300)\fad(120,0)}{\k100\fs56\1c&H00F2F2F2&}ASSALAMUALAIKUM {\k44\fs56\1c&H00F2F2F2&}DOSTO! {\k31\fs56\1c&H00F2F2F2&}MAIN {\k31\fs56\1c&H00F2F2F2&}HOON {\k56\fs56\1c&H00F2F2F2&}DILSHAN,
+Dialogue: 0,0:00:02.92,0:00:04.29,T,,330,96,0,,{\an9\move(984,640,984,585,0,300)\fad(120,0)}{\k19\fs60\1c&H00F2F2F2&}YE {\k25\fs60\1c&H00F2F2F2&}HAI {\k50\fs60\1c&H00F2F2F2&}ISLAMIC {\k44\fs60\1c&H00F2F2F2&}FACTS.
+Dialogue: 0,0:00:04.29,0:00:05.17,T,,100,100,0,,{\an5\pos(540,770)\fscx60\fscy60\fad(120,0)\t(0,260,\fscx100\fscy100)}{\k25\fs100\1c&H00F2F2F2&}AAJ {\k25\fs100\1c&H00F2F2F2&}DAY {\k37\fs100\1c&H00F2F2F2&}NONE.
+Dialogue: 0,0:00:05.17,0:00:06.98,T,,110,110,0,,{\an5\move(540,755,540,700,0,300)\fad(120,0)}{\k50\fs74\1c&H00F2F2F2&}CHALIYE {\k37\fs74\1c&H00F2F2F2&}SHURU {\k37\fs74\1c&H00F2F2F2&}KARTE {\k37\fs74\1c&H00F2F2F2&}HAIN.
