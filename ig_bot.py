@@ -2194,16 +2194,21 @@ def post_youtube(video_path, title, description, tags):
 # =====================================================================
 #  MAIN
 # =====================================================================
+def _speech_end_clean(s):
+    t = str(s).replace("*", "").replace("\u2026", ".").strip()
+    return t.strip('"“”\'‘’()[]{} ')
+
+
 def valid(cand):
     try:
-        hook_words = len(cand["hook"]["speech"].split())
-        story_words = sum(len(s["speech"].split()) for s in cand["scenes"])
+        hook_words = len(_speech_end_clean(cand["hook"]["speech"]).split())
+        story_words = sum(len(_speech_end_clean(s["speech"]).split()) for s in cand["scenes"])
         n = len(cand["scenes"])
         ok = 5 <= hook_words <= 14 and 70 <= story_words <= 120 and 5 <= n <= 10
-        last = cand["scenes"][-1]["speech"].strip()
+        last = _speech_end_clean(cand["scenes"][-1]["speech"])
         for sc in cand["scenes"]:
-            sp = sc["speech"].strip().replace("*", "")
-            if not sp or sp[-1] not in ".!?" or sp.endswith("..."):
+            sp = _speech_end_clean(sc["speech"])
+            if not sp or sp[-1] not in ".!?۔।" or sp.endswith("..."):
                 ok = False
         if len(last.split()) < 5:
             ok = False
