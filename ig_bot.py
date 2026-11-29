@@ -349,6 +349,75 @@ def fetch_metrics(mid, tok):
     return out
 
 
+def list_recent_media(limit=25):
+    """Graph API se recent media. Token/status chahiye to None (safe skip)."""
+    uid = os.environ.get("IG_USER_ID", "").strip()
+    tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if not uid or not tok:
+        return None
+    try:
+        r = requests.get(f"{META_BASE}/{uid}/media",
+                         params={"fields": "id,caption,media_type,media_product_type,timestamp,permalink",
+                                 "limit": int(limit), "access_token": tok}, timeout=30)
+        if r.status_code != 200:
+            return None
+        return r.json().get("data", [])
+    except Exception:
+        return None
+
+
+def find_reel_today(media):
+    """Aaj (IST) post ki gayi Reel mil gayi to uska item, warna None."""
+    if not media:
+        return None
+    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    today = datetime.datetime.now(ist).date()
+    for m in media:
+        try:
+            ts = str(m.get("timestamp") or "").replace("Z", "+00:00")
+            dt = datetime.datetime.fromisoformat(ts)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            dt = dt.astimezone(ist)
+        except Exception:
+            continue
+        if dt.date() == today and (m.get("media_product_type") in ("REELS", None)):
+            return m
+    return None
+
+
+def find_recent_duplicate(title, caption, media):
+    """Caption/title se pehle se post hui reel dhundh ke duplicate rokta hai."""
+    if not media:
+        return None
+    def norm(s):
+        return re.sub(r"[^a-z0-9\u0900-\u097f]+", " ", str(s or "").lower()).strip()
+    keys = [norm(x) for x in (title, caption) if len(norm(x)) >= 12]
+    if not keys:
+        return None
+    for m in media:
+        c = norm(m.get("caption"))
+        if any(k in c for k in keys):
+            return m
+    return None
+
+
+def fetch_permalink(mid):
+    """Media id ka public link aur timestamp (record ke liye)."""
+    tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if not mid or not tok:
+        return "", ""
+    try:
+        r = requests.get(f"{META_BASE}/{mid}",
+                         params={"fields": "permalink,timestamp", "access_token": tok}, timeout=30)
+        if r.status_code != 200:
+            return "", ""
+        d = r.json()
+        return d.get("permalink", ""), d.get("timestamp", "")
+    except Exception:
+        return "", ""
+
+
 def refresh_metrics(data):
     tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
     if not tok:
