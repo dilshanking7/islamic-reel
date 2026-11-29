@@ -553,9 +553,9 @@
    ],
    "desc": "Old, peaceful neighborhood street in a historical city, empty, with traditional houses.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-12",
-   "last_day": 1
+   "last_day": 0
   },
   {
    "file": "images/light-arch-window_1.jpg",
@@ -733,9 +733,9 @@
    ],
    "desc": "A single, glowing ancient book open on a pedestal, emitting a soft, golden light, in a dark, grand hall.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-12",
-   "last_day": 16
+   "last_day": 0
   },
   {
    "file": "images/bread-dates-plate_1.jpg",
@@ -769,9 +769,9 @@
    ],
    "desc": "An old, ornate clay water jug next to a small bowl of fresh fruit on a rustic wooden surface in soft light.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-13",
-   "last_day": 16
+   "last_day": 0
   },
   {
    "file": "images/honey-olive-jar_1.jpg",
@@ -1180,9 +1180,9 @@
    ],
    "desc": "A serene desert landscape with a lone date palm tree, bathed in soft morning light.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-14",
-   "last_day": 14
+   "last_day": 0
   },
   {
    "file": "images/mortar-pestle-brass_1.jpg",
@@ -1341,9 +1341,9 @@
    ],
    "desc": "Grand mosque interior with detailed geometric tilework on walls and arches",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-16",
-   "last_day": 26
+   "last_day": 0
   },
   {
    "file": "images/symmetry-design-abstract_1.jpg",
@@ -1431,10 +1431,10 @@
    ],
    "desc": "A stormy, dark sky over an empty, rugged landscape, symbolizing overwhelming feelings and worries.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-18",
    "stock_id": "unsplash:AtxeOe04PQ8",
-   "last_day": 12
+   "last_day": 0
   },
   {
    "file": "images/sea-sunset-calm_1.jpg",
@@ -2039,10 +2039,10 @@
    ],
    "desc": "An old, intricate Islamic art piece depicting botanical elements or a garden, symbolizing beauty and nature.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-24",
    "stock_id": "unsplash:mlrvFH9VNZk",
-   "last_day": 23
+   "last_day": 0
   },
   {
    "file": "images/mosque-courtyard-fountain_1.jpg",
@@ -2213,6 +2213,42 @@
    "uses": 2,
    "created": "2026-11-29",
    "stock_id": "unsplash:gnrXeJXPZx4",
+   "last_day": 0
+  },
+  {
+   "file": "images/fabric-textiles-neat_1.jpg",
+   "tags": [
+    "fabric",
+    "textiles",
+    "neat",
+    "order",
+    "neatly",
+    "arranged",
+    "collection"
+   ],
+   "desc": "A neatly arranged collection of traditional textiles/fabric.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-29",
+   "stock_id": "unsplash:tTqEHW_1U0c",
+   "last_day": 0
+  },
+  {
+   "file": "images/basin-jug-clean_1.jpg",
+   "tags": [
+    "basin",
+    "jug",
+    "clean",
+    "wudu",
+    "islamic",
+    "wash",
+    "sparkling"
+   ],
+   "desc": "A traditional Islamic wash basin with a jug, sparkling clean.",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-29",
+   "stock_id": "unsplash:gVYc6LgLCm8",
    "last_day": 0
   }
  ]

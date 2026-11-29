@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,DejaVu Serif,70,&H00F2F2F2&,&H78F2F2F2&,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,3,1,5,110,110,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:02.91,T,,100,100,0,,{\an5\move(540,755,540,700,0,300)\fad(120,0)}{\k32\fs72\1c&H00F2F2F2&}NABI {\k45\fs72\1c&H00F2F2F2&}KAREEM {\k71\fs72\1c&H00F2F2F2&}SALLALLAHU {\k45\fs72\1c&H00F2F2F2&}ALAIHI {\k58\fs72\1c&H00F2F2F2&}WASALLAM
+Dialogue: 0,0:00:02.91,0:00:05.45,T,,96,120,0,,{\an7\pos(96,585)\fscx60\fscy60\fad(120,0)\t(0,260,\fscx100\fscy100)}{\k19\fs64\1c&H00F2F2F2&}NE {\k58\fs64\1c&H00F2F2F2&}FARMAYA, {\k45\fs64\1c&H00F2F2F2&}"SAFAI {\k32\fs64\1c&H00F2F2F2&}NISF {\k32\fs64\1c&H00F2F2F2&}IMAN {\k39\fs64\1c&H00F2F2F2&}HAI."

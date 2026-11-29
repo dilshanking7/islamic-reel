@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,DejaVu Serif,70,&H00F2F2F2&,&H78F2F2F2&,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,3,1,5,110,110,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.36,0:00:01.89,T,,88,300,0,,{\an8\move(434,860,434,805,0,300)\fad(120,0)}{\k16\fs66\1c&H00F2F2F2&}IS {\k48\fs66\1c&H00F2F2F2&}MASHHOOR {\k37\fs66\1c&H00F2F2F2&}HADEES {\k16\fs66\1c&H00F2F2F2&}KA {\k37\fs66\1c&H00F2F2F2&}MATLAB
+Dialogue: 0,0:00:01.89,0:00:03.21,T,,88,300,0,,{\an7\pos(88,805)\fad(220,0)}{\k21\fs60\1c&H00F2F2F2&}HAI {\k16\fs60\1c&H00F2F2F2&}KE {\k32\fs81\1c&H0037AFD4&}PAAKI {\k32\fs60\1c&H00F2F2F2&}AADHE {\k32\fs60\1c&H00F2F2F2&}IMAAN
+Dialogue: 0,0:00:03.21,0:00:04.38,T,,88,300,0,,{\an8\move(434,875,434,820,0,300)\fad(120,0)}{\k16\fs84\1c&H00F2F2F2&}KE {\k42\fs84\1c&H00F2F2F2&}BARABAR {\k26\fs84\1c&H00F2F2F2&}HAI.
