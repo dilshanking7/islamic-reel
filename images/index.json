@@ -50,9 +50,9 @@
    ],
    "desc": "Stylized illustration of an ancient library interior with scrolls and books, no human figures.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-11",
-   "last_day": 21
+   "last_day": 28
   },
   {
    "file": "images/palace-courtyard-fatimid_1.jpg",
@@ -68,9 +68,9 @@
    ],
    "desc": "Ornate Fatimid palace courtyard architecture with intricate carvings and tiles.",
    "source": "procedural",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-11",
-   "last_day": 10
+   "last_day": 28
   },
   {
    "file": "images/desk-scholarly-quill_1.jpg",
@@ -751,9 +751,9 @@
    ],
    "desc": "Simple, clean dining table with a single plate of modest food like barley bread and dates, with a glass of water.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-13",
-   "last_day": 16
+   "last_day": 28
   },
   {
    "file": "images/jug-fruit-bowl_1.jpg",
@@ -1849,10 +1849,10 @@
    ],
    "desc": "Two people, seen from behind, walking in a beautiful, sunlit garden, one slightly turning towards the other, implying interaction.",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-22",
    "stock_id": "unsplash:4iCDnx_kPKM",
-   "last_day": 25
+   "last_day": 28
   },
   {
    "file": "images/sunrise-hills-landscape_1.jpg",
@@ -1868,10 +1868,10 @@
    ],
    "desc": "A serene landscape with a sunrise over rolling hills, symbolizing new beginnings and opportunities.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-22",
    "stock_id": "unsplash:fsKfMNgQ97g",
-   "last_day": 19
+   "last_day": 28
   },
   {
    "file": "images/abacus-counting-numbers_1.jpg",
@@ -2134,10 +2134,10 @@
    ],
    "desc": "Two old, leather-bound Islamic manuscript books stacked neatly on a wooden shelf, highlighting their historical importance.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-26",
    "stock_id": "unsplash:dvULgNPJPak",
-   "last_day": 25
+   "last_day": 28
   },
   {
    "file": "images/laboratory-glassware-science_1.jpg",
