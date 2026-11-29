@@ -1593,31 +1593,53 @@
     }
   ],
   "playbook": {
-    "summary": "Pichle 7 dino mein aapke Reels ka mean score badha hai (716.5 vs 465.7), jo ek acchi baat hai. Lekin, views mein halki kami (1442 vs 1504) aur sabse zaroori, comments ka bilkul khatam ho jaana (0 comments vs pichle 7 din ke 20 comments) ek badi chinta hai. Average watch time bhi kaafi kam hua hai. Kuch lanes aur hashtags bahut accha perform kar rahe hain, jin par focus karna chahiye.",
+    "summary": "Is hafte 'dua aur zikr' aur personal Sunnat topics ne zabardast reach aur engagement di, jisme Istighfar wali reel 767 views aur 15 saves ke saath top performer rahi. Purely academic topics jaise 'ganit aur astronomy' ko audience ne khaas pasand nahi kiya. Dopehar 14:00 IST ka posting slot subah ke waqt (2-6 AM) ke mukable kaafi zyada impactful sabit hua. Follower base 38 se 44 tak organically grow hua hai.",
+    "worked": [
+      "Dua, zikr aur daily life spiritual benefits wale topics",
+      "Teal aur Maroon visual color themes",
+      "Dopehar 14:00 IST par posting se highest saves aur shares milna"
+    ],
+    "change": [
+      "Subah 2-6 AM ke waqt post karna band karke dopehar aur shaam ke slots chunein",
+      "Heavy technical ya academic tareekhi facts ke bajaye dil ko chhoone wale topics par focus karein",
+      "Hook mein audience ke direct fayde ya curiosity par zyada zor dein"
+    ],
     "best_lanes": [
       "dua aur zikr",
-      "kala aur design"
+      "kala aur design",
+      "hadees ka matlab"
     ],
-    "avoid_lanes": [],
+    "avoid_lanes": [
+      "ganit aur astronomy"
+    ],
     "hook_styles": [
-      "Kya aap jaante hain, Istighfar ki wo *hairatangez* taaqat jo aapki zindagi badal sakti hai?",
-      "Kis tarah ek choti si Dua aapki sabse badi mushkil hal kar sakti hai?",
-      "Islam mein sehat ka wo *gehra* raaz jo modern science bhi maanta hai?",
-      "Kya aapko pata hai, Islamic art mein chhupe wo patterns jo Universe ke raaz kholte hain?"
+      "Direct curiosity sawal jisme hairatangez roohani taaqat ya reward ka zikr ho"
     ],
-    "title_style": "Intriguing aur sawaal-based titles jinmein *hairatangez*, *gehra raaz*, *asli raaz*, *dilchasp* jaise shabdon ka istemal ho, jo audience mein curiosity paida karein.",
+    "title_style": "High-reward aur curiosity triggers jaise 'Hairatangez taaqat', 'Gehra Raaz', ya 'Anokha Fayda'",
     "hashtags_top": [
+      "#Istighfar",
       "#Dua",
       "#Zikr",
       "#RoohaniSukoon",
-      "#Sunnah",
-      "#Hadees",
-      "#IslamicLifestyle",
-      "#IslamicArt",
-      "#IslamicReels"
+      "#Sunnah"
     ],
-    "hashtags_avoid": [],
-    "confidence": "zyada",
+    "hashtags_avoid": [
+      "#Mathematics",
+      "#Sifar",
+      "#AncientWonders"
+    ],
+    "thumbnail_advice": "Deep Teal ya Maroon background par clear bold fonts mein ek emotional ya curiosity-driven sawal likhein. Text 4-5 alfaaz se zyada bada na ho taaki feed mein foran nazar aaye.",
+    "best_post_hour_ist": 14,
+    "next_week": [
+      "Rizq aur barkat ke liye 1 aisi dua jo zindagi badal de (dua aur zikr)",
+      "Raat ko sone se pehle ki 3 aasan Sunnatein (sunnat ka tarika)",
+      "Gusse ko peene ka azeem sawaab aur tareeqa (akhlaq aur adab)",
+      "Hazrat Yunus (AS) ki mushkil aur unki dua ka sabaq (qissa aur sabaq)",
+      "Duniya ki sabse pehli university Fatima al-Fihri ne kaise banayi? (mahila scholars aur daanveer)",
+      "Khana baith kar khane ke peeche Sunnat aur science (sehat aur khana)",
+      "Sajde mein rone se dil ko sukoon kyun milta hai? (aam sawaal ka aasan jawab)"
+    ],
+    "confidence": "madhyam",
     "updated": "2026-11-29"
   },
   "last_report": "2026-11-29"
