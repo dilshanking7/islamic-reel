@@ -2288,6 +2288,57 @@
    "created": "2026-11-29",
    "stock_id": "unsplash:ZVMlab81PFY",
    "last_day": 0
+  },
+  {
+   "file": "images/sabr-shukr-sukoon_1.jpg",
+   "tags": [
+    "sabr",
+    "shukr",
+    "sukoon",
+    "milta"
+   ],
+   "desc": "Sabr aur shukr se dil ko sukoon milta hai",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-29",
+   "stock_id": "unsplash:0ICxgY6vdCA",
+   "last_day": 0
+  },
+  {
+   "file": "images/rahman-muskura-kitab_1.jpg",
+   "tags": [
+    "rahman",
+    "muskura",
+    "kitab",
+    "uthata",
+    "haath",
+    "hile",
+    "logon",
+    "samjhata"
+   ],
+   "desc": "Rahman muskura kar kitab uthata hai, haath hile aur logon ko samjhata hai",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-29",
+   "stock_id": "unsplash:aShJEbCMQ_k",
+   "last_day": 0
+  },
+  {
+   "file": "images/phir-masjid-taraf_1.jpg",
+   "tags": [
+    "phir",
+    "masjid",
+    "taraf",
+    "chalta",
+    "chehre",
+    "padhta"
+   ],
+   "desc": "Phir woh masjid ki taraf chalta hai, chehre se dua padhta hai",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-11-29",
+   "stock_id": "unsplash:XkA0rziC9sc",
+   "last_day": 0
   }
  ]
 }
