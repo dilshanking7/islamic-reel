@@ -1520,7 +1520,17 @@
       "draft_id": "d20261129-144906",
       "counts_for_day": false,
       "theme": "plum",
-      "hook": "Kya aap jaante hain *safai* ka *gehra* raaz?"
+      "hook": "Kya aap jaante hain *safai* ka *gehra* raaz?",
+      "metrics": {
+        "views": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 0,
+        "updated": "2026-11-29"
+      }
     }
   ],
   "learning": "Data se lagta hai ki 'Sehat aur Khana', 'Dua aur Zikr', aur 'Hadees ka Matlab' categories high score kar rahi hain. Hooks jo 'raaz', 'asli matlab', ya personal benefit (sehat, sukoon, sawaab) promise karte hain, woh zyada engagement laate hain. Agle videos mein in categories aur hook styles par focus karein, aur historical/scientific facts ko zyada relatable banane ki koshish karein.",
@@ -1610,5 +1620,5 @@
     "confidence": "zyada",
     "updated": "2026-11-29"
   },
-  "last_report": "2026-11-22"
+  "last_report": "2026-11-29"
 }
