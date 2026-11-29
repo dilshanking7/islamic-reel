@@ -1,0 +1,6 @@
+.env
+ig_secrets.txt
+*.pem
+__pycache__/
+.pytest_cache/
+node_modules/
