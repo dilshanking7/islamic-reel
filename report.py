@@ -121,6 +121,24 @@ def main():
     os.makedirs("reports", exist_ok=True)
     with open(f"reports/report_{today}.md", "w", encoding="utf-8") as f:
         f.write(report)
+    # Dashboard ka Reports tab isi index ko padhta hai — iske bina N/A dikhta hai.
+    idx_file = "reports/index.json"
+    try:
+        with open(idx_file, encoding="utf-8") as f:
+            idx = json.load(f)
+        if not isinstance(idx, list):
+            idx = []
+    except Exception:
+        idx = []
+    entry = {"date": str(today), "file": f"reports/report_{today}.md",
+             "email_status": "N/A: report repo + GitHub Issue mein save (SMTP optional)",
+             "confidence": (pb or {}).get("confidence", "N/A"),
+             "summary": (pb or {}).get("summary", f"Is hafte {len(rows)} videos ka data."),
+             "reels": len(rows),
+             "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    idx = [x for x in idx if isinstance(x, dict) and x.get("date") != str(today)] + [entry]
+    with open(idx_file, "w", encoding="utf-8") as f:
+        json.dump(idx[-30:], f, ensure_ascii=False, indent=1)
     data["last_report"] = str(today)
     ig_bot.save_data(data)
     print(report)
