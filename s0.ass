@@ -10,5 +10,5 @@ Style: T,DejaVu Serif,70,&H00F2F2F2&,&H78F2F2F2&,&H00000000,&H80000000,-1,0,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.18,0:00:01.63,T,,88,300,0,,{\an8\move(434,860,434,805,0,300)\fad(120,0)}{\k22\fs66\1c&H00F2F2F2&}KYA {\k22\fs66\1c&H00F2F2F2&}AAP {\k39\fs66\1c&H00F2F2F2&}JAANTE {\k28\fs66\1c&H00F2F2F2&}HAIN {\k34\fs89\1c&H0037AFD4&}SAFAI
-Dialogue: 0,0:00:01.63,0:00:02.75,T,,88,300,0,,{\an8\pos(434,820)\fscx60\fscy60\fad(120,0)\t(0,260,\fscx100\fscy100)}{\k17\fs84\1c&H00F2F2F2&}KA {\k34\fs113\1c&H0037AFD4&}GEHRA {\k34\fs84\1c&H00F2F2F2&}RAAZ?
+Dialogue: 0,0:00:00.18,0:00:01.68,T,,88,300,0,,{\an8\pos(434,805)\fscx60\fscy60\fad(120,0)\t(0,260,\fscx100\fscy100)}{\k22\fs66\1c&H00F2F2F2&}KYA {\k22\fs66\1c&H00F2F2F2&}AAP {\k39\fs66\1c&H00F2F2F2&}JAANTE {\k33\fs66\1c&H00F2F2F2&}HAIN, {\k33\fs66\1c&H00F2F2F2&}MOMIN
+Dialogue: 0,0:00:01.68,0:00:03.91,T,,88,300,0,,{\an7\pos(88,805)\fscx60\fscy60\fad(120,0)\t(0,260,\fscx100\fscy100)}{\k17\fs60\1c&H00F2F2F2&}KA {\k33\fs60\1c&H00F2F2F2&}SABSE {\k67\fs81\1c&H0037AFD4&}HAIRATANGEZ {\k28\fs60\1c&H00F2F2F2&}RAAZ {\k22\fs60\1c&H00F2F2F2&}KYA {\k28\fs60\1c&H00F2F2F2&}HAI?
