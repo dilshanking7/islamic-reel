@@ -159,6 +159,38 @@ def dur_of(path):
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).decode().strip())
 
 
+def validate_video(path="reel.mp4"):
+    """Studio draft ke liye basic video gate: 9:16, duration, audio aur size."""
+    problems = []
+    if not os.path.isfile(path):
+        return False, ["video file nahi bana"]
+    try:
+        dur = dur_of(path)
+        if dur <= 0:
+            problems.append("duration 0")
+        if dur > 60:
+            problems.append("60 second se lambi video")
+    except Exception as e:
+        problems.append("duration check fail: " + str(e)[:80])
+    try:
+        out = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                                       "-show_entries", "stream=width,height", "-of", "csv=p=0", path],
+                                      text=True).strip().splitlines()[0]
+        w, h = [int(x) for x in out.split(",")[:2]]
+        if abs((w / h) - (9 / 16)) > 0.05:
+            problems.append(f"9:16 nahi ({w}x{h})")
+    except Exception as e:
+        problems.append("video stream check fail: " + str(e)[:80])
+    try:
+        subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "a:0",
+                                 "-show_entries", "stream=codec_name", "-of", "csv=p=0", path], text=True)
+    except Exception:
+        problems.append("audio stream nahi")
+    if os.path.getsize(path) < 10000:
+        problems.append("file bahut chhota")
+    return (not problems), problems
+
+
 def find_asset(name):
     if not name:
         return None
