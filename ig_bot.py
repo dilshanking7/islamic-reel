@@ -391,6 +391,42 @@ def playbook_hint(data):
     return " ".join(parts)
 
 
+def coach_hint():
+    """AI Coach (data/coach.json) ki salah agle script ke prompt me daalta hai."""
+    path = os.path.join("data", "coach.json")
+    if not os.path.isfile(path):
+        return ""
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except Exception:
+        return ""
+    if not isinstance(d, dict):
+        return ""
+    parts = []
+    if d.get("summary"):
+        parts.append("AI Coach ki seekh: " + str(d["summary"])[:350])
+    imp = d.get("what_improve") or []
+    if imp:
+        parts.append("Improve karna hai: " + "; ".join(str(x)[:130] for x in imp[:3]))
+    nxt = d.get("next_topics") or []
+    if nxt:
+        parts.append("AI Coach ke next topic ideas (inme se koi lo): " + "; ".join(str(x)[:110] for x in nxt[:5]))
+    hooks = d.get("hook_ideas") or []
+    if hooks:
+        parts.append("Hook ke andaz: " + "; ".join(str(x)[:100] for x in hooks[:3]))
+    if d.get("hashtag_advice"):
+        parts.append("Hashtag salah: " + str(d["hashtag_advice"])[:300])
+    if d.get("title_style"):
+        parts.append("Title style: " + str(d["title_style"])[:220])
+    lanes = ((d.get("stats") or {}).get("by_lane") or {})
+    if lanes:
+        ranked = sorted(lanes.items(),
+                        key=lambda kv: -(kv[1].get("mean") or 0) if isinstance(kv[1], dict) else 0)[:3]
+        parts.append("Zyada chalne wale lanes: " + ", ".join(k for k, _ in ranked))
+    return " ".join(parts)
+
+
 def snapshot_followers(data):
     """Roz ek baar followers ginti save karta hai (hafte ki report mein badhat dikhane ke liye)."""
     tok, uid = os.environ.get("IG_ACCESS_TOKEN", "").strip(), os.environ.get("IG_USER_ID", "").strip()
@@ -2165,7 +2201,7 @@ def main():
     region = random.choice(REGIONS)
     recent = [v.get("topic", "") for v in data["videos"][-80:]]
     recent_lanes = [str(v.get("category", ""))[:30] for v in data["videos"][-3:]]
-    hint = (performance_hint(data) + " " + playbook_hint(data)).strip()
+    hint = (performance_hint(data) + " " + playbook_hint(data) + " " + coach_hint()).strip()
     print(f"Day {day} | theme={theme} pattern={style['pattern']} | lane={category[:45]}")
 
     mode = str(CFG.get("fact_check", "warn")).lower()
