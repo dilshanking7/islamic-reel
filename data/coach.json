@@ -1,77 +1,81 @@
 {
- "updated": "2026-11-29T13:43:51+05:30",
+ "updated": "2026-11-29T14:25:13+05:30",
  "confidence": "zyada",
- "reels_with_metrics": 27,
- "summary": "Aapke channel ne pichle kuch dino mein behtar performance dikhai hai, khaas kar mean score mein izafa hua hai. Ab views ka data bhi available hai, jisse humari salah aur mazboot ho sakti hai. 'Dua aur Zikr' aur 'Sehat aur Khana' jaise lanes mein acchi views mil rahi hain, aur 'dopahar' mein post karna faydemand lag raha hai. Lekin, comments ka bilkul na hona ek badi chinta ka vishay hai.",
+ "reels_with_metrics": 28,
+ "summary": "Pichle 7 dino mein aapke Reels ka mean score badha hai (716.5 vs 465.7), jo ek acchi baat hai. Lekin, views mein halki kami (1442 vs 1504) aur sabse zaroori, comments ka bilkul khatam ho jaana (0 comments vs pichle 7 din ke 20 comments) ek badi chinta hai. Average watch time bhi kaafi kam hua hai. Kuch lanes aur hashtags bahut accha perform kar rahe hain, jin par focus karna chahiye.",
  "ai_narration": true,
  "what_working": [
-  "Pichle 7 din mein average score mein kaafi sudhaar hua hai (mean score: 465.7 se 818.9), jabki videos ki sankhya kam thi.",
-  "'Dua aur Zikr' lane mein sabse zyada average views hain (mean: 1024.0, n=3), aur 'Sehat aur Khana' bhi accha perform kar raha hai (mean: 829.0, n=2).",
-  "'Dopahar (12-17)' mein post kiye gaye Reels ko 'subah' ke muqable zyada average views mil rahe hain (mean: 983.0 vs 509.8).",
-  "'Teal' aur 'Maroon' themes acchi views la rahe hain (Teal mean: 831.6, Maroon mean: 716.6, dono n=5).",
-  "Kuch specific hashtags jaise '#Hadees' (mean: 971.0, n=5) aur '#Sunnah' (mean: 927.1, n=7) consistently high views de rahe hain. '#RoohaniSukoon', '#Dua', '#Zikr' bhi bahut high views dikha rahe hain, although data kam hai.",
-  "Aapke top reels mein engagement (score, views, avg watch time) accha hai, khaas kar 'Istighfar ki *hairatangez* taaqat kya hai?'."
+  "Dua aur Zikr (mean 1024.0, n=3) aur Kala aur Design (mean 673.8, n=5) jaise topics ko log pasand kar rahe hain.",
+  "Teal (mean 831.6, n=5) aur Maroon (mean 716.6, n=5) themes ki Reels ko acchi views mil rahi hain.",
+  "Specific hashtags jaise #Dua, #Zikr, #RoohaniSukoon, #Sunnah, aur #Hadees bahut effective hain.",
+  "Titles mein intriguing words (jaise 'hairatangez', 'gehra raaz') ka istemal engagement badha raha hai.",
+  "Sawaal hook type consistently use ho raha hai aur overall views average ke upar hai (mean 578.2, n=28)."
  ],
  "what_improve": [
-  "Pichle 7 din mein comments bilkul zero ho gaye hain, jo audience engagement aur community building ke liye theek nahi hai.",
-  "Kuch lanes jaise 'Qissa aur Sabaq' (mean: 203.5, n=2) aur 'Ganit aur Astronomy' (mean: 327.5, n=2) mein views kaafi kam hain.",
-  "Kuch weak reels mein views bahut kam hain, jabki average watch time surprisingly high hai (jaise 'Parindon ke liye duniya ka sabse *dilchasp* waqf?' mein 30924ms avg watch time, views sirf 52). Iska matlab hai ki content engaging ho sakta hai, lekin hook/thumbnail/title audience ko attract nahi kar pa raha.",
-  "'Emerald' theme ki performance sabse kam hai (mean: 359.2, n=4).",
-  "Sabhi Reels mein 'sawaal' hook type ka istemal hua hai, jisse alag-alag hook types ki effectiveness ko compare nahi kiya ja sakta.",
-  "Duration ke hisaab se koi data available nahi hai, isliye is par koi salah nahi di ja sakti."
+  "Pichle 7 dino mein comments ka bilkul na aana (0 comments) ek serious engagement issue hai.",
+  "Qissa aur Sabaq (mean 203.5, n=2) aur Ganit aur Astronomy (mean 327.5, n=2) lanes ki performance kaafi kam hai.",
+  "Emerald (mean 359.2, n=4) aur Sand (mean 438.4, n=5) themes kam views la rahe hain.",
+  "Dopahar mein post karne ka mean views (786.4) high hai, lekin median (354.0) kam hai, jo inconsistency dikhata hai. Subah ka median (573.0) zyada consistent hai.",
+  "Ek reel ko 0 views mile hain ('Sunnat mein sehatmand zindagi ka kya hai asli raaz?'), iski wajah jaanna zaroori hai.",
+  "Overall average watch time mein pichle 7 dino mein kaafi kami aayi hai (48194 vs 119304)."
  ],
  "recommendations": [
   {
-   "text": "High-performing lanes par focus badhayein aur unhe aur explore karein.",
-   "reason": "'Dua aur Zikr' (mean: 1024.0, n=3) aur 'Sehat aur Khana' (mean: 829.0, n=2) mein sabse zyada average views hain. 'Kala aur Design' (mean: 673.8, n=5) bhi consistent hai. In topics par aur content banayein, lekin 'Dua aur Zikr' ki median views (354.0) ko dekhte hue, isme consistency par bhi dhyan dein.",
-   "metrics": "by_lane: dua aur zikr (mean: 1024.0, n=3), sehat aur khana (mean: 829.0, n=2), kala aur design (mean: 673.8, n=5)"
+   "text": "Apni content strategy mein Dua aur Zikr, Kala aur Design, Itihaas, Sehat aur Khana, aur Hadees ka Matlab lanes ko priority dein.",
+   "reason": "In lanes mein consistently acchi views mil rahi hain.",
+   "metrics": "lane dua aur zikr: mean 1024.0, n=3; lane kala aur design: mean 673.8, n=5; lane itihaas: mean 586.0, n=4; lane sehat aur khana: mean 552.7, n=3; lane hadees ka matlab: mean 529.5, n=2"
   },
   {
-   "text": "Dopahar mein posting ka samay badhayein aur test karein.",
-   "reason": "'Dopahar (12-17)' mein post kiye gaye Reels ko 'subah' ke muqable zyada average views mil rahe hain. Zyada Reels is time par test karein, lekin yaad rahe ki is category mein abhi kam data points (n=4) hain.",
-   "metrics": "by_hour_ist: dopahar (12-17) (mean: 983.0, n=4) vs subah (<12) (mean: 509.8, n=13)"
+   "text": "Qissa aur Sabaq aur Ganit aur Astronomy par abhi kam focus karein ya inmein naye tareeke experiment karein.",
+   "reason": "In lanes ki views kaafi kam hain.",
+   "metrics": "lane qissa aur sabaq: mean 203.5, n=2; lane ganit aur astronomy: mean 327.5, n=2"
   },
   {
-   "text": "Audience se comments ke liye actively poochhein aur unse engage karein.",
-   "reason": "Pichle 7 din mein comments bilkul zero hain. Reels ke end mein ya beech mein sawal poochhein, polls use karein, ya audience ko apni rai dene ke liye encourage karein. Comments engagement badhane ka ek zaroori tareeqa hai.",
-   "metrics": "previous_7_days: comments (20), last_7_days: comments (0)"
+   "text": "Reels mein direct questions poochhein, audience ko comments mein apni raaye dene ya experience share karne ke liye encourage karein. Call-to-action ko aur clear banayein.",
+   "reason": "Pichle 7 dino mein comments bilkul zero ho gaye hain, jo engagement ke liye theek nahi hai.",
+   "metrics": "last_7_days.totals.comments: 0; previous_7_days.totals.comments: 20"
   },
   {
-   "text": "Weak reels jinmein high avg watch time hai, unke hooks aur thumbnails ko analyze karein aur improve karein.",
-   "reason": "Kuch reels jaise 'Zero ki ye *kahaani* kya aap jaante hain?' (views: 14, avg_watch_time: 9356) aur 'Parindon ke liye duniya ka sabse *dilchasp* waqf?' (views: 52, avg_watch_time: 30924) mein content engaging lagta hai, lekin initial views nahi mil rahe. Iska matlab hai ki hook ya thumbnail mein sudhaar ki zaroorat hai taaki zyada log click karein.",
-   "metrics": "weak_reels: views aur ig_reels_avg_watch_time"
+   "text": "Subah (<12) ke time slot mein post karne par zyada dhyan dein, ya dopahar (12-17) mein post karte waqt content quality par khaas tawajjo dein.",
+   "reason": "Subah ka median views (573.0) dopahar (354.0) se zyada consistent hai, bhale hi dopahar ka mean zyada ho.",
+   "metrics": "by_hour_ist.subah (<12): mean 509.8, median 573.0; by_hour_ist.dopahar (12-17): mean 786.4, median 354.0"
   },
   {
-   "text": "Hashtags ka istemal strategically karein aur naye hashtags test karein.",
-   "reason": "High-performing specific hashtags jaise '#Hadees' (mean: 971.0, n=5) aur '#Sunnah' (mean: 927.1, n=7) ko regular use karein. '#RoohaniSukoon', '#Dua', '#Zikr' (n=2) jaise hashtags ko aur Reels mein test karein, kyunki inki average views bahut high hain, lekin data kam hone ki wajah se confidence kam hai.",
-   "metrics": "by_hashtag: #Hadees (mean: 971.0, n=5), #Sunnah (mean: 927.1, n=7), #RoohaniSukoon (mean: 1752.5, n=2), #Dua (mean: 1390.5, n=2), #Zikr (mean: 1390.5, n=2)"
+   "text": "Apni Reels ke visual style ke liye Teal aur Maroon themes ka zyada istemal karein.",
+   "reason": "Ye themes dusron ke muqable acchi views la rahe hain.",
+   "metrics": "by_theme.teal: mean 831.6, n=5; by_theme.maroon: mean 716.6, n=5"
+  },
+  {
+   "text": "\"Sunnat mein *sehatmand zindagi* ka kya hai asli raaz?\" is reel ke 0 views ki wajah pata karein (technical issue, upload nahi hua, ya koi aur wajah).",
+   "reason": "Aise reels se channel ki overall performance par bura asar padta hai aur valuable content waste hota hai.",
+   "metrics": "weak_reels data"
   }
  ],
  "next_topics": [
-  "Dua ki qubooliyat ke liye khaas waqt aur tareeqe (Dua aur Zikr)",
-  "Sunnat ke mutabiq sehatmand lifestyle ke raaz (Sehat aur Khana)",
-  "Islamic geometry ka raaz: Allah ki qudrat ka izhaar (Kala aur Design)",
-  "Hadees mein safai aur taharat ki ahmiyat aur uske fayde (Hadees ka Matlab)",
-  "Muslim scientists ki duniya ko di gayi anmol ijaadat aur unka asar (Itihaas)",
-  "Qalb ko sukoon dene wale zikr aur azkar: Ek roohani safar (Roohani Sukoon)",
-  "Quran mein zaitoon, anjeer aur shehad ka zikr aur unke tibbi fayde (Sehat aur Khana)"
+  "Dua ki fazilat aur uske qubool hone ke waqt (Dua aur Zikr)",
+  "Islamic geometry aur uski khoobsurti (Kala aur Design)",
+  "Muslim scientists ki astronomy mein den (Itihaas)",
+  "Sunnat ke mutabiq sehatmand lifestyle tips (Sehat aur Khana)",
+  "Hadees mein safai ki ahmiyat (Hadees ka Matlab)",
+  "Islamic calligraphy ka fun aur uski tareekh (Kala aur Design)",
+  "Qurani ayaat mein zikr ki barkatein (Dua aur Zikr)"
  ],
  "hook_ideas": [
-  "Sawaal: 'Kya aap jaante hain...?' (existing, continue using, but diversify)",
-  "Fact Reveal: 'Ye hai Islam ka ek anokha sach jo aapko hairan kar dega!'",
-  "Storytelling: 'Ek baar ki baat hai, ek aise shakhs ki kahani jisne...' (qissa aur sabaq ke liye)",
-  "Benefit-oriented: 'Apni zindagi mein barkat aur sukoon kaise layein? Islam ke tareeqe.'",
-  "Myth Debunking: 'Log kehte hain... lekin Islam iske baare mein kya kehta hai? Sachai jaan kar aap hairan reh jayenge!'"
+  "Kya aap jaante hain, Istighfar ki wo *hairatangez* taaqat jo aapki zindagi badal sakti hai?",
+  "Kis tarah ek choti si Dua aapki sabse badi mushkil hal kar sakti hai?",
+  "Islam mein sehat ka wo *gehra* raaz jo modern science bhi maanta hai?",
+  "Kya aapko pata hai, Islamic art mein chhupe wo patterns jo Universe ke raaz kholte hain?",
+  "Hadees ki roshni mein, khushgawar zindagi ka *asli* formula kya hai?"
  ],
- "title_style": "Curiosity-driven titles ka istemal karein, jismein *asterisks* se important words ko highlight kiya gaya ho (jaise aapke top reels mein hai). Titles mein sawal ya koi surprising fact shamil karein jo audience ko click karne par majboor kare.",
- "hashtag_advice": "Apne core hashtags (#IslamicReels, #IslamicKnowledgeHindi, #Islam, #IslamicFacts) ke saath high-performing specific hashtags (#Hadees, #Sunnah, #Dua, #Zikr, #RoohaniSukoon) ka mix use karein. Naye specific hashtags ko bhi test karte rahein taaki aapki reach badhe.",
- "thumbnail_advice": "Thumbnails clear, high-quality aur reel ke topic se relevant hone chahiye. Ek catchy title ya question thumbnail par text overlay ke roop mein istemal karein taaki audience ko click karne ke liye encourage kiya ja sake. Bright aur engaging visuals ka istemal karein.",
+ "title_style": "Intriguing aur sawaal-based titles jinmein *hairatangez*, *gehra raaz*, *asli raaz*, *dilchasp* jaise shabdon ka istemal ho, jo audience mein curiosity paida karein.",
+ "hashtag_advice": "General hashtags ke saath-saath, #Dua, #Zikr, #RoohaniSukoon, #Sunnah, #Hadees, #IslamicLifestyle jaise specific aur high-performing hashtags ka zyada istemal karein. Har reel mein 5-7 relevant hashtags zaroor use karein.",
+ "thumbnail_advice": "Thumbnail data available nahi hai. Lekin, high-quality, clear aur text-based thumbnails use karein jo reel ke topic ko highlight karein aur click-through rate badhayein.",
  "stats": {
   "by_lane": {
    "sehat aur khana": {
-    "n": 2,
-    "mean": 829.0,
-    "median": 829.0
+    "n": 3,
+    "mean": 552.7,
+    "median": 467.0
    },
    "arabic ke alfaaz": {
     "n": 3,
@@ -111,9 +115,9 @@
   },
   "by_hook_type": {
    "sawaal": {
-    "n": 27,
-    "mean": 599.7,
-    "median": 573.0
+    "n": 28,
+    "mean": 578.2,
+    "median": 523.0
    }
   },
   "by_duration": {},
@@ -124,9 +128,9 @@
     "median": 573.0
    },
    "dopahar (12-17)": {
-    "n": 4,
-    "mean": 983.0,
-    "median": 607.0
+    "n": 5,
+    "mean": 786.4,
+    "median": 354.0
    }
   },
   "by_theme": {
@@ -151,9 +155,9 @@
     "median": 588.0
    },
    "sand": {
-    "n": 4,
-    "mean": 548.0,
-    "median": 425.5
+    "n": 5,
+    "mean": 438.4,
+    "median": 378.0
    },
    "midnight": {
     "n": 2,
@@ -168,24 +172,24 @@
   },
   "by_hashtag": {
    "#IslamicFacts": {
-    "n": 18,
-    "mean": 593.4,
-    "median": 523.0
+    "n": 19,
+    "mean": 562.2,
+    "median": 473.0
    },
    "#IslamicReels": {
-    "n": 15,
-    "mean": 648.7,
-    "median": 588.0
+    "n": 16,
+    "mean": 608.2,
+    "median": 580.5
    },
    "#Islam": {
-    "n": 16,
-    "mean": 598.6,
-    "median": 523.0
+    "n": 17,
+    "mean": 563.4,
+    "median": 473.0
    },
    "#IslamicKnowledgeHindi": {
-    "n": 17,
-    "mean": 605.2,
-    "median": 573.0
+    "n": 18,
+    "mean": 571.6,
+    "median": 523.0
    },
    "#IslamicArt": {
     "n": 3,
@@ -238,9 +242,9 @@
     "median": 607.5
    },
    "#Sunnah": {
-    "n": 7,
-    "mean": 927.1,
-    "median": 823.0
+    "n": 8,
+    "mean": 811.2,
+    "median": 817.5
    },
    "#IslamicLifestyle": {
     "n": 3,
@@ -253,9 +257,9 @@
     "median": 551.5
    },
    "#Hadees": {
-    "n": 5,
-    "mean": 971.0,
-    "median": 860.0
+    "n": 6,
+    "mean": 809.2,
+    "median": 575.5
    },
    "#Mathematics": {
     "n": 2,
@@ -273,9 +277,9 @@
     "median": 308.5
    },
    "#RoohaniSukoon": {
-    "n": 2,
-    "mean": 1752.5,
-    "median": 1752.5
+    "n": 3,
+    "mean": 1168.3,
+    "median": 1078.0
    }
   },
   "top_reels": [
@@ -330,6 +334,22 @@
   ],
   "weak_reels": [
    {
+    "title": "Sunnat mein *sehatmand zindagi* ka kya hai asli raaz?",
+    "day": 28,
+    "score": 0.0,
+    "metrics": {
+     "views": 0,
+     "reach": 0,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 0,
+     "ig_reels_video_view_total_time": 0
+    }
+   },
+   {
     "title": "Zero ki ye *kahaani* kya aap jaante hain?",
     "day": 21,
     "score": 44.0,
@@ -360,29 +380,13 @@
      "ig_reels_avg_watch_time": 30924,
      "ig_reels_video_view_total_time": 1267891
     }
-   },
-   {
-    "title": "Camera ke buniyadi usool: Ibn al-Haytham ka nazariya",
-    "day": 8,
-    "score": 129.0,
-    "metrics": {
-     "views": 49,
-     "reach": 38,
-     "likes": 4,
-     "comments": 0,
-     "saved": 1,
-     "shares": 0,
-     "total_interactions": 5,
-     "ig_reels_avg_watch_time": 5279,
-     "ig_reels_video_view_total_time": 221745
-    }
    }
   ]
  },
  "period_compare": {
   "last_7_days": {
-   "videos": 7,
-   "mean_score": 818.9,
+   "videos": 8,
+   "mean_score": 716.5,
    "totals": {
     "views": 1442,
     "reach": 1219,
@@ -443,6 +447,11 @@
    "date": "2026-11-29",
    "confidence": "zyada",
    "summary": "Aapke channel ne pichle kuch dino mein behtar performance dikhai hai, khaas kar mean score mein izafa hua hai. Ab views ka data bhi available hai, jisse humari salah aur mazboot ho sakti hai. 'Dua aur Zikr' aur 'Sehat aur Khana' jaise lanes mein acchi views mil rahi hain, aur 'dopahar' mein post kar"
+  },
+  {
+   "date": "2026-11-29",
+   "confidence": "zyada",
+   "summary": "Pichle 7 dino mein aapke Reels ka mean score badha hai (716.5 vs 465.7), jo ek acchi baat hai. Lekin, views mein halki kami (1442 vs 1504) aur sabse zaroori, comments ka bilkul khatam ho jaana (0 comments vs pichle 7 din ke 20 comments) ek badi chinta hai. Average watch time bhi kaafi kam hua hai. K"
   }
  ]
 }
