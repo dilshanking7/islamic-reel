@@ -1,81 +1,23 @@
 {
- "updated": "2026-11-29T14:25:13+05:30",
+ "updated": "2026-11-30T08:26:28+05:30",
  "confidence": "zyada",
- "reels_with_metrics": 28,
- "summary": "Pichle 7 dino mein aapke Reels ka mean score badha hai (716.5 vs 465.7), jo ek acchi baat hai. Lekin, views mein halki kami (1442 vs 1504) aur sabse zaroori, comments ka bilkul khatam ho jaana (0 comments vs pichle 7 din ke 20 comments) ek badi chinta hai. Average watch time bhi kaafi kam hua hai. Kuch lanes aur hashtags bahut accha perform kar rahe hain, jin par focus karna chahiye.",
- "ai_narration": true,
- "what_working": [
-  "Dua aur Zikr (mean 1024.0, n=3) aur Kala aur Design (mean 673.8, n=5) jaise topics ko log pasand kar rahe hain.",
-  "Teal (mean 831.6, n=5) aur Maroon (mean 716.6, n=5) themes ki Reels ko acchi views mil rahi hain.",
-  "Specific hashtags jaise #Dua, #Zikr, #RoohaniSukoon, #Sunnah, aur #Hadees bahut effective hain.",
-  "Titles mein intriguing words (jaise 'hairatangez', 'gehra raaz') ka istemal engagement badha raha hai.",
-  "Sawaal hook type consistently use ho raha hai aur overall views average ke upar hai (mean 578.2, n=28)."
- ],
- "what_improve": [
-  "Pichle 7 dino mein comments ka bilkul na aana (0 comments) ek serious engagement issue hai.",
-  "Qissa aur Sabaq (mean 203.5, n=2) aur Ganit aur Astronomy (mean 327.5, n=2) lanes ki performance kaafi kam hai.",
-  "Emerald (mean 359.2, n=4) aur Sand (mean 438.4, n=5) themes kam views la rahe hain.",
-  "Dopahar mein post karne ka mean views (786.4) high hai, lekin median (354.0) kam hai, jo inconsistency dikhata hai. Subah ka median (573.0) zyada consistent hai.",
-  "Ek reel ko 0 views mile hain ('Sunnat mein sehatmand zindagi ka kya hai asli raaz?'), iski wajah jaanna zaroori hai.",
-  "Overall average watch time mein pichle 7 dino mein kaafi kami aayi hai (48194 vs 119304)."
- ],
- "recommendations": [
-  {
-   "text": "Apni content strategy mein Dua aur Zikr, Kala aur Design, Itihaas, Sehat aur Khana, aur Hadees ka Matlab lanes ko priority dein.",
-   "reason": "In lanes mein consistently acchi views mil rahi hain.",
-   "metrics": "lane dua aur zikr: mean 1024.0, n=3; lane kala aur design: mean 673.8, n=5; lane itihaas: mean 586.0, n=4; lane sehat aur khana: mean 552.7, n=3; lane hadees ka matlab: mean 529.5, n=2"
-  },
-  {
-   "text": "Qissa aur Sabaq aur Ganit aur Astronomy par abhi kam focus karein ya inmein naye tareeke experiment karein.",
-   "reason": "In lanes ki views kaafi kam hain.",
-   "metrics": "lane qissa aur sabaq: mean 203.5, n=2; lane ganit aur astronomy: mean 327.5, n=2"
-  },
-  {
-   "text": "Reels mein direct questions poochhein, audience ko comments mein apni raaye dene ya experience share karne ke liye encourage karein. Call-to-action ko aur clear banayein.",
-   "reason": "Pichle 7 dino mein comments bilkul zero ho gaye hain, jo engagement ke liye theek nahi hai.",
-   "metrics": "last_7_days.totals.comments: 0; previous_7_days.totals.comments: 20"
-  },
-  {
-   "text": "Subah (<12) ke time slot mein post karne par zyada dhyan dein, ya dopahar (12-17) mein post karte waqt content quality par khaas tawajjo dein.",
-   "reason": "Subah ka median views (573.0) dopahar (354.0) se zyada consistent hai, bhale hi dopahar ka mean zyada ho.",
-   "metrics": "by_hour_ist.subah (<12): mean 509.8, median 573.0; by_hour_ist.dopahar (12-17): mean 786.4, median 354.0"
-  },
-  {
-   "text": "Apni Reels ke visual style ke liye Teal aur Maroon themes ka zyada istemal karein.",
-   "reason": "Ye themes dusron ke muqable acchi views la rahe hain.",
-   "metrics": "by_theme.teal: mean 831.6, n=5; by_theme.maroon: mean 716.6, n=5"
-  },
-  {
-   "text": "\"Sunnat mein *sehatmand zindagi* ka kya hai asli raaz?\" is reel ke 0 views ki wajah pata karein (technical issue, upload nahi hua, ya koi aur wajah).",
-   "reason": "Aise reels se channel ki overall performance par bura asar padta hai aur valuable content waste hota hai.",
-   "metrics": "weak_reels data"
-  }
- ],
- "next_topics": [
-  "Dua ki fazilat aur uske qubool hone ke waqt (Dua aur Zikr)",
-  "Islamic geometry aur uski khoobsurti (Kala aur Design)",
-  "Muslim scientists ki astronomy mein den (Itihaas)",
-  "Sunnat ke mutabiq sehatmand lifestyle tips (Sehat aur Khana)",
-  "Hadees mein safai ki ahmiyat (Hadees ka Matlab)",
-  "Islamic calligraphy ka fun aur uski tareekh (Kala aur Design)",
-  "Qurani ayaat mein zikr ki barkatein (Dua aur Zikr)"
- ],
- "hook_ideas": [
-  "Kya aap jaante hain, Istighfar ki wo *hairatangez* taaqat jo aapki zindagi badal sakti hai?",
-  "Kis tarah ek choti si Dua aapki sabse badi mushkil hal kar sakti hai?",
-  "Islam mein sehat ka wo *gehra* raaz jo modern science bhi maanta hai?",
-  "Kya aapko pata hai, Islamic art mein chhupe wo patterns jo Universe ke raaz kholte hain?",
-  "Hadees ki roshni mein, khushgawar zindagi ka *asli* formula kya hai?"
- ],
- "title_style": "Intriguing aur sawaal-based titles jinmein *hairatangez*, *gehra raaz*, *asli raaz*, *dilchasp* jaise shabdon ka istemal ho, jo audience mein curiosity paida karein.",
- "hashtag_advice": "General hashtags ke saath-saath, #Dua, #Zikr, #RoohaniSukoon, #Sunnah, #Hadees, #IslamicLifestyle jaise specific aur high-performing hashtags ka zyada istemal karein. Har reel mein 5-7 relevant hashtags zaroor use karein.",
- "thumbnail_advice": "Thumbnail data available nahi hai. Lekin, high-quality, clear aur text-based thumbnails use karein jo reel ke topic ko highlight karein aur click-through rate badhayein.",
+ "reels_with_metrics": 29,
+ "summary": "29 reels ka data mila. Sabse achha lane abhi: 'sehat aur khana' (average score 1121.3, 3 video). Hook ka behtar andaz abhi: 'sawaal' (average score 622.1).",
+ "ai_narration": false,
+ "what_working": [],
+ "what_improve": [],
+ "recommendations": [],
+ "next_topics": [],
+ "hook_ideas": [],
+ "title_style": "",
+ "hashtag_advice": "",
+ "thumbnail_advice": "",
  "stats": {
   "by_lane": {
    "sehat aur khana": {
     "n": 3,
-    "mean": 552.7,
-    "median": 467.0
+    "mean": 1121.3,
+    "median": 1191.0
    },
    "arabic ke alfaaz": {
     "n": 3,
@@ -84,22 +26,22 @@
    },
    "qissa aur sabaq": {
     "n": 2,
-    "mean": 203.5,
-    "median": 203.5
+    "mean": 204.5,
+    "median": 204.5
    },
    "itihaas": {
     "n": 4,
-    "mean": 586.0,
-    "median": 580.5
+    "mean": 588.8,
+    "median": 586.0
    },
    "kala aur design": {
     "n": 5,
-    "mean": 673.8,
+    "mean": 679.2,
     "median": 617.0
    },
    "dua aur zikr": {
     "n": 3,
-    "mean": 1024.0,
+    "mean": 1024.3,
     "median": 354.0
    },
    "ganit aur astronomy": {
@@ -115,22 +57,27 @@
   },
   "by_hook_type": {
    "sawaal": {
-    "n": 28,
-    "mean": 578.2,
-    "median": 523.0
+    "n": 29,
+    "mean": 622.1,
+    "median": 584.0
    }
   },
   "by_duration": {},
   "by_hour_ist": {
+   "shaam (17-21)": {
+    "n": 2,
+    "mean": 111.8,
+    "median": 111.8
+   },
    "subah (<12)": {
     "n": 13,
-    "mean": 509.8,
-    "median": 573.0
+    "mean": 512.7,
+    "median": 584.0
    },
    "dopahar (12-17)": {
     "n": 5,
-    "mean": 786.4,
-    "median": 354.0
+    "mean": 1127.8,
+    "median": 860.0
    }
   },
   "by_theme": {
@@ -141,23 +88,23 @@
    },
    "maroon": {
     "n": 5,
-    "mean": 716.6,
-    "median": 823.0
+    "mean": 722.0,
+    "median": 850.0
    },
    "teal": {
     "n": 5,
-    "mean": 831.6,
+    "mean": 831.8,
     "median": 600.0
    },
    "brown": {
     "n": 3,
-    "mean": 561.7,
+    "mean": 562.3,
     "median": 588.0
    },
    "sand": {
     "n": 5,
-    "mean": 438.4,
-    "median": 378.0
+    "mean": 779.6,
+    "median": 473.0
    },
    "midnight": {
     "n": 2,
@@ -165,51 +112,51 @@
     "median": 572.5
    },
    "plum": {
-    "n": 4,
-    "mean": 497.8,
-    "median": 432.0
+    "n": 5,
+    "mean": 420.7,
+    "median": 291.0
    }
   },
   "by_hashtag": {
    "#IslamicFacts": {
-    "n": 19,
-    "mean": 562.2,
-    "median": 473.0
+    "n": 20,
+    "mean": 626.4,
+    "median": 528.5
    },
    "#IslamicReels": {
-    "n": 16,
-    "mean": 608.2,
-    "median": 580.5
+    "n": 17,
+    "mean": 681.0,
+    "median": 588.0
    },
    "#Islam": {
-    "n": 17,
-    "mean": 563.4,
-    "median": 473.0
+    "n": 18,
+    "mean": 634.7,
+    "median": 528.5
    },
    "#IslamicKnowledgeHindi": {
-    "n": 18,
-    "mean": 571.6,
-    "median": 523.0
+    "n": 19,
+    "mean": 638.7,
+    "median": 584.0
    },
    "#IslamicArt": {
     "n": 3,
-    "mean": 637.7,
+    "mean": 646.7,
     "median": 617.0
    },
    "#DeenKiBaat": {
-    "n": 2,
-    "mean": 370.0,
-    "median": 370.0
+    "n": 3,
+    "mean": 280.6,
+    "median": 267.0
    },
    "#Dua": {
     "n": 2,
-    "mean": 1390.5,
-    "median": 1390.5
+    "mean": 1391.0,
+    "median": 1391.0
    },
    "#Zikr": {
     "n": 2,
-    "mean": 1390.5,
-    "median": 1390.5
+    "mean": 1391.0,
+    "median": 1391.0
    },
    "#Sukoon": {
     "n": 2,
@@ -233,33 +180,33 @@
    },
    "#IslamicHistory": {
     "n": 2,
-    "mean": 482.5,
-    "median": 482.5
+    "mean": 488.0,
+    "median": 488.0
    },
    "#Kashmir": {
     "n": 2,
-    "mean": 607.5,
-    "median": 607.5
+    "mean": 621.0,
+    "median": 621.0
    },
    "#Sunnah": {
-    "n": 8,
-    "mean": 811.2,
-    "median": 817.5
+    "n": 9,
+    "mean": 925.1,
+    "median": 850.0
    },
    "#IslamicLifestyle": {
-    "n": 3,
-    "mean": 727.0,
-    "median": 812.0
-   },
-   "#CleanlinessInIslam": {
-    "n": 2,
-    "mean": 551.5,
+    "n": 4,
+    "mean": 570.7,
     "median": 551.5
    },
+   "#CleanlinessInIslam": {
+    "n": 3,
+    "mean": 401.6,
+    "median": 291.0
+   },
    "#Hadees": {
-    "n": 6,
-    "mean": 809.2,
-    "median": 575.5
+    "n": 7,
+    "mean": 952.0,
+    "median": 860.0
    },
    "#Mathematics": {
     "n": 2,
@@ -273,30 +220,51 @@
    },
    "#Baghdad": {
     "n": 2,
-    "mean": 308.5,
-    "median": 308.5
+    "mean": 314.0,
+    "median": 314.0
    },
    "#RoohaniSukoon": {
-    "n": 3,
-    "mean": 1168.3,
-    "median": 1078.0
+    "n": 4,
+    "mean": 1328.4,
+    "median": 1392.0
+   },
+   "#MuslimLife": {
+    "n": 2,
+    "mean": 150.3,
+    "median": 150.3
    }
   },
   "top_reels": [
    {
     "title": "Istighfar ki *hairatangez* taaqat kya hai?",
     "day": 24,
-    "score": 2427.0,
+    "score": 2428.0,
     "metrics": {
-     "views": 767,
+     "views": 768,
      "reach": 664,
      "likes": 38,
      "comments": 0,
      "saved": 15,
      "shares": 17,
      "total_interactions": 70,
-     "ig_reels_avg_watch_time": 5915,
-     "ig_reels_video_view_total_time": 4028686
+     "ig_reels_avg_watch_time": 5909,
+     "ig_reels_video_view_total_time": 4030101
+    }
+   },
+   {
+    "title": "Sunnat mein *sehatmand zindagi* ka kya hai asli raaz?",
+    "day": 28,
+    "score": 1706.0,
+    "metrics": {
+     "views": 206,
+     "reach": 179,
+     "likes": 10,
+     "comments": 0,
+     "saved": 3,
+     "shares": 32,
+     "total_interactions": 45,
+     "ig_reels_avg_watch_time": 5143,
+     "ig_reels_video_view_total_time": 946423
     }
    },
    {
@@ -314,41 +282,9 @@
      "ig_reels_avg_watch_time": 6661,
      "ig_reels_video_view_total_time": 1891899
     }
-   },
-   {
-    "title": "Nabi Kareem ki pasandida khushboo ka *gehra* raaz!",
-    "day": 23,
-    "score": 1078.0,
-    "metrics": {
-     "views": 318,
-     "reach": 270,
-     "likes": 24,
-     "comments": 0,
-     "saved": 1,
-     "shares": 12,
-     "total_interactions": 39,
-     "ig_reels_avg_watch_time": 7131,
-     "ig_reels_video_view_total_time": 1961113
-    }
    }
   ],
   "weak_reels": [
-   {
-    "title": "Sunnat mein *sehatmand zindagi* ka kya hai asli raaz?",
-    "day": 28,
-    "score": 0.0,
-    "metrics": {
-     "views": 0,
-     "reach": 0,
-     "likes": 0,
-     "comments": 0,
-     "saved": 0,
-     "shares": 0,
-     "total_interactions": 0,
-     "ig_reels_avg_watch_time": 0,
-     "ig_reels_video_view_total_time": 0
-    }
-   },
    {
     "title": "Zero ki ye *kahaani* kya aap jaante hain?",
     "day": 21,
@@ -363,6 +299,22 @@
      "total_interactions": 3,
      "ig_reels_avg_watch_time": 9356,
      "ig_reels_video_view_total_time": 74850
+    }
+   },
+   {
+    "title": "Kya aapko pata hai *safai* ka ye *gehra* raaz?",
+    "day": null,
+    "score": 101.7,
+    "metrics": {
+     "views": 8,
+     "reach": 4,
+     "likes": 3,
+     "comments": 0,
+     "saved": 1,
+     "shares": 0,
+     "total_interactions": 4,
+     "ig_reels_avg_watch_time": 11391,
+     "ig_reels_video_view_total_time": 68351
     }
    },
    {
@@ -385,33 +337,33 @@
  },
  "period_compare": {
   "last_7_days": {
-   "videos": 8,
-   "mean_score": 716.5,
+   "videos": 9,
+   "mean_score": 842.1,
    "totals": {
-    "views": 1442,
-    "reach": 1219,
-    "likes": 89,
+    "views": 1685,
+    "reach": 1429,
+    "likes": 103,
     "comments": 0,
-    "saved": 20,
-    "shares": 65,
-    "total_interactions": 177,
-    "ig_reels_avg_watch_time": 48194,
-    "ig_reels_video_view_total_time": 7697929
+    "saved": 24,
+    "shares": 97,
+    "total_interactions": 227,
+    "ig_reels_avg_watch_time": 63927,
+    "ig_reels_video_view_total_time": 8772323
    }
   },
   "previous_7_days": {
-   "videos": 13,
-   "mean_score": 465.7,
+   "videos": 11,
+   "mean_score": 449.9,
    "totals": {
-    "views": 1504,
-    "reach": 1205,
-    "likes": 95,
-    "comments": 20,
-    "saved": 12,
-    "shares": 63,
-    "total_interactions": 199,
-    "ig_reels_avg_watch_time": 119304,
-    "ig_reels_video_view_total_time": 8994780
+    "views": 1149,
+    "reach": 910,
+    "likes": 78,
+    "comments": 18,
+    "saved": 11,
+    "shares": 51,
+    "total_interactions": 166,
+    "ig_reels_avg_watch_time": 108446,
+    "ig_reels_video_view_total_time": 7310475
    }
   }
  },
@@ -452,6 +404,11 @@
    "date": "2026-11-29",
    "confidence": "zyada",
    "summary": "Pichle 7 dino mein aapke Reels ka mean score badha hai (716.5 vs 465.7), jo ek acchi baat hai. Lekin, views mein halki kami (1442 vs 1504) aur sabse zaroori, comments ka bilkul khatam ho jaana (0 comments vs pichle 7 din ke 20 comments) ek badi chinta hai. Average watch time bhi kaafi kam hua hai. K"
+  },
+  {
+   "date": "2026-11-30",
+   "confidence": "zyada",
+   "summary": "29 reels ka data mila. Sabse achha lane abhi: 'sehat aur khana' (average score 1121.3, 3 video). Hook ka behtar andaz abhi: 'sawaal' (average score 622.1)."
   }
  ]
 }
