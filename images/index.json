@@ -536,9 +536,9 @@
    ],
    "desc": "Sunlight filtering through an archway onto an ancient wall with a subtle bird motif.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-12",
-   "last_day": 7
+   "last_day": 32
   },
   {
    "file": "images/street-old-city_1.jpg",
@@ -1358,9 +1358,9 @@
    ],
    "desc": "Symmetry in Islamic geometric design, abstract and complex pattern",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-16",
-   "last_day": 27
+   "last_day": 32
   },
   {
    "file": "images/interlocking-pattern-unity_1.jpg",
@@ -2434,6 +2434,119 @@
    "created": "2026-12-01",
    "stock_id": "unsplash:fllF-dS2O3s",
    "last_day": 0
+  },
+  {
+   "file": "images/courtyard-arches-library_1.jpg",
+   "tags": [
+    "courtyard",
+    "arches",
+    "library",
+    "historic",
+    "stone",
+    "warm",
+    "morning",
+    "light"
+   ],
+   "desc": "historic stone library courtyard with traditional arches in warm morning light",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-01",
+   "stock_id": "unsplash:JunZiFy0ER0",
+   "last_day": 32
+  },
+  {
+   "file": "images/cairo-minarets-sunrise_1.jpg",
+   "tags": [
+    "cairo",
+    "minarets",
+    "sunrise",
+    "panoramic",
+    "stone",
+    "under",
+    "soft"
+   ],
+   "desc": "panoramic view of ancient stone minarets in Cairo under soft sunrise sky",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-01",
+   "stock_id": "unsplash:GpCkjyu00z8",
+   "last_day": 32
+  },
+  {
+   "file": "images/manuscript-rehal-candlelight_1.jpg",
+   "tags": [
+    "manuscript",
+    "rehal",
+    "candlelight",
+    "parchment",
+    "open",
+    "arabic",
+    "wooden",
+    "stand"
+   ],
+   "desc": "ancient open Arabic manuscript on wooden rehal stand with warm candlelight",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-01",
+   "stock_id": "unsplash:csr_pl3YwEU",
+   "last_day": 32
+  },
+  {
+   "file": "images/mashrabiya-carpet-hall_1.jpg",
+   "tags": [
+    "mashrabiya",
+    "carpet",
+    "hall",
+    "islamic",
+    "serene",
+    "study",
+    "carved",
+    "windows"
+   ],
+   "desc": "serene traditional Islamic study hall with carved mashrabiya windows and carpet",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-01",
+   "stock_id": "unsplash:fJkO8F7D1Hk",
+   "last_day": 32
+  },
+  {
+   "file": "images/pottery-grain-courtyard_1.jpg",
+   "tags": [
+    "pottery",
+    "grain",
+    "courtyard",
+    "vintage",
+    "antique",
+    "clay",
+    "water",
+    "jars"
+   ],
+   "desc": "antique clay water jars and sacks of grain in traditional courtyard",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-01",
+   "stock_id": "unsplash:pcW5bR7gSJ4",
+   "last_day": 32
+  },
+  {
+   "file": "images/street-stone-doors_1.jpg",
+   "tags": [
+    "street",
+    "stone",
+    "doors",
+    "historic",
+    "quiet",
+    "wooden",
+    "evening",
+    "shadows"
+   ],
+   "desc": "quiet historic stone street with old wooden doors and evening shadows",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-01",
+   "stock_id": "unsplash:Na4ftVxtAF4",
+   "last_day": 32
   }
  ]
 }

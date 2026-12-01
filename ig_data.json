@@ -1624,7 +1624,59 @@
       "draft_id": "d20261201-074119",
       "counts_for_day": true,
       "theme": "brown",
-      "hook": "Kya aap jaante hain hum ye videos kaise banate hain?"
+      "hook": "Kya aap jaante hain hum ye videos kaise banate hain?",
+      "metrics": {
+        "views": 63,
+        "reach": 51,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saved": 1,
+        "total_interactions": 4,
+        "updated": "2026-12-01"
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "day": 32,
+      "topic": "Sayyida Nafisa: Cairo ki Azeem Muhadditha aur Daanveer",
+      "title": "Imam Shafi'i kis azeem aurat se ilm seekhte the?",
+      "category": "mahila scholars aur daanveer: ilm aur samaj ke liye kaam karne wali auratein",
+      "region": "Cairo",
+      "theme": "maroon",
+      "pattern": "waves",
+      "hook": "Imam Shafi'i kis azeem aurat se ilm seekhte the?",
+      "source_note": "Al-Bidayah wan-Nihayah (Ibn Kathir), Siyar A'lam al-Nubala (Al-Dhahabi), Sunan Ibn Majah 224",
+      "hashtags": [
+        "#IslamicFacts",
+        "#IslamicReels",
+        "#Hadees",
+        "#Sunnah",
+        "#RoohaniSukoon",
+        "#IslamicHistory",
+        "#SayyidaNafisa",
+        "#CairoHistory",
+        "#IslamicKnowledgeHindi",
+        "#UrduReels"
+      ],
+      "posted_hour_ist": 9,
+      "notes": "- Sayyida Nafisa bint al-Hasan, Nabi Kareem (SAW) ke nawase Imam Hasan (RA) ke prapautra ki beti theen.\n- Cairo (Misr) mein unki majlis-e-hadees behad mashhoor thi, jahan bade ulema aate the.\n- Imam Shafi'i jab Misr pahuche, toh wo unse hadees sunne aur dars lene unke ghar jaate the.\n- Mashhoor Hadith: Nabi Kareem sallallahu alaihi wasallam ne farmaya, 'Ilm hasil karna har Musalman par farz hai.' (Sunan Ibn Majah 224).\n- Wo behad daanveer theen aur bewaon, yateemon aur mareezon ki khidmat mein maal kharch karti theen.\n- Imam Shafi'i ne wafaat se pehle vasiyat ki thi ki unka janaza Sayyida Nafisa ke ghar ke aage se nikala jaye taaki wo unke liye dua karein.\nSource: Siyar A'lam al-Nubala (Al-Dhahabi), Al-Bidayah wan-Nihayah (Ibn Kathir).",
+      "check_issues": [],
+      "facts": "Cairo ke itihaas mein ek aisi shaksiyat guzri hain jinhe log Sayyida Nafisa kehte the. Ye Nabi Kareem sallallahu alaihi wasallam ke gharane se ek buland muhadditha theen. Unse Hadith ki dars lene khud mashhoor aalim Imam Shafi'i aaya karte the. Nabi Kareem ne farmaya tha ki ilm hasil karna har Musalman par farz hai. Unhone be-shumar gareebon aur bewaon par apni poori daulat sadqa kar di. Imam Shafi'i ne vasiyat ki thi ki unka janaza unke ghar se hokar guzre. Is tarah unhone sabit kiya ki samaj mein aurat ka ilm kitna azeem hai.",
+      "images": [
+        "courtyard-arches-library_1.jpg (unsplash)",
+        "cairo-minarets-sunrise_1.jpg (unsplash)",
+        "manuscript-rehal-candlelight_1.jpg (unsplash)",
+        "mashrabiya-carpet-hall_1.jpg (unsplash)",
+        "symmetry-design-abstract_1.jpg (library)",
+        "pottery-grain-courtyard_1.jpg (unsplash)",
+        "street-stone-doors_1.jpg (unsplash)",
+        "sunlight-archway-historicalwall_1.jpg (library)"
+      ],
+      "posted": {
+        "instagram": "18441201295198816",
+        "story": "18113642033287723"
+      }
     }
   ],
   "learning": "Data se lagta hai ki 'Sehat aur Khana', 'Dua aur Zikr', aur 'Hadees ka Matlab' categories high score kar rahi hain. Hooks jo 'raaz', 'asli matlab', ya personal benefit (sehat, sukoon, sawaab) promise karte hain, woh zyada engagement laate hain. Agle videos mein in categories aur hook styles par focus karein, aur historical/scientific facts ko zyada relatable banane ki koshish karein.",
@@ -1689,6 +1741,11 @@
       "date": "2026-11-30",
       "followers": 45,
       "media": 33
+    },
+    {
+      "date": "2026-12-01",
+      "followers": 45,
+      "media": 35
     }
   ],
   "playbook": {
