@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-01T07:31:54+05:30",
+ "updated": "2026-12-01T15:38:55+05:30",
  "confidence": "zyada",
- "reels_with_metrics": 30,
- "summary": "30 reels ka data mila. Sabse achha lane abhi: 'sehat aur khana' (average score 1147.0, 3 video). Hook ka behtar andaz abhi: 'sawaal' (average score 604.9).",
+ "reels_with_metrics": 32,
+ "summary": "32 reels ka data mila. Sabse achha lane abhi: 'sehat aur khana' (average score 1147.0, 3 video). Hook ka behtar andaz abhi: 'sawaal' (average score 584.3).",
  "ai_narration": false,
  "what_working": [],
  "what_improve": [],
@@ -39,6 +39,11 @@
     "mean": 679.2,
     "median": 617.0
    },
+   "mahila scholars aur daanveer": {
+    "n": 2,
+    "mean": 457.5,
+    "median": 457.5
+   },
    "dua aur zikr": {
     "n": 4,
     "mean": 776.0,
@@ -57,12 +62,18 @@
   },
   "by_hook_type": {
    "sawaal": {
-    "n": 30,
-    "mean": 604.9,
-    "median": 528.5
+    "n": 32,
+    "mean": 584.3,
+    "median": 470.0
    }
   },
-  "by_duration": {},
+  "by_duration": {
+   "lambi (>45s)": {
+    "n": 2,
+    "mean": 230.7,
+    "median": 230.7
+   }
+  },
   "by_hour_ist": {
    "shaam (17-21)": {
     "n": 2,
@@ -70,9 +81,9 @@
     "median": 110.5
    },
    "subah (<12)": {
-    "n": 13,
-    "mean": 512.8,
-    "median": 584.0
+    "n": 15,
+    "mean": 481.1,
+    "median": 473.0
    },
    "dopahar (12-17)": {
     "n": 6,
@@ -87,9 +98,9 @@
     "median": 333.0
    },
    "maroon": {
-    "n": 5,
-    "mean": 722.0,
-    "median": 850.0
+    "n": 6,
+    "mean": 633.0,
+    "median": 730.5
    },
    "teal": {
     "n": 6,
@@ -97,9 +108,9 @@
     "median": 496.0
    },
    "brown": {
-    "n": 3,
-    "mean": 562.3,
-    "median": 588.0
+    "n": 4,
+    "mean": 512.3,
+    "median": 475.1
    },
    "sand": {
     "n": 5,
@@ -119,14 +130,14 @@
   },
   "by_hashtag": {
    "#IslamicFacts": {
-    "n": 21,
-    "mean": 601.6,
-    "median": 473.0
+    "n": 23,
+    "mean": 573.2,
+    "median": 392.0
    },
    "#IslamicReels": {
-    "n": 18,
-    "mean": 649.1,
-    "median": 586.0
+    "n": 20,
+    "mean": 611.7,
+    "median": 528.5
    },
    "#Islam": {
     "n": 19,
@@ -134,9 +145,9 @@
     "median": 473.0
    },
    "#IslamicKnowledgeHindi": {
-    "n": 20,
-    "mean": 612.1,
-    "median": 528.5
+    "n": 22,
+    "mean": 581.5,
+    "median": 417.6
    },
    "#IslamicArt": {
     "n": 3,
@@ -163,6 +174,11 @@
     "mean": 276.5,
     "median": 276.5
    },
+   "#UrduReels": {
+    "n": 2,
+    "mean": 271.0,
+    "median": 271.0
+   },
    "#IslamicKnowledge": {
     "n": 2,
     "mean": 329.5,
@@ -179,9 +195,9 @@
     "median": 505.0
    },
    "#IslamicHistory": {
-    "n": 2,
-    "mean": 488.0,
-    "median": 488.0
+    "n": 4,
+    "mean": 381.6,
+    "median": 377.1
    },
    "#Kashmir": {
     "n": 2,
@@ -189,9 +205,9 @@
     "median": 621.0
    },
    "#Sunnah": {
-    "n": 10,
-    "mean": 843.1,
-    "median": 831.0
+    "n": 12,
+    "mean": 748.4,
+    "median": 587.1
    },
    "#IslamicLifestyle": {
     "n": 4,
@@ -204,9 +220,9 @@
     "median": 291.0
    },
    "#Hadees": {
-    "n": 8,
-    "mean": 846.1,
-    "median": 575.5
+    "n": 10,
+    "mean": 731.9,
+    "median": 326.6
    },
    "#Mathematics": {
     "n": 2,
@@ -224,9 +240,9 @@
     "median": 314.5
    },
    "#RoohaniSukoon": {
-    "n": 5,
-    "mean": 1083.8,
-    "median": 1078.0
+    "n": 7,
+    "mean": 852.8,
+    "median": 362.3
    },
    "#MuslimLife": {
     "n": 2,
@@ -337,18 +353,18 @@
  },
  "period_compare": {
   "last_7_days": {
-   "videos": 7,
-   "mean_score": 853.4,
+   "videos": 9,
+   "mean_score": 724.9,
    "totals": {
-    "views": 1355,
-    "reach": 1157,
-    "likes": 76,
+    "views": 1543,
+    "reach": 1314,
+    "likes": 87,
     "comments": 0,
-    "saved": 23,
+    "saved": 29,
     "shares": 73,
-    "total_interactions": 173,
-    "ig_reels_avg_watch_time": 39431,
-    "ig_reels_video_view_total_time": 6693797
+    "total_interactions": 190,
+    "ig_reels_avg_watch_time": 49473,
+    "ig_reels_video_view_total_time": 7547016
    }
   },
   "previous_7_days": {
@@ -414,6 +430,11 @@
    "date": "2026-12-01",
    "confidence": "zyada",
    "summary": "30 reels ka data mila. Sabse achha lane abhi: 'sehat aur khana' (average score 1147.0, 3 video). Hook ka behtar andaz abhi: 'sawaal' (average score 604.9)."
+  },
+  {
+   "date": "2026-12-01",
+   "confidence": "zyada",
+   "summary": "32 reels ka data mila. Sabse achha lane abhi: 'sehat aur khana' (average score 1147.0, 3 video). Hook ka behtar andaz abhi: 'sawaal' (average score 584.3)."
   }
  ]
 }
