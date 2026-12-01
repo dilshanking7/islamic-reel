@@ -50,9 +50,9 @@
    ],
    "desc": "Stylized illustration of an ancient library interior with scrolls and books, no human figures.",
    "source": "procedural",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-11",
-   "last_day": 28
+   "last_day": 0
   },
   {
    "file": "images/palace-courtyard-fatimid_1.jpg",
@@ -194,9 +194,9 @@
    ],
    "desc": "Intricate Islamic calligraphy scroll or a beautifully bound ancient book on a wooden stand in a quiet setting.",
    "source": "procedural",
-   "uses": 7,
+   "uses": 8,
    "created": "2026-11-11",
-   "last_day": 13
+   "last_day": 0
   },
   {
    "file": "images/timuridart-tilework-geometricpatterns_1.jpg",
@@ -984,9 +984,9 @@
    ],
    "desc": "Vast, silent desert dunes under a dark, star-filled night sky.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-13",
-   "last_day": 30
+   "last_day": 0
   },
   {
    "file": "images/astrolabe-navigation-map_1.jpg",
@@ -1469,7 +1469,7 @@
    ],
    "desc": "An ancient, glowing lamp in a dimly lit, richly decorated room.",
    "source": "unsplash",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-18",
    "stock_id": "unsplash:ahUazctKkgw",
    "last_day": 0
@@ -2001,10 +2001,10 @@
    ],
    "desc": "A clean, serene mosque interior with soft light, perhaps showing an ablution area or prayer mat.",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-24",
    "stock_id": "unsplash:iYvdyteYZ1M",
-   "last_day": 30
+   "last_day": 0
   },
   {
    "file": "images/ittar-oud-rose_1.jpg",
@@ -2377,6 +2377,63 @@
    "created": "2026-11-30",
    "stock_id": "unsplash:lWD4vPaAAH0",
    "last_day": 30
+  },
+  {
+   "file": "images/microphone-studio-desk_1.jpg",
+   "tags": [
+    "microphone",
+    "studio",
+    "desk",
+    "technology",
+    "sleek",
+    "modern",
+    "digital",
+    "dark"
+   ],
+   "desc": "Sleek modern digital microphone on a dark wooden creative studio table",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-01",
+   "stock_id": "unsplash:tVv4i-X3yBE",
+   "last_day": 0
+  },
+  {
+   "file": "images/abstract-lights-glow_1.jpg",
+   "tags": [
+    "abstract",
+    "lights",
+    "glow",
+    "beams",
+    "glowing",
+    "digital",
+    "blue",
+    "gold"
+   ],
+   "desc": "Abstract glowing digital blue and gold light beams over dark surface",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-01",
+   "stock_id": "unsplash:CoDn9af-CJ4",
+   "last_day": 0
+  },
+  {
+   "file": "images/particles-gold-architecture_1.jpg",
+   "tags": [
+    "particles",
+    "gold",
+    "architecture",
+    "emerald",
+    "subtle",
+    "golden",
+    "light",
+    "drifting"
+   ],
+   "desc": "Subtle golden light particles drifting serenely across deep emerald architectural background",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-01",
+   "stock_id": "unsplash:fllF-dS2O3s",
+   "last_day": 0
   }
  ]
 }
