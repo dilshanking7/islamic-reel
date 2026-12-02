@@ -984,9 +984,9 @@
    ],
    "desc": "Vast, silent desert dunes under a dark, star-filled night sky.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-13",
-   "last_day": 0
+   "last_day": 33
   },
   {
    "file": "images/astrolabe-navigation-map_1.jpg",
@@ -1341,9 +1341,9 @@
    ],
    "desc": "Grand mosque interior with detailed geometric tilework on walls and arches",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-16",
-   "last_day": 0
+   "last_day": 33
   },
   {
    "file": "images/symmetry-design-abstract_1.jpg",
@@ -1450,10 +1450,10 @@
    ],
    "desc": "A calm, vast sea at sunset, with golden light reflecting on the water, creating a sense of peace and tranquility.",
    "source": "unsplash",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-18",
    "stock_id": "unsplash:QqD5zsQL16U",
-   "last_day": 30
+   "last_day": 33
   },
   {
    "file": "images/lamp-glow-mystery_1.jpg",
@@ -2134,10 +2134,10 @@
    ],
    "desc": "Two old, leather-bound Islamic manuscript books stacked neatly on a wooden shelf, highlighting their historical importance.",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-26",
    "stock_id": "unsplash:dvULgNPJPak",
-   "last_day": 28
+   "last_day": 33
   },
   {
    "file": "images/laboratory-glassware-science_1.jpg",
@@ -2486,10 +2486,10 @@
    ],
    "desc": "ancient open Arabic manuscript on wooden rehal stand with warm candlelight",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-01",
    "stock_id": "unsplash:csr_pl3YwEU",
-   "last_day": 32
+   "last_day": 33
   },
   {
    "file": "images/mashrabiya-carpet-hall_1.jpg",
@@ -2543,10 +2543,29 @@
    ],
    "desc": "quiet historic stone street with old wooden doors and evening shadows",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-01",
    "stock_id": "unsplash:Na4ftVxtAF4",
-   "last_day": 32
+   "last_day": 33
+  },
+  {
+   "file": "images/rug-beads-lantern_1.jpg",
+   "tags": [
+    "rug",
+    "beads",
+    "lantern",
+    "peaceful",
+    "quiet",
+    "prayer",
+    "corner",
+    "woven"
+   ],
+   "desc": "A quiet peaceful prayer corner with woven rug, wooden tasbeeh beads and glowing lantern",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-02",
+   "stock_id": "unsplash:oBu5MfzuUEU",
+   "last_day": 33
   }
  ]
 }
