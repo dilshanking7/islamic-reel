@@ -1727,6 +1727,16 @@
       "posted": {
         "instagram": "18022935455963888",
         "story": "18083382917399728"
+      },
+      "metrics": {
+        "views": 4,
+        "reach": 0,
+        "likes": 1,
+        "comments": 1,
+        "shares": 0,
+        "saved": 1,
+        "total_interactions": 3,
+        "updated": "2026-12-03"
       }
     }
   ],
@@ -1834,5 +1844,5 @@
     "confidence": "zyada",
     "updated": "2026-12-02"
   },
-  "last_report": "2026-11-29"
+  "last_report": "2026-12-03"
 }
