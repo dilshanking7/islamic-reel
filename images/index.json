@@ -607,9 +607,9 @@
    ],
    "desc": "A small, blooming garden inside a quiet, traditional courtyard, no people.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-12",
-   "last_day": 10
+   "last_day": 34
   },
   {
    "file": "images/bench-wood-tree_1.jpg",
@@ -733,9 +733,9 @@
    ],
    "desc": "A single, glowing ancient book open on a pedestal, emitting a soft, golden light, in a dark, grand hall.",
    "source": "procedural",
-   "uses": 6,
+   "uses": 7,
    "created": "2026-11-12",
-   "last_day": 0
+   "last_day": 34
   },
   {
    "file": "images/bread-dates-plate_1.jpg",
@@ -2058,10 +2058,10 @@
    ],
    "desc": "A tranquil mosque courtyard with a fountain, symbolizing peace and spiritual connection.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-24",
    "stock_id": "unsplash:K-VoxgZMhYQ",
-   "last_day": 23
+   "last_day": 34
   },
   {
    "file": "images/tasbih-prayer-beads_1.jpg",
@@ -2134,10 +2134,10 @@
    ],
    "desc": "Two old, leather-bound Islamic manuscript books stacked neatly on a wooden shelf, highlighting their historical importance.",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-26",
    "stock_id": "unsplash:dvULgNPJPak",
-   "last_day": 33
+   "last_day": 34
   },
   {
    "file": "images/laboratory-glassware-science_1.jpg",
@@ -2246,10 +2246,10 @@
    ],
    "desc": "A traditional Islamic wash basin with a jug, sparkling clean.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-29",
    "stock_id": "unsplash:gVYc6LgLCm8",
-   "last_day": 0
+   "last_day": 34
   },
   {
    "file": "images/dates-vessel-copper_1.jpg",
@@ -2265,10 +2265,10 @@
    ],
    "desc": "A fresh bowl of ripe dates and water in copper vessels on traditional table",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-29",
    "stock_id": "unsplash:CnTHObADVTI",
-   "last_day": 0
+   "last_day": 34
   },
   {
    "file": "images/sunlight-marble-window_1.jpg",
@@ -2524,10 +2524,10 @@
    ],
    "desc": "antique clay water jars and sacks of grain in traditional courtyard",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-01",
    "stock_id": "unsplash:pcW5bR7gSJ4",
-   "last_day": 32
+   "last_day": 34
   },
   {
    "file": "images/street-stone-doors_1.jpg",
@@ -2566,6 +2566,25 @@
    "created": "2026-12-02",
    "stock_id": "unsplash:oBu5MfzuUEU",
    "last_day": 33
+  },
+  {
+   "file": "images/water-goblet-brass_1.jpg",
+   "tags": [
+    "water",
+    "goblet",
+    "brass",
+    "splash",
+    "crystal",
+    "clear",
+    "splashing",
+    "softly"
+   ],
+   "desc": "Crystal clear water splashing softly into an antique brass goblet with light reflections",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-03",
+   "stock_id": "unsplash:lWydPBv9qsI",
+   "last_day": 34
   }
  ]
 }
