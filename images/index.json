@@ -643,9 +643,9 @@
    ],
    "desc": "Intricate mosaic tiles on a floor or wall, depicting geometric unity and beauty, empty.",
    "source": "procedural",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-12",
-   "last_day": 27
+   "last_day": 35
   },
   {
    "file": "images/chest-scrolls-manuscripts_1.jpg",
@@ -733,9 +733,9 @@
    ],
    "desc": "A single, glowing ancient book open on a pedestal, emitting a soft, golden light, in a dark, grand hall.",
    "source": "procedural",
-   "uses": 7,
+   "uses": 8,
    "created": "2026-11-12",
-   "last_day": 34
+   "last_day": 35
   },
   {
    "file": "images/bread-dates-plate_1.jpg",
@@ -984,9 +984,9 @@
    ],
    "desc": "Vast, silent desert dunes under a dark, star-filled night sky.",
    "source": "procedural",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-13",
-   "last_day": 33
+   "last_day": 35
   },
   {
    "file": "images/astrolabe-navigation-map_1.jpg",
@@ -1431,10 +1431,10 @@
    ],
    "desc": "A stormy, dark sky over an empty, rugged landscape, symbolizing overwhelming feelings and worries.",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-18",
    "stock_id": "unsplash:AtxeOe04PQ8",
-   "last_day": 0
+   "last_day": 35
   },
   {
    "file": "images/sea-sunset-calm_1.jpg",
@@ -2058,10 +2058,10 @@
    ],
    "desc": "A tranquil mosque courtyard with a fountain, symbolizing peace and spiritual connection.",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-24",
    "stock_id": "unsplash:K-VoxgZMhYQ",
-   "last_day": 34
+   "last_day": 35
   },
   {
    "file": "images/tasbih-prayer-beads_1.jpg",
@@ -2430,10 +2430,10 @@
    ],
    "desc": "Subtle golden light particles drifting serenely across deep emerald architectural background",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-01",
    "stock_id": "unsplash:fllF-dS2O3s",
-   "last_day": 0
+   "last_day": 35
   },
   {
    "file": "images/courtyard-arches-library_1.jpg",
@@ -2585,6 +2585,44 @@
    "created": "2026-12-03",
    "stock_id": "unsplash:lWydPBv9qsI",
    "last_day": 34
+  },
+  {
+   "file": "images/tasbeeh-wood-cloth_1.jpg",
+   "tags": [
+    "tasbeeh",
+    "wood",
+    "cloth",
+    "velvet",
+    "carved",
+    "wooden",
+    "prayer",
+    "beads"
+   ],
+   "desc": "Ancient carved wooden prayer beads lying on an embroidered velvet cloth",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-04",
+   "stock_id": "unsplash:s3lfVBU-Nxg",
+   "last_day": 35
+  },
+  {
+   "file": "images/scales-rays-stone_1.jpg",
+   "tags": [
+    "scales",
+    "rays",
+    "stone",
+    "gold",
+    "golden",
+    "balance",
+    "scale",
+    "bathed"
+   ],
+   "desc": "Golden balance scale bathed in rays of warm celestial light against stone background",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-04",
+   "stock_id": "unsplash:v5jOhBU-k7A",
+   "last_day": 35
   }
  ]
 }
