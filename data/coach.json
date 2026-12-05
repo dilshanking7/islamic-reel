@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-04T16:38:06+05:30",
+ "updated": "2026-12-05T08:32:04+05:30",
  "confidence": "zyada",
- "reels_with_metrics": 34,
- "summary": "34 reels ka data mila. Sabse achha lane abhi: 'dua aur zikr' (average score 1247.0, 5 video). Hook ka behtar andaz abhi: 'sawaal' (average score 680.7).",
+ "reels_with_metrics": 36,
+ "summary": "36 reels ka data mila. Sabse achha lane abhi: 'mahila scholars aur daanveer' (average score 1633.7, 3 video). Hook ka behtar andaz abhi: 'sawaal' (average score 789.8).",
  "ai_narration": false,
  "what_working": [],
  "what_improve": [],
@@ -31,8 +31,8 @@
    },
    "itihaas": {
     "n": 4,
-    "mean": 589.2,
-    "median": 587.0
+    "mean": 589.5,
+    "median": 587.5
    },
    "kala aur design": {
     "n": 5,
@@ -40,13 +40,13 @@
     "median": 617.0
    },
    "mahila scholars aur daanveer": {
-    "n": 2,
-    "mean": 556.0,
-    "median": 556.0
+    "n": 3,
+    "mean": 1633.7,
+    "median": 727.0
    },
    "dua aur zikr": {
     "n": 5,
-    "mean": 1247.0,
+    "mean": 1266.0,
     "median": 354.0
    },
    "ganit aur astronomy": {
@@ -56,8 +56,8 @@
    },
    "sunnat ka tarika": {
     "n": 2,
-    "mean": 915.5,
-    "median": 915.5
+    "mean": 940.5,
+    "median": 940.5
    },
    "hadees ka matlab": {
     "n": 2,
@@ -67,60 +67,60 @@
   },
   "by_hook_type": {
    "sawaal": {
-    "n": 34,
-    "mean": 680.7,
-    "median": 529.5
+    "n": 36,
+    "mean": 789.8,
+    "median": 587.5
    }
   },
   "by_duration": {
    "lambi (>45s)": {
     "n": 2,
-    "mean": 267.8,
-    "median": 267.8
+    "mean": 268.9,
+    "median": 268.9
    }
   },
   "by_hour_ist": {
    "shaam (17-21)": {
     "n": 2,
-    "mean": 137.1,
-    "median": 137.1
+    "mean": 136.8,
+    "median": 136.8
    },
    "subah (<12)": {
-    "n": 16,
-    "mean": 528.8,
-    "median": 529.5
+    "n": 17,
+    "mean": 580.4,
+    "median": 587.0
    },
    "dopahar (12-17)": {
-    "n": 7,
-    "mean": 1271.0,
-    "median": 860.0
+    "n": 8,
+    "mean": 1597.5,
+    "median": 1331.0
    }
   },
   "by_theme": {
    "emerald": {
-    "n": 4,
-    "mean": 360.0,
-    "median": 334.0
+    "n": 5,
+    "mean": 1045.6,
+    "median": 467.0
    },
    "maroon": {
     "n": 6,
-    "mean": 666.5,
+    "mean": 666.7,
     "median": 732.5
    },
    "teal": {
     "n": 6,
-    "mean": 698.8,
+    "mean": 699.0,
     "median": 496.0
    },
    "brown": {
     "n": 5,
-    "mean": 617.9,
+    "mean": 628.4,
     "median": 588.0
    },
    "sand": {
-    "n": 5,
-    "mean": 798.8,
-    "median": 473.0
+    "n": 6,
+    "mean": 890.8,
+    "median": 832.0
    },
    "midnight": {
     "n": 2,
@@ -129,30 +129,30 @@
    },
    "plum": {
     "n": 6,
-    "mean": 880.7,
-    "median": 438.5
+    "mean": 896.4,
+    "median": 439.0
    }
   },
   "by_hashtag": {
    "#IslamicFacts": {
-    "n": 25,
-    "mean": 705.3,
-    "median": 473.0
-   },
-   "#IslamicReels": {
-    "n": 22,
-    "mean": 758.3,
+    "n": 27,
+    "mean": 848.9,
     "median": 587.0
    },
+   "#IslamicReels": {
+    "n": 24,
+    "mean": 915.5,
+    "median": 599.5
+   },
    "#Islam": {
-    "n": 20,
-    "mean": 631.7,
-    "median": 529.5
+    "n": 21,
+    "mean": 668.4,
+    "median": 587.0
    },
    "#IslamicKnowledgeHindi": {
-    "n": 24,
-    "mean": 718.4,
-    "median": 529.5
+    "n": 26,
+    "mean": 866.5,
+    "median": 587.5
    },
    "#IslamicArt": {
     "n": 3,
@@ -161,28 +161,28 @@
    },
    "#DeenKiBaat": {
     "n": 3,
-    "mean": 297.4,
+    "mean": 297.2,
     "median": 267.0
    },
    "#Dua": {
-    "n": 4,
-    "mean": 1486.0,
-    "median": 1391.5
+    "n": 6,
+    "mean": 1863.0,
+    "median": 1890.0
    },
    "#Zikr": {
-    "n": 4,
-    "mean": 1486.0,
-    "median": 1391.5
+    "n": 6,
+    "mean": 1863.0,
+    "median": 1890.0
    },
    "#Sukoon": {
-    "n": 3,
-    "mean": 1227.7,
-    "median": 354.0
+    "n": 5,
+    "mean": 1783.2,
+    "median": 1351.0
    },
    "#UrduReels": {
     "n": 2,
-    "mean": 369.5,
-    "median": 369.5
+    "mean": 370.0,
+    "median": 370.0
    },
    "#IslamicKnowledge": {
     "n": 2,
@@ -201,8 +201,8 @@
    },
    "#IslamicHistory": {
     "n": 4,
-    "mean": 436.6,
-    "median": 388.5
+    "mean": 437.8,
+    "median": 389.1
    },
    "#Kashmir": {
     "n": 2,
@@ -210,24 +210,24 @@
     "median": 623.0
    },
    "#Sunnah": {
-    "n": 14,
-    "mean": 959.1,
-    "median": 833.0
+    "n": 16,
+    "mean": 1169.7,
+    "median": 857.0
    },
    "#IslamicLifestyle": {
     "n": 4,
-    "mean": 583.3,
+    "mean": 583.1,
     "median": 551.5
    },
    "#CleanlinessInIslam": {
     "n": 3,
-    "mean": 418.4,
+    "mean": 418.2,
     "median": 291.0
    },
    "#Hadees": {
-    "n": 12,
-    "mean": 980.1,
-    "median": 622.5
+    "n": 14,
+    "mean": 1217.8,
+    "median": 964.5
    },
    "#Mathematics": {
     "n": 2,
@@ -241,35 +241,51 @@
    },
    "#Baghdad": {
     "n": 2,
-    "mean": 315.5,
-    "median": 315.5
+    "mean": 316.0,
+    "median": 316.0
    },
    "#RoohaniSukoon": {
-    "n": 9,
-    "mean": 1156.6,
-    "median": 1019.0
+    "n": 11,
+    "mean": 1427.0,
+    "median": 1078.0
    },
    "#MuslimLife": {
     "n": 2,
-    "mean": 176.6,
-    "median": 176.6
+    "mean": 176.3,
+    "median": 176.3
    }
   },
   "top_reels": [
    {
+    "title": "Mizan par sabse bhari do kalme kaunse hain?",
+    "day": 35,
+    "score": 3788.0,
+    "metrics": {
+     "views": 948,
+     "reach": 733,
+     "likes": 76,
+     "comments": 0,
+     "saved": 24,
+     "shares": 28,
+     "total_interactions": 129,
+     "ig_reels_avg_watch_time": 12373,
+     "ig_reels_video_view_total_time": 9329805
+    }
+   },
+   {
     "title": "Har mushkil waqt mein yeh dua kyun asar karti hai?",
     "day": 33,
-    "score": 3128.0,
+    "score": 3222.0,
     "metrics": {
-     "views": 958,
-     "reach": 801,
+     "views": 962,
+     "reach": 803,
      "likes": 57,
-     "comments": 4,
+     "comments": 7,
      "saved": 21,
      "shares": 16,
-     "total_interactions": 101,
-     "ig_reels_avg_watch_time": 11753,
-     "ig_reels_video_view_total_time": 9849075
+     "total_interactions": 104,
+     "ig_reels_avg_watch_time": 11754,
+     "ig_reels_video_view_total_time": 9897422
     }
    },
    {
@@ -287,39 +303,23 @@
      "ig_reels_avg_watch_time": 5899,
      "ig_reels_video_view_total_time": 4035007
     }
-   },
-   {
-    "title": "Sunnat mein *sehatmand zindagi* ka kya hai asli raaz?",
-    "day": 28,
-    "score": 1802.0,
-    "metrics": {
-     "views": 232,
-     "reach": 195,
-     "likes": 13,
-     "comments": 0,
-     "saved": 4,
-     "shares": 32,
-     "total_interactions": 49,
-     "ig_reels_avg_watch_time": 5344,
-     "ig_reels_video_view_total_time": 1106246
-    }
    }
   ],
   "weak_reels": [
    {
     "title": "Jannat ke is azeem khazane ka asli matlab kya hai?",
     "day": 30,
-    "score": 33.0,
+    "score": 34.0,
     "metrics": {
-     "views": 13,
-     "reach": 7,
+     "views": 14,
+     "reach": 8,
      "likes": 2,
      "comments": 0,
      "saved": 0,
      "shares": 0,
      "total_interactions": 2,
-     "ig_reels_avg_watch_time": 6701,
-     "ig_reels_video_view_total_time": 87115
+     "ig_reels_avg_watch_time": 6269,
+     "ig_reels_video_view_total_time": 87775
     }
    },
    {
@@ -358,33 +358,33 @@
  },
  "period_compare": {
   "last_7_days": {
-   "videos": 8,
-   "mean_score": 969.6,
+   "videos": 9,
+   "mean_score": 1354.4,
    "totals": {
-    "views": 1867,
-    "reach": 1567,
-    "likes": 118,
-    "comments": 5,
-    "saved": 40,
-    "shares": 73,
-    "total_interactions": 239,
-    "ig_reels_avg_watch_time": 60612,
-    "ig_reels_video_view_total_time": 14676930
+    "views": 2891,
+    "reach": 2351,
+    "likes": 195,
+    "comments": 13,
+    "saved": 67,
+    "shares": 106,
+    "total_interactions": 386,
+    "ig_reels_avg_watch_time": 74216,
+    "ig_reels_video_view_total_time": 24725652
    }
   },
   "previous_7_days": {
    "videos": 9,
-   "mean_score": 801.8,
+   "mean_score": 806.6,
    "totals": {
-    "views": 1436,
-    "reach": 1175,
-    "likes": 94,
-    "comments": 8,
-    "saved": 22,
-    "shares": 93,
-    "total_interactions": 223,
-    "ig_reels_avg_watch_time": 73123,
-    "ig_reels_video_view_total_time": 8112198
+    "views": 1599,
+    "reach": 1330,
+    "likes": 100,
+    "comments": 6,
+    "saved": 23,
+    "shares": 89,
+    "total_interactions": 224,
+    "ig_reels_avg_watch_time": 66174,
+    "ig_reels_video_view_total_time": 8710879
    }
   }
  },
@@ -455,6 +455,11 @@
    "date": "2026-12-04",
    "confidence": "zyada",
    "summary": "34 reels ka data mila. Sabse achha lane abhi: 'dua aur zikr' (average score 1247.0, 5 video). Hook ka behtar andaz abhi: 'sawaal' (average score 680.7)."
+  },
+  {
+   "date": "2026-12-05",
+   "confidence": "zyada",
+   "summary": "36 reels ka data mila. Sabse achha lane abhi: 'mahila scholars aur daanveer' (average score 1633.7, 3 video). Hook ka behtar andaz abhi: 'sawaal' (average score 789.8)."
   }
  ]
 }
