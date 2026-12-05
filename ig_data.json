@@ -1948,11 +1948,63 @@
       "draft_id": "d20261205-122522",
       "counts_for_day": true,
       "theme": "maroon",
-      "hook": "Kya bolne se behtar kabhi *khamoshi* ho sakti hai?"
+      "hook": "Kya bolne se behtar kabhi *khamoshi* ho sakti hai?",
+      "metrics": {
+        "views": 167,
+        "reach": 140,
+        "likes": 8,
+        "comments": 1,
+        "shares": 1,
+        "saved": 3,
+        "total_interactions": 14,
+        "updated": "2026-12-05"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "day": 38,
+      "topic": "Nabi Kareem ki sabse pasandida dua: Rabbana atina fid-dunya hasanah",
+      "title": "Nabi Kareem ki sabse pasandida dua ka raaz kya hai?",
+      "category": "dua aur zikr: mashhoor duaon ka matlab, kab aur kyun padhi jaati hain",
+      "region": "Mughal daur",
+      "theme": "emerald",
+      "pattern": "stars",
+      "hook": "Nabi Kareem sabse zyada kaunsi dua maangte the?",
+      "source_note": "Sahih Bukhari (Hadees 6389), Sahih Muslim (Hadees 2690), Surah Al-Baqarah (2:201)",
+      "hashtags": [
+        "#IslamicFacts",
+        "#Dua",
+        "#Zikr",
+        "#Sukoon",
+        "#RoohaniSukoon",
+        "#Hadees",
+        "#Sunnah",
+        "#IslamicReels",
+        "#IslamicKnowledgeHindi",
+        "#QuranDua"
+      ],
+      "posted_hour_ist": 3,
+      "notes": "- Hazrat Anas (RA) se riwayat hai ki Nabi Kareem sallallahu alaihi wasallam sabse zyada ye dua maangte the.\n- Dua: 'Rabbana atina fid-dunya hasanatan wa fil akhirati hasanatan wa qina azaban-nar.'\n- Dunya ki 'hasanah' mein sehat, sukoon, halal rizq aur nek saathi shamil hain.\n- Aakhirat ki 'hasanah' mein aasan hisab, maghfirat aur Jannat shamil hai.\n- Ye dua insaan ko dunya aur aakhirat dono mein balance banana sikhati hai.\nSource: Sahih Bukhari 6389, Sahih Muslim 2690.",
+      "check_issues": [],
+      "facts": "Hazrat Anas batate hain ki Nabi Kareem sallallahu alaihi wasallam ek dua sabse zyada padhte the. Ye dua Quran ke Surah Al-Baqarah mein aati hai, jise hum aksar sunte hain. Ye dua hai: Rabbana atina fid-dunya hasanatan wa fil akhirati hasanah. Iska matlab hai, aye Allah humein is duniya mein bhi bhalai de aur aakhirat mein bhi. Dunya ki bhalai mein sukoon, sehat, halal rizq aur nek rishte shamil hain. Aur aakhirat ki bhalai mein Jahannum se hifazat aur Jannat ki kamyabi aati hai. Isliye ye chhoti si dua dunya aur aakhirat ki har zarurat ko mukammal samet leti hai.",
+      "images": [
+        "courtyard-arches-library_1.jpg (library)",
+        "arch-sunlight-tiles_1.jpg (unsplash)",
+        "mosque-interior-tiles_1.jpg (library)",
+        "lake-ripples-twilight_1.jpg (library)",
+        "desert-night-stars_1.jpg (library)",
+        "garden-flowers-courtyard_1.jpg (library)",
+        "night-stars-hills_1.jpg (library)",
+        "sea-sunset-calm_1.jpg (library)"
+      ],
+      "posted": {
+        "instagram": "18366987616221730",
+        "story": "18082206938432753"
+      }
     }
   ],
-  "learning": "Data se lagta hai ki 'Sehat aur Khana', 'Dua aur Zikr', aur 'Hadees ka Matlab' categories high score kar rahi hain. Hooks jo 'raaz', 'asli matlab', ya personal benefit (sehat, sukoon, sawaab) promise karte hain, woh zyada engagement laate hain. Agle videos mein in categories aur hook styles par focus karein, aur historical/scientific facts ko zyada relatable banane ki koshish karein.",
-  "learning_at": 28,
+  "learning": "Data se pata chalta hai ki daily life se judi Dua/Zikr (jaise Ayat-e-Kareema, Istighfar) aur practical Sunnah-health tips sabse behtar score kar rahi hain, jabki abstract history ya word origins ka reach thoda kam hai. Hooks mein seedhe faayde ya pareshani ke hal ka zikr viewers ko zyada attract kar raha hai. Agle videos mein roohani sukoon aur rozmarrah ki actionable Sunnats par focus karein, lekin data chhota hone ki wajah se baqi categories ko test karte rahein.",
+  "learning_at": 39,
   "followers": [
     {
       "date": "2026-11-17",
@@ -2033,6 +2085,11 @@
       "date": "2026-12-04",
       "followers": 56,
       "media": 38
+    },
+    {
+      "date": "2026-12-05",
+      "followers": 70,
+      "media": 41
     }
   ],
   "playbook": {

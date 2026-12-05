@@ -607,9 +607,9 @@
    ],
    "desc": "A small, blooming garden inside a quiet, traditional courtyard, no people.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-12",
-   "last_day": 34
+   "last_day": 38
   },
   {
    "file": "images/bench-wood-tree_1.jpg",
@@ -984,9 +984,9 @@
    ],
    "desc": "Vast, silent desert dunes under a dark, star-filled night sky.",
    "source": "procedural",
-   "uses": 8,
+   "uses": 9,
    "created": "2026-11-13",
-   "last_day": 0
+   "last_day": 38
   },
   {
    "file": "images/astrolabe-navigation-map_1.jpg",
@@ -1341,9 +1341,9 @@
    ],
    "desc": "Grand mosque interior with detailed geometric tilework on walls and arches",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-16",
-   "last_day": 33
+   "last_day": 38
   },
   {
    "file": "images/symmetry-design-abstract_1.jpg",
@@ -1450,10 +1450,10 @@
    ],
    "desc": "A calm, vast sea at sunset, with golden light reflecting on the water, creating a sense of peace and tranquility.",
    "source": "unsplash",
-   "uses": 6,
+   "uses": 7,
    "created": "2026-11-18",
    "stock_id": "unsplash:QqD5zsQL16U",
-   "last_day": 33
+   "last_day": 38
   },
   {
    "file": "images/lamp-glow-mystery_1.jpg",
@@ -2449,10 +2449,10 @@
    ],
    "desc": "historic stone library courtyard with traditional arches in warm morning light",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-01",
    "stock_id": "unsplash:JunZiFy0ER0",
-   "last_day": 32
+   "last_day": 38
   },
   {
    "file": "images/cairo-minarets-sunrise_1.jpg",
@@ -2657,10 +2657,10 @@
    ],
    "desc": "Majestic starry night sky shining over quiet desert hills",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-04",
    "stock_id": "unsplash:Jztmx9yqjBw",
-   "last_day": 36
+   "last_day": 38
   },
   {
    "file": "images/lake-ripples-twilight_1.jpg",
@@ -2676,10 +2676,29 @@
    ],
    "desc": "Calm water ripples on a silent lake during twilight with distant stone arches",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-05",
    "stock_id": "unsplash:Lqk0E197e5A",
-   "last_day": 0
+   "last_day": 38
+  },
+  {
+   "file": "images/arch-sunlight-tiles_1.jpg",
+   "tags": [
+    "arch",
+    "sunlight",
+    "tiles",
+    "shadows",
+    "warm",
+    "morning",
+    "filtering",
+    "through"
+   ],
+   "desc": "Warm morning sunlight filtering through ancient Islamic arched windows onto tiled floor",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-05",
+   "stock_id": "unsplash:c6kRw7nQPKI",
+   "last_day": 38
   }
  ]
 }
