@@ -2052,7 +2052,17 @@
       "draft_id": "d20261206-092943",
       "counts_for_day": true,
       "theme": "midnight",
-      "hook": "Samarkand ki kis khatoon ke dastakhat fatwe par hote the?"
+      "hook": "Samarkand ki kis khatoon ke dastakhat fatwe par hote the?",
+      "metrics": {
+        "views": 128,
+        "reach": 112,
+        "likes": 8,
+        "comments": 0,
+        "shares": 0,
+        "saved": 2,
+        "total_interactions": 11,
+        "updated": "2026-12-06"
+      }
     }
   ],
   "learning": "Data se pata chalta hai ki daily life se judi Dua/Zikr (jaise Ayat-e-Kareema, Istighfar) aur practical Sunnah-health tips sabse behtar score kar rahi hain, jabki abstract history ya word origins ka reach thoda kam hai. Hooks mein seedhe faayde ya pareshani ke hal ka zikr viewers ko zyada attract kar raha hai. Agle videos mein roohani sukoon aur rozmarrah ki actionable Sunnats par focus karein, lekin data chhota hone ki wajah se baqi categories ko test karte rahein.",
@@ -2142,6 +2152,11 @@
       "date": "2026-12-05",
       "followers": 70,
       "media": 41
+    },
+    {
+      "date": "2026-12-06",
+      "followers": 70,
+      "media": 43
     }
   ],
   "playbook": {
@@ -2176,5 +2191,5 @@
     "confidence": "zyada",
     "updated": "2026-12-06"
   },
-  "last_report": "2026-12-03"
+  "last_report": "2026-12-06"
 }
