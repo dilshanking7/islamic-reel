@@ -194,9 +194,9 @@
    ],
    "desc": "Intricate Islamic calligraphy scroll or a beautifully bound ancient book on a wooden stand in a quiet setting.",
    "source": "procedural",
-   "uses": 8,
+   "uses": 9,
    "created": "2026-11-11",
-   "last_day": 0
+   "last_day": 42
   },
   {
    "file": "images/timuridart-tilework-geometricpatterns_1.jpg",
@@ -1215,9 +1215,9 @@
    ],
    "desc": "A dimly lit ancient library with light beams, an old scientific manuscript on a stand.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-15",
-   "last_day": 40
+   "last_day": 42
   },
   {
    "file": "images/light-dark-room_1.jpg",
@@ -1944,10 +1944,10 @@
    ],
    "desc": "Empty ancient water storage cisterns made of stone, showing cracks and dryness.",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-24",
    "stock_id": "unsplash:Se1nDkJwQdA",
-   "last_day": 40
+   "last_day": 42
   },
   {
    "file": "images/architecture-drawing-plan_1.jpg",
@@ -2096,10 +2096,10 @@
    ],
    "desc": "An ancient, ornate key resting on a weathered scroll, symbolizing a hidden secret or solution.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-26",
    "stock_id": "unsplash:MgvhZNdAfDo",
-   "last_day": 25
+   "last_day": 42
   },
   {
    "file": "images/chairs-room-conflict_1.jpg",
@@ -2524,10 +2524,10 @@
    ],
    "desc": "antique clay water jars and sacks of grain in traditional courtyard",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-01",
    "stock_id": "unsplash:pcW5bR7gSJ4",
-   "last_day": 34
+   "last_day": 42
   },
   {
    "file": "images/street-stone-doors_1.jpg",
@@ -2695,10 +2695,10 @@
    ],
    "desc": "Warm morning sunlight filtering through ancient Islamic arched windows onto tiled floor",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-05",
    "stock_id": "unsplash:c6kRw7nQPKI",
-   "last_day": 0
+   "last_day": 42
   },
   {
    "file": "images/madrasa-courtyard-tiles_1.jpg",
@@ -2714,10 +2714,10 @@
    ],
    "desc": "Central Asian historic madrasa courtyard with intricate mosaic tiles under clear sky",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-06",
    "stock_id": "unsplash:GcX5c10680c",
-   "last_day": 40
+   "last_day": 42
   },
   {
    "file": "images/inkwell-pen-parchment_1.jpg",
@@ -2756,6 +2756,25 @@
    "created": "2026-12-06",
    "stock_id": "unsplash:3JMbqvApCOE",
    "last_day": 40
+  },
+  {
+   "file": "images/astrolabe-charts-table_1.jpg",
+   "tags": [
+    "astrolabe",
+    "charts",
+    "table",
+    "vintage",
+    "medical",
+    "sitting",
+    "carved",
+    "wooden"
+   ],
+   "desc": "ancient astrolabe and vintage medical charts sitting on an old carved wooden table",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-09",
+   "stock_id": "unsplash:BgAARH1_Szs",
+   "last_day": 42
   }
  ]
 }
