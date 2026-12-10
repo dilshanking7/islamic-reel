@@ -949,9 +949,9 @@
    ],
    "desc": "A majestic mountain range standing strong against a vibrant sunset.",
    "source": "procedural",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-13",
-   "last_day": 4
+   "last_day": 43
   },
   {
    "file": "images/manuscript-stars-beautifully_1.jpg",
@@ -984,9 +984,9 @@
    ],
    "desc": "Vast, silent desert dunes under a dark, star-filled night sky.",
    "source": "procedural",
-   "uses": 9,
+   "uses": 10,
    "created": "2026-11-13",
-   "last_day": 38
+   "last_day": 43
   },
   {
    "file": "images/astrolabe-navigation-map_1.jpg",
@@ -1450,10 +1450,10 @@
    ],
    "desc": "A calm, vast sea at sunset, with golden light reflecting on the water, creating a sense of peace and tranquility.",
    "source": "unsplash",
-   "uses": 7,
+   "uses": 8,
    "created": "2026-11-18",
    "stock_id": "unsplash:QqD5zsQL16U",
-   "last_day": 38
+   "last_day": 43
   },
   {
    "file": "images/lamp-glow-mystery_1.jpg",
@@ -1526,10 +1526,10 @@
    ],
    "desc": "A beautiful, intricate fountain with clear water flowing, surrounded by blooming flowers.",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-18",
    "stock_id": "unsplash:JjBxrpJH5FU",
-   "last_day": 22
+   "last_day": 43
   },
   {
    "file": "images/book-old-tear_1.jpg",
@@ -2695,10 +2695,10 @@
    ],
    "desc": "Warm morning sunlight filtering through ancient Islamic arched windows onto tiled floor",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-12-05",
    "stock_id": "unsplash:c6kRw7nQPKI",
-   "last_day": 42
+   "last_day": 43
   },
   {
    "file": "images/madrasa-courtyard-tiles_1.jpg",
@@ -2752,10 +2752,10 @@
    ],
    "desc": "Ancient stone fortress on mist covered green mountains of Yemen at dawn",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-06",
    "stock_id": "unsplash:3JMbqvApCOE",
-   "last_day": 40
+   "last_day": 43
   },
   {
    "file": "images/astrolabe-charts-table_1.jpg",
@@ -2775,6 +2775,25 @@
    "created": "2026-12-09",
    "stock_id": "unsplash:BgAARH1_Szs",
    "last_day": 42
+  },
+  {
+   "file": "images/majlis-carpet-cushions_1.jpg",
+   "tags": [
+    "majlis",
+    "carpet",
+    "cushions",
+    "interior",
+    "empty",
+    "room",
+    "soft",
+    "floor"
+   ],
+   "desc": "empty traditional majlis room with soft floor carpets cushions and low wooden table",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-10",
+   "stock_id": "unsplash:uoFLuQGIK7I",
+   "last_day": 43
   }
  ]
 }
