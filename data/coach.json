@@ -1,66 +1,22 @@
 {
- "updated": "2026-12-09T11:33:05+05:30",
+ "updated": "2026-12-10T15:28:26+05:30",
  "confidence": "zyada",
- "reels_with_metrics": 42,
- "summary": "Pichle 7 dino mein channel ka pradarshan behtar hua hai, jahan mean score 1011.6 se badhkar 1190.3 aur total interactions 306 se 356 pahunch gaye hain. 'Sehat aur khana' (median 1191.0) aur 'mahila scholars aur daanveer' (mean 1664.5) lanes sabse aage chal rahe hain. Posting time ke hisaab se dopahar (12-17 IST) ka slot sabse zyada views la raha hai (mean 1559.5). Halanki, kai lanes jaise 'vigyan aur khoj' aur 'qissa aur sabaq' mein sample size behad kam (n=2) hai, isliye wahan confidence kam rakh kar mazeed data dekhna hoga.",
- "ai_narration": true,
- "what_working": [
-  "Dopahar ka waqt (12-17 IST): n=10 par mean views 1559.5 aur median 759.4 ke sath sabse behtar samay hai.",
-  "Lanes mein 'sehat aur khana' (n=3, mean 1153.7, median 1191.0) aur 'mahila scholars aur daanveer' (n=4, mean 1664.5, median 558.0) ka pradarshan accha hai.",
-  "Zikr aur Dua wale topics: Top reels mein 'Mizan par sabse bhari do kalme...' (score 5385.0) aur 'Har mushkil waqt mein yeh dua...' (score 3276.0) top par rahe hain.",
-  "Hashtags jaise #Dua aur #Zikr (dono: n=10, mean 1502.4) aur #RoohaniSukoon (n=17, mean 1191.9) achhe views se jude hain.",
-  "Color themes mein 'sand' (n=6, median 832.0) aur 'emerald' (n=7, mean 1091.1) sabse mazboot rahe hain."
- ],
- "what_improve": [
-  "Shaam ke waqt (17-21 IST) views behad kam hain (n=2, mean 136.7, median 136.7); halanki data kam hai, par dopahar behtar sabit ho rahi hai.",
-  "Lambi videos (>45s) ka average view kam hai (n=5, mean 400.1, median 386.2).",
-  "History aur Science ke topics jaise 'vigyan aur khoj' (n=2, mean 316.5) aur 'ganit aur astronomy' (n=2, mean 328.0) kam perform kar rahe hain.",
-  "Tamam 42 reels mein sirf 'sawaal' hook use hua hai (mean 785.7); hook format mein koi diversity test nahi hui hai."
- ],
- "recommendations": [
-  {
-   "text": "Videos dopahar (12-17 IST) ke slot mein post karein aur shaam ke slot se bachein.",
-   "reason": "Dopahar ke waqt ka engagement aur reach shaam aur subah se kafi zyada hai.",
-   "metrics": "dopahar: mean 1559.5, median 759.4 (n=10) vs shaam: mean 136.7 (n=2) vs subah: mean 553.4 (n=21)"
-  },
-  {
-   "text": "'Dua aur zikr' aur 'sehat aur khana' lanes par regular videos banayein.",
-   "reason": "Ye lanes consistent views aur high engagement (shares aur saves) de rahe hain.",
-   "metrics": "sehat aur khana: median 1191.0 (n=3); dua aur zikr: mean 1089.8 (n=6); top video score: 5385.0"
-  },
-  {
-   "text": "Video ki lambai 45 seconds ke andar rakhne ki koshish karein.",
-   "reason": "45 second se zyada lambi reels channel average se kam views la rahi hain.",
-   "metrics": "lambi (>45s): mean 400.1, median 386.2 (n=5) vs channel overall mean 785.7"
-  },
-  {
-   "text": "'Ganit aur astronomy' aur 'vigyan aur khoj' topics ko naye andaz mein pesh karein ya abhi kam prioritize karein.",
-   "reason": "In topics par sabse kam views mile hain (halanki sample size chhota hone se confidence kam hai).",
-   "metrics": "vigyan aur khoj: mean 316.5 (n=2); ganit aur astronomy: mean 328.0 (n=2)"
-  }
- ],
- "next_topics": [
-  "Sunnat ke mutabiq paani peene ke tibbi fayde kya hain? (sehat aur khana)",
-  "Subah aur shaam ki wo dua jo hifazat ka zariya banti hai? (dua aur zikr)",
-  "Fatima al-Fihri: Duniya ki pehli university banane wali mahila kaun thin? (mahila scholars aur daanveer)",
-  "Khane mein aitidal (moderation) par Hadees ki kya taleem hai? (sehat aur khana)",
-  "Hazrat Shifa bint Abdullah: Pehli muallima aur market controller kaun thin? (mahila scholars aur daanveer)",
-  "Rizq aur barkat ke liye rozana padhne wala zikr kaunsa hai? (dua aur zikr)"
- ],
- "hook_ideas": [
-  "Kya aapko maloom hai ki Mizan par sabse halka amal jo sabse bhari hota hai, wo kya hai?",
-  "Mushkil waqt mein Nabi Kareem ﷺ kaunsi dua padha karte the?",
-  "Tibb-e-Nabawi ke mutabiq rozana ke khane ka sahi tarika kya hai?",
-  "Taareekh ki wo azeem khatoon jinhone deen aur taleem ke liye apna sab kuch waqf kar diya?"
- ],
- "title_style": "Title hamesha adab ke daayre mein sawaal ke roop mein rakhein jo seedhe dil ya faayde par asar kare, jaise '...kaunse hain?' ya '...kyun zaroori hai?'.",
- "hashtag_advice": "Har post mein #Dua (mean 1502.4), #Zikr (mean 1502.4), #RoohaniSukoon (mean 1191.9), aur #Sunnah (mean 1058.3) ka istemal karein; #DeenKiBaat (mean 297.1) jaise kam perform karne wale tags kam karein.",
- "thumbnail_advice": "'Sand' (median 832.0) aur 'Emerald' (mean 1091.1) color themes visual consistency aur behtar click-through ke liye sabse upyukt hain.",
+ "reels_with_metrics": 43,
+ "summary": "43 reels ka data mila. Sabse achha lane abhi: 'mahila scholars aur daanveer' (average score 1665.5, 4 video). Hook ka behtar andaz abhi: 'sawaal' (average score 781.7).",
+ "ai_narration": false,
+ "what_working": [],
+ "what_improve": [],
+ "recommendations": [],
+ "next_topics": [],
+ "hook_ideas": [],
+ "title_style": "",
+ "hashtag_advice": "",
+ "thumbnail_advice": "",
  "stats": {
   "by_lane": {
    "sehat aur khana": {
     "n": 3,
-    "mean": 1153.7,
+    "mean": 1154.3,
     "median": 1191.0
    },
    "arabic ke alfaaz": {
@@ -75,8 +31,8 @@
    },
    "vigyan aur khoj": {
     "n": 2,
-    "mean": 316.5,
-    "median": 316.5
+    "mean": 352.0,
+    "median": 352.0
    },
    "itihaas": {
     "n": 4,
@@ -90,12 +46,12 @@
    },
    "mahila scholars aur daanveer": {
     "n": 4,
-    "mean": 1664.5,
-    "median": 558.0
+    "mean": 1665.5,
+    "median": 558.5
    },
    "dua aur zikr": {
     "n": 6,
-    "mean": 1089.8,
+    "mean": 1090.5,
     "median": 322.5
    },
    "ganit aur astronomy": {
@@ -115,27 +71,27 @@
    },
    "studio": {
     "n": 3,
-    "mean": 318.4,
+    "mean": 322.4,
     "median": 301.6
    },
    "custom": {
     "n": 2,
-    "mean": 522.5,
-    "median": 522.5
+    "mean": 556.4,
+    "median": 556.4
    }
   },
   "by_hook_type": {
    "sawaal": {
-    "n": 42,
-    "mean": 785.7,
-    "median": 503.1
+    "n": 43,
+    "mean": 781.7,
+    "median": 514.3
    }
   },
   "by_duration": {
    "lambi (>45s)": {
     "n": 5,
-    "mean": 400.1,
-    "median": 386.2
+    "mean": 416.0,
+    "median": 387.1
    }
   },
   "by_hour_ist": {
@@ -145,25 +101,25 @@
     "median": 136.7
    },
    "subah (<12)": {
-    "n": 21,
-    "mean": 553.4,
-    "median": 473.0
+    "n": 22,
+    "mean": 552.3,
+    "median": 462.5
    },
    "dopahar (12-17)": {
     "n": 10,
-    "mean": 1559.5,
-    "median": 759.4
+    "mean": 1568.0,
+    "median": 792.9
    }
   },
   "by_theme": {
    "emerald": {
     "n": 7,
-    "mean": 1091.1,
+    "mean": 1101.2,
     "median": 467.0
    },
    "maroon": {
     "n": 7,
-    "mean": 643.9,
+    "mean": 645.8,
     "median": 611.0
    },
    "teal": {
@@ -173,13 +129,13 @@
    },
    "brown": {
     "n": 6,
-    "mean": 616.7,
-    "median": 546.0
+    "mean": 628.7,
+    "median": 581.5
    },
    "sand": {
-    "n": 6,
-    "mean": 987.2,
-    "median": 832.0
+    "n": 7,
+    "mean": 911.1,
+    "median": 473.0
    },
    "midnight": {
     "n": 3,
@@ -188,30 +144,30 @@
    },
    "plum": {
     "n": 7,
-    "mean": 798.6,
+    "mean": 799.1,
     "median": 291.0
    }
   },
   "by_hashtag": {
    "#IslamicFacts": {
-    "n": 33,
-    "mean": 833.0,
-    "median": 502.3
+    "n": 34,
+    "mean": 826.6,
+    "median": 493.6
    },
    "#IslamicReels": {
-    "n": 30,
-    "mean": 884.6,
-    "median": 546.0
+    "n": 31,
+    "mean": 875.9,
+    "median": 575.0
    },
    "#Islam": {
     "n": 23,
-    "mean": 673.4,
+    "mean": 676.5,
     "median": 588.0
    },
    "#IslamicKnowledgeHindi": {
-    "n": 32,
-    "mean": 846.8,
-    "median": 503.1
+    "n": 33,
+    "mean": 839.7,
+    "median": 514.3
    },
    "#IslamicArt": {
     "n": 3,
@@ -224,24 +180,24 @@
     "median": 267.0
    },
    "#Dua": {
-    "n": 10,
-    "mean": 1502.4,
-    "median": 580.5
+    "n": 11,
+    "mean": 1414.7,
+    "median": 514.3
    },
    "#Zikr": {
-    "n": 10,
-    "mean": 1502.4,
-    "median": 580.5
+    "n": 11,
+    "mean": 1414.7,
+    "median": 514.3
    },
    "#Sukoon": {
-    "n": 10,
-    "mean": 1276.3,
-    "median": 428.1
+    "n": 11,
+    "mean": 1209.6,
+    "median": 452.0
    },
    "#UrduReels": {
     "n": 2,
-    "mean": 371.5,
-    "median": 371.5
+    "mean": 372.0,
+    "median": 372.0
    },
    "#IslamicKnowledge": {
     "n": 2,
@@ -250,8 +206,8 @@
    },
    "#IslamicWisdom": {
     "n": 2,
-    "mean": 385.5,
-    "median": 385.5
+    "mean": 421.0,
+    "median": 421.0
    },
    "#SpiritualJourney": {
     "n": 2,
@@ -265,8 +221,8 @@
    },
    "#IslamicHistory": {
     "n": 5,
-    "mean": 382.4,
-    "median": 389.0
+    "mean": 383.0,
+    "median": 390.0
    },
    "#Kashmir": {
     "n": 2,
@@ -274,14 +230,14 @@
     "median": 623.5
    },
    "#Sunnah": {
-    "n": 22,
-    "mean": 1058.3,
-    "median": 581.4
+    "n": 23,
+    "mean": 1039.0,
+    "median": 575.0
    },
    "#IslamicLifestyle": {
     "n": 5,
-    "mean": 598.4,
-    "median": 658.8
+    "mean": 611.8,
+    "median": 725.7
    },
    "#CleanlinessInIslam": {
     "n": 3,
@@ -289,9 +245,9 @@
     "median": 291.0
    },
    "#Hadees": {
-    "n": 20,
-    "mean": 1080.8,
-    "median": 503.1
+    "n": 21,
+    "mean": 1058.5,
+    "median": 514.3
    },
    "#Mathematics": {
     "n": 2,
@@ -305,8 +261,8 @@
    },
    "#Ilm": {
     "n": 2,
-    "mean": 274.5,
-    "median": 274.5
+    "mean": 310.0,
+    "median": 310.0
    },
    "#Baghdad": {
     "n": 2,
@@ -314,52 +270,57 @@
     "median": 316.5
    },
    "#RoohaniSukoon": {
-    "n": 17,
-    "mean": 1191.9,
-    "median": 504.0
+    "n": 18,
+    "mean": 1159.8,
+    "median": 544.6
    },
    "#Akhlaq": {
-    "n": 2,
-    "mean": 352.1,
-    "median": 352.1
+    "n": 3,
+    "mean": 389.4,
+    "median": 452.0
    },
    "#MuslimLife": {
     "n": 2,
     "mean": 176.7,
     "median": 176.7
+   },
+   "#Sabr": {
+    "n": 2,
+    "mean": 1865.0,
+    "median": 1865.0
    }
   },
   "top_reels": [
    {
     "title": "Mizan par sabse bhari do kalme kaunse hain?",
     "day": 35,
-    "score": 5385.0,
+    "score": 5387.0,
     "metrics": {
-     "views": 1315,
-     "reach": 1096,
+     "views": 1317,
+     "reach": 1098,
      "likes": 99,
      "comments": 4,
      "saved": 33,
      "shares": 41,
      "total_interactions": 181,
-     "ig_reels_avg_watch_time": 12533,
-     "ig_reels_video_view_total_time": 14212905
+     "ig_reels_avg_watch_time": 12526,
+     "ig_reels_video_view_total_time": 14217896
     }
    },
    {
     "title": "Har mushkil waqt mein yeh dua kyun asar karti hai?",
     "day": 33,
-    "score": 3276.0,
+    "score": 3278.0,
     "metrics": {
-     "views": 976,
+     "views": 978,
      "reach": 806,
      "likes": 57,
      "comments": 7,
      "saved": 22,
      "shares": 16,
      "total_interactions": 105,
-     "ig_reels_avg_watch_time": 11795,
-     "ig_reels_video_view_total_time": 10014689
+     "ig_reels_avg_watch_time": 11772,
+     "ig_reels_video_view_total_time": 10018740
     }
    },
    {
@@ -433,32 +394,32 @@
  "period_compare": {
   "last_7_days": {
    "videos": 9,
-   "mean_score": 1190.3,
+   "mean_score": 1133.1,
    "totals": {
-    "views": 2651,
-    "reach": 2233,
-    "likes": 182,
-    "comments": 24,
+    "views": 2646,
+    "reach": 2211,
+    "likes": 185,
+    "comments": 22,
     "saved": 57,
-    "shares": 80,
-    "total_interactions": 356,
-    "ig_reels_avg_watch_time": 74994,
-    "ig_reels_video_view_total_time": 22858681
+    "shares": 68,
+    "total_interactions": 344,
+    "ig_reels_avg_watch_time": 75939,
+    "ig_reels_video_view_total_time": 22697976
    }
   },
   "previous_7_days": {
-   "videos": 10,
-   "mean_score": 1011.6,
+   "videos": 9,
+   "mean_score": 956.9,
    "totals": {
-    "views": 2628,
-    "reach": 2201,
-    "likes": 152,
-    "comments": 7,
-    "saved": 53,
-    "shares": 90,
-    "total_interactions": 306,
-    "ig_reels_avg_watch_time": 69175,
-    "ig_reels_video_view_total_time": 18489193
+    "views": 1945,
+    "reach": 1605,
+    "likes": 124,
+    "comments": 9,
+    "saved": 42,
+    "shares": 86,
+    "total_interactions": 265,
+    "ig_reels_avg_watch_time": 65288,
+    "ig_reels_video_view_total_time": 15263424
    }
   }
  },
@@ -554,6 +515,11 @@
    "date": "2026-12-09",
    "confidence": "zyada",
    "summary": "Pichle 7 dino mein channel ka pradarshan behtar hua hai, jahan mean score 1011.6 se badhkar 1190.3 aur total interactions 306 se 356 pahunch gaye hain. 'Sehat aur khana' (median 1191.0) aur 'mahila scholars aur daanveer' (mean 1664.5) lanes sabse aage chal rahe hain. Posting time ke hisaab se dopaha"
+  },
+  {
+   "date": "2026-12-10",
+   "confidence": "zyada",
+   "summary": "43 reels ka data mila. Sabse achha lane abhi: 'mahila scholars aur daanveer' (average score 1665.5, 4 video). Hook ka behtar andaz abhi: 'sawaal' (average score 781.7)."
   }
  ]
 }
