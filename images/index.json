@@ -769,9 +769,9 @@
    ],
    "desc": "An old, ornate clay water jug next to a small bowl of fresh fruit on a rustic wooden surface in soft light.",
    "source": "procedural",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-13",
-   "last_day": 0
+   "last_day": 43
   },
   {
    "file": "images/honey-olive-jar_1.jpg",
@@ -1180,9 +1180,9 @@
    ],
    "desc": "A serene desert landscape with a lone date palm tree, bathed in soft morning light.",
    "source": "procedural",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-14",
-   "last_day": 36
+   "last_day": 43
   },
   {
    "file": "images/mortar-pestle-brass_1.jpg",
@@ -1198,9 +1198,9 @@
    ],
    "desc": "An antique Arabian brass mortar and pestle with dried herbs beside it, on a wooden table.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-14",
-   "last_day": 26
+   "last_day": 43
   },
   {
    "file": "images/library-manuscript-light_1.jpg",
@@ -2486,10 +2486,10 @@
    ],
    "desc": "ancient open Arabic manuscript on wooden rehal stand with warm candlelight",
    "source": "unsplash",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-12-01",
    "stock_id": "unsplash:csr_pl3YwEU",
-   "last_day": 0
+   "last_day": 43
   },
   {
    "file": "images/mashrabiya-carpet-hall_1.jpg",
@@ -2793,6 +2793,82 @@
    "uses": 1,
    "created": "2026-12-10",
    "stock_id": "unsplash:uoFLuQGIK7I",
+   "last_day": 43
+  },
+  {
+   "file": "images/olives-branch-ceramic_1.jpg",
+   "tags": [
+    "olives",
+    "branch",
+    "ceramic",
+    "sunlight",
+    "fresh",
+    "leafy",
+    "next",
+    "antique"
+   ],
+   "desc": "Fresh olives on leafy branch next to antique ceramic dish and soft sunlight",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-18",
+   "stock_id": "unsplash:xWijL2q3xAM",
+   "last_day": 43
+  },
+  {
+   "file": "images/glass-bottle-oil_1.jpg",
+   "tags": [
+    "glass",
+    "bottle",
+    "oil",
+    "wood",
+    "vintage",
+    "filled",
+    "luminous",
+    "olive"
+   ],
+   "desc": "Vintage glass bottle filled with luminous olive oil resting on rustic wooden desk",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-18",
+   "stock_id": "unsplash:_TtCW8cfp4k",
+   "last_day": 43
+  },
+  {
+   "file": "images/olive-tree-trunk_1.jpg",
+   "tags": [
+    "olive",
+    "tree",
+    "trunk",
+    "sunlight",
+    "sprawling",
+    "gnarled",
+    "basking",
+    "morning"
+   ],
+   "desc": "Ancient sprawling olive tree with gnarled trunk basking in morning golden light",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-18",
+   "stock_id": "unsplash:Gt4FnWPbjfo",
+   "last_day": 43
+  },
+  {
+   "file": "images/lantern-olives-terracotta_1.jpg",
+   "tags": [
+    "lantern",
+    "olives",
+    "terracotta",
+    "glow",
+    "warm",
+    "glowing",
+    "illuminating",
+    "simple"
+   ],
+   "desc": "Warm glowing lantern illuminating a simple terracotta bowl of fresh olives and branch",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-18",
+   "stock_id": "unsplash:3JzuzJ-5Myo",
    "last_day": 43
   }
  ]
