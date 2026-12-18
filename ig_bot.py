@@ -1,5 +1,6 @@
 import os, json, random, subprocess, datetime, base64, time, glob, math, sys, re, io
 import requests
+import common as cm
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhance
 
 # =====================================================================
@@ -233,8 +234,36 @@ def count_for_day(data):
     """Auto-post chalu ho toh sirf asli post hue videos ginti mein aate hain (test run Day nahi khate)."""
     vids = [v for v in data["videos"] if isinstance(v, dict)]
     if CFG.get("post_instagram", True) or CFG.get("post_youtube", False):
-        return sum(1 for v in vids if is_posted(v))
-    return len(vids)
+        return sum(1 for v in vids if is_posted(v) and v.get("counts_for_day", True))
+    return sum(1 for v in vids if v.get("counts_for_day", True))
+
+
+def _record_skip(data, existing, reason, status):
+    """Post nahi kiya gaya (aaj ki ya duplicate) — par record rakho, taaki dashboard/runs theek rahe."""
+    pid = str(existing.get("id") or "")
+    if not pid:
+        return False
+    for v in data.get("videos", []):
+        if isinstance(v, dict) and v.get("posted", {}).get("instagram") == pid:
+            return False
+    caption = str(existing.get("caption") or "")
+    entry = {
+        "date": cm.today_ist(),
+        "day": None,
+        "topic": caption[:160],
+        "title": caption.split("\n")[0][:160],
+        "category": "skip",
+        "status": status,
+        "posted": {"instagram": pid},
+        "permalink": existing.get("permalink", ""),
+        "published_at": existing.get("timestamp", ""),
+        "counts_for_day": False,
+        "note": reason,
+    }
+    data.setdefault("videos", []).append(entry)
+    save_data(data)
+    cm.log_run("reel", "skip", reason)
+    return True
 
 
 # =====================================================================
@@ -392,12 +421,21 @@ def find_recent_duplicate(title, caption, media):
         return None
     def norm(s):
         return re.sub(r"[^a-z0-9\u0900-\u097f]+", " ", str(s or "").lower()).strip()
-    keys = [norm(x) for x in (title, caption) if len(norm(x)) >= 12]
+    keys = []
+    title_n = norm(title)
+    caption_n = norm(caption)
+    if len(title_n) >= 8:
+        keys.append(title_n)
+    if len(caption_n) >= 12:
+        keys.append(caption_n)
     if not keys:
         return None
     for m in media:
         c = norm(m.get("caption"))
-        if any(k in c for k in keys):
+        if not c:
+            continue
+        # purani caption nayi ke andar ho ya nayi purane ke andar — dono tarah check
+        if any(k in c or (len(c) >= 12 and c in k) for k in keys):
             return m
     return None
 
@@ -2292,6 +2330,19 @@ def valid(cand):
 def main():
     data = load_data()
     data["videos"] = [v for v in data["videos"] if isinstance(v, dict)]
+    force = bool(os.environ.get("FORCE"))
+    try:
+        media = list_recent_media(12)
+    except Exception:
+        media = None
+    if media and not force:
+        today = find_reel_today(media)
+        if today:
+            if _record_skip(data, today, "Aaj ki reel pehle se post hai", "skip"):
+                print("Aaj ki reel pehle se post hai — aaj naya reel nahi banaya.")
+            else:
+                print("Aaj ki reel pehle se post hai (record pehle se hai) — naya reel nahi banaya.")
+            return
     try:
         refresh_metrics(data)
         snapshot_followers(data)
@@ -2366,6 +2417,14 @@ def main():
                f"Follow: {CFG['handle']}\n\n" + " ".join(tags))
     with open("caption.txt", "w", encoding="utf-8") as f:
         f.write(caption)
+    # Same title/caption pehle se post hai to dobara post mat karo (duplicate check).
+    dup = find_recent_duplicate(title, caption, media) if media else None
+    if dup and not force:
+        if _record_skip(data, dup, "Ye reel pehle se Instagram par hai (duplicate)", "duplicate"):
+            print("Ye reel pehle se Instagram par hai (duplicate) — aaj post nahi kiya.")
+        else:
+            print("Ye reel pehle se Instagram par hai (duplicate record pehle se hai) — aaj post nahi kiya.")
+        return
     try:
         make_cover(title, day, scenes[0].get("sticker"))
     except Exception as e:
