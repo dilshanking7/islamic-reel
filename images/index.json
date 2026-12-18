@@ -194,7 +194,7 @@
    ],
    "desc": "Intricate Islamic calligraphy scroll or a beautifully bound ancient book on a wooden stand in a quiet setting.",
    "source": "procedural",
-   "uses": 10,
+   "uses": 11,
    "created": "2026-11-11",
    "last_day": 43
   },
@@ -697,9 +697,9 @@
    ],
    "desc": "An old wooden chest partially buried in desert sand, with a corner of an ancient scroll peeking out.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-12",
-   "last_day": 4
+   "last_day": 43
   },
   {
    "file": "images/manuscripts-stack-velvet_1.jpg",
@@ -1341,9 +1341,9 @@
    ],
    "desc": "Grand mosque interior with detailed geometric tilework on walls and arches",
    "source": "procedural",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-16",
-   "last_day": 38
+   "last_day": 43
   },
   {
    "file": "images/symmetry-design-abstract_1.jpg",
@@ -1431,7 +1431,7 @@
    ],
    "desc": "A stormy, dark sky over an empty, rugged landscape, symbolizing overwhelming feelings and worries.",
    "source": "unsplash",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-18",
    "stock_id": "unsplash:AtxeOe04PQ8",
    "last_day": 43
@@ -2543,10 +2543,10 @@
    ],
    "desc": "quiet historic stone street with old wooden doors and evening shadows",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-01",
    "stock_id": "unsplash:Na4ftVxtAF4",
-   "last_day": 33
+   "last_day": 43
   },
   {
    "file": "images/rug-beads-lantern_1.jpg",
@@ -2600,10 +2600,10 @@
    ],
    "desc": "Ancient carved wooden prayer beads lying on an embroidered velvet cloth",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-12-04",
    "stock_id": "unsplash:s3lfVBU-Nxg",
-   "last_day": 40
+   "last_day": 43
   },
   {
    "file": "images/scales-rays-stone_1.jpg",
@@ -2657,7 +2657,7 @@
    ],
    "desc": "Majestic starry night sky shining over quiet desert hills",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-12-04",
    "stock_id": "unsplash:Jztmx9yqjBw",
    "last_day": 43
@@ -2866,7 +2866,7 @@
    ],
    "desc": "Warm glowing lantern illuminating a simple terracotta bowl of fresh olives and branch",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-18",
    "stock_id": "unsplash:3JzuzJ-5Myo",
    "last_day": 43
