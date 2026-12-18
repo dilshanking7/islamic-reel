@@ -2384,7 +2384,7 @@
   }
  ],
  "playbook": {
-  "summary": "43 reels ka data mila. Sabse achha lane abhi: 'mahila scholars aur daanveer' (average score 1665.5, 4 video). Hook ka behtar andaz abhi: 'sawaal' (average score 781.7).",
+  "summary": "Kul 43 reels ka metrics mila hai jismein sabhi reels mein hook type 'sawaal' istemal hua hai (mean views 794.5). Dopahar (12-17 baje) post ki gayi reels ne sabse behtar performance diya hai (mean views 1569.2, median 794.6). Content lanes mein 'sehat aur khana' aur 'mahila scholars aur daanveer' aage chal rahe hain, jabki 'qissa aur sabaq' aur 'ganit aur astronomy' mein views kam rahe hain. Pichle",
   "best_lanes": [
    "mahila scholars aur daanveer",
    "sehat aur khana"
@@ -2392,8 +2392,13 @@
   "avoid_lanes": [
    "arabic ke alfaaz"
   ],
-  "hook_styles": [],
-  "title_style": "",
+  "hook_styles": [
+   "Mizan par sabse bhari kalma kaun sa hai jo roz padha ja sakta hai?",
+   "Sunnat ke mutabiq khana shuru karne ka sabse behtareen tarika kya hai?",
+   "Har mushkil waqt mein sukoon dene wali ahem dua kaunsi hai?",
+   "Tareekh ki wo azeem mahila scholar jinhone pehli badi university banwayi?"
+  ],
+  "title_style": "Adab aur tahzeeb ke daayre mein seedha sawaal jo jankari ya amal se juda ho (jaise: 'Har mushkil waqt mein yeh dua kyun asar karti hai?').",
   "hashtags_top": [
    "#Sabr",
    "#Dua",
@@ -2406,11 +2411,10 @@
   ],
   "hashtags_avoid": [
    "#DeenKiBaat",
-   "#IslamicHistory",
-   "#Akhlaq"
+   "#IslamicHistory"
   ],
   "confidence": "zyada",
-  "updated": "2026-12-10"
+  "updated": "2026-12-18"
  },
  "last_report": "2026-12-06"
 }
