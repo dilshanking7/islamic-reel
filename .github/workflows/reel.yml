@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   make-reel:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, islreel]
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -23,8 +23,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install ffmpeg and fonts
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Check ffmpeg and fonts
+        run: |
+          ffmpeg -version
+          fc-list | grep -qi "DejaVu Sans"
 
       - name: Install Python libraries
         run: pip install -r requirements.txt
