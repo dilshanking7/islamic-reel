@@ -2384,7 +2384,7 @@
   }
  ],
  "playbook": {
-  "summary": "Kul 43 reels ka metrics mila hai jismein sabhi reels mein hook type 'sawaal' istemal hua hai (mean views 794.5). Dopahar (12-17 baje) post ki gayi reels ne sabse behtar performance diya hai (mean views 1569.2, median 794.6). Content lanes mein 'sehat aur khana' aur 'mahila scholars aur daanveer' aage chal rahe hain, jabki 'qissa aur sabaq' aur 'ganit aur astronomy' mein views kam rahe hain. Pichle",
+  "summary": "Kul 43 reels ka data mila hai, jismein pichle 7 dino ka data null hai, isliye limited sample size ke chalte confidence moderate rakha gaya hai. Content lanes mein 'sehat aur khana' (median 1191.0) aur 'sunnat ka tarika' (median 968.0) ne strong stability dikhayi hai, jabki 'mahila scholars' lane mein outlier ke chalte mean high (1667.0) par median 558.5 hai. Timing ke hisab se dopahar 12-17 baje k",
   "best_lanes": [
    "mahila scholars aur daanveer",
    "sehat aur khana"
@@ -2393,12 +2393,12 @@
    "arabic ke alfaaz"
   ],
   "hook_styles": [
-   "Mizan par sabse bhari kalma kaun sa hai jo roz padha ja sakta hai?",
-   "Sunnat ke mutabiq khana shuru karne ka sabse behtareen tarika kya hai?",
-   "Har mushkil waqt mein sukoon dene wali ahem dua kaunsi hai?",
-   "Tareekh ki wo azeem mahila scholar jinhone pehli badi university banwayi?"
+   "Kya aap jaante hain rasoolullah ﷺ ne is aam si ghiza ke bare mein kya farmaya tha?",
+   "Mushkil waqt ke liye wo kaunsi dua hai jo foran sukoon deti hai?",
+   "Mizan par sabse aasan aur bhari amal kaunsa bataya gaya hai?",
+   "Rozana ke is mamooli amal mein sunnat ka sahi tarika kya hai?"
   ],
-  "title_style": "Adab aur tahzeeb ke daayre mein seedha sawaal jo jankari ya amal se juda ho (jaise: 'Har mushkil waqt mein yeh dua kyun asar karti hai?').",
+  "title_style": "Respectful sawaal aur sukoon/fazilat par mabni seedhe titles (jaise: 'Mizan par sabse bhari do kalme kaunse hain?'). Sensationalism ke bina curiosity generate karein.",
   "hashtags_top": [
    "#Sabr",
    "#Dua",
