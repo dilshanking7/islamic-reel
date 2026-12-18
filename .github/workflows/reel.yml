@@ -3,7 +3,12 @@ name: Daily Islamic Reel
 on:
   schedule:
     - cron: "30 13 * * *"    # roz shaam 7:00 baje (India time)
-  workflow_dispatch:          # manual run ke liye
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Sirf generate karo, post/push mat karo"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,6 +31,7 @@ jobs:
       - name: Check ffmpeg and fonts
         run: |
           ffmpeg -version
+          ffprobe -version
           fc-list | grep -qi "DejaVu Sans"
 
       - name: Install Python libraries
@@ -45,6 +51,7 @@ jobs:
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           TTS_VOICE: Arlo
+          NO_POST: ${{ inputs.dry_run && '1' || '' }}
         run: python ig_bot.py
 
       - name: Save reel and files
@@ -61,7 +68,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Save data and image library
-        if: always()
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "reel-bot"
           git config user.email "bot@users.noreply.github.com"
