@@ -2455,13 +2455,19 @@ def main():
                 print("YOUTUBE POST FAIL (video artifact mein save hai, manual daal sakte ho):", e)
 
     ist = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
-    data["videos"].append({"date": str(datetime.date.today()), "day": day, "topic": script["topic"], "title": title,
-                           "category": category, "region": region, "theme": theme, "pattern": style["pattern"],
-                           "hook": script["hook"]["speech"], "source_note": script["source_note"],
-                           "hashtags": tags, "posted_hour_ist": ist.hour,
-                           "notes": notes[:900], "check_issues": issues,
-                           "facts": " ".join(sc["speech"].replace("*", "") for sc in script["scenes"])[:900],
-                           "images": image_names, "posted": posted})
+    permalink, perm_ts = "", ""
+    if posted.get("instagram"):
+        permalink, perm_ts = fetch_permalink(posted["instagram"])
+    entry = {"date": str(datetime.date.today()), "day": day, "topic": script["topic"], "title": title,
+             "category": category, "region": region, "theme": theme, "pattern": style["pattern"],
+             "hook": script["hook"]["speech"], "source_note": script["source_note"],
+             "hashtags": tags, "posted_hour_ist": ist.hour,
+             "notes": notes[:900], "check_issues": issues,
+             "facts": " ".join(sc["speech"].replace("*", "") for sc in script["scenes"])[:900],
+             "images": image_names, "posted": posted, "permalink": permalink}
+    if perm_ts:
+        entry["posted_at"] = perm_ts
+    data["videos"].append(entry)
     save_data(data)
 
 
