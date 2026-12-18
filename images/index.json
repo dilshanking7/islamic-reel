@@ -194,9 +194,9 @@
    ],
    "desc": "Intricate Islamic calligraphy scroll or a beautifully bound ancient book on a wooden stand in a quiet setting.",
    "source": "procedural",
-   "uses": 9,
+   "uses": 10,
    "created": "2026-11-11",
-   "last_day": 42
+   "last_day": 43
   },
   {
    "file": "images/timuridart-tilework-geometricpatterns_1.jpg",
@@ -895,9 +895,9 @@
    ],
    "desc": "A calm, still desert landscape at dawn, with soft light.",
    "source": "procedural",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-13",
-   "last_day": 24
+   "last_day": 43
   },
   {
    "file": "images/minaret-mosque-sky_1.jpg",
@@ -1431,10 +1431,10 @@
    ],
    "desc": "A stormy, dark sky over an empty, rugged landscape, symbolizing overwhelming feelings and worries.",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-18",
    "stock_id": "unsplash:AtxeOe04PQ8",
-   "last_day": 35
+   "last_day": 43
   },
   {
    "file": "images/sea-sunset-calm_1.jpg",
@@ -1564,10 +1564,10 @@
    ],
    "desc": "A soft, warm light emanating from a protective, womb-like abstract shape in a dark space.",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-11-19",
    "stock_id": "unsplash:mKr8NWOiPcc",
-   "last_day": 14
+   "last_day": 43
   },
   {
    "file": "images/hand-sprout-plant_1.jpg",
@@ -2058,10 +2058,10 @@
    ],
    "desc": "A tranquil mosque courtyard with a fountain, symbolizing peace and spiritual connection.",
    "source": "unsplash",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-24",
    "stock_id": "unsplash:K-VoxgZMhYQ",
-   "last_day": 40
+   "last_day": 43
   },
   {
    "file": "images/tasbih-prayer-beads_1.jpg",
@@ -2354,10 +2354,10 @@
    ],
    "desc": "Deep blue starry night sky seen through ornate Islamic geometric stone window",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-30",
    "stock_id": "unsplash:xktaUxeTocM",
-   "last_day": 36
+   "last_day": 43
   },
   {
    "file": "images/mountains-crescent-twilight_1.jpg",
@@ -2657,10 +2657,10 @@
    ],
    "desc": "Majestic starry night sky shining over quiet desert hills",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-04",
    "stock_id": "unsplash:Jztmx9yqjBw",
-   "last_day": 38
+   "last_day": 43
   },
   {
    "file": "images/lake-ripples-twilight_1.jpg",
@@ -2869,6 +2869,25 @@
    "uses": 1,
    "created": "2026-12-18",
    "stock_id": "unsplash:3JzuzJ-5Myo",
+   "last_day": 43
+  },
+  {
+   "file": "images/lantern-light-wood_1.jpg",
+   "tags": [
+    "lantern",
+    "light",
+    "wood",
+    "carving",
+    "antique",
+    "open",
+    "brass",
+    "glowing"
+   ],
+   "desc": "an antique open brass lantern glowing warmly on carved dark wood",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-18",
+   "stock_id": "unsplash:NP1S8vDnXfs",
    "last_day": 43
   }
  ]
