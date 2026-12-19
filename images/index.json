@@ -895,9 +895,9 @@
    ],
    "desc": "A calm, still desert landscape at dawn, with soft light.",
    "source": "procedural",
-   "uses": 6,
+   "uses": 7,
    "created": "2026-11-13",
-   "last_day": 43
+   "last_day": 44
   },
   {
    "file": "images/minaret-mosque-sky_1.jpg",
@@ -2354,10 +2354,10 @@
    ],
    "desc": "Deep blue starry night sky seen through ornate Islamic geometric stone window",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-30",
    "stock_id": "unsplash:xktaUxeTocM",
-   "last_day": 43
+   "last_day": 44
   },
   {
    "file": "images/mountains-crescent-twilight_1.jpg",
@@ -2373,10 +2373,10 @@
    ],
    "desc": "Serene mountain peak under golden twilight sky with glowing crescent moon",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-30",
    "stock_id": "unsplash:lWD4vPaAAH0",
-   "last_day": 0
+   "last_day": 44
   },
   {
    "file": "images/microphone-studio-desk_1.jpg",
@@ -2449,10 +2449,10 @@
    ],
    "desc": "historic stone library courtyard with traditional arches in warm morning light",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-01",
    "stock_id": "unsplash:JunZiFy0ER0",
-   "last_day": 38
+   "last_day": 44
   },
   {
    "file": "images/cairo-minarets-sunrise_1.jpg",
@@ -2524,10 +2524,10 @@
    ],
    "desc": "antique clay water jars and sacks of grain in traditional courtyard",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-12-01",
    "stock_id": "unsplash:pcW5bR7gSJ4",
-   "last_day": 42
+   "last_day": 44
   },
   {
    "file": "images/street-stone-doors_1.jpg",
@@ -2600,10 +2600,10 @@
    ],
    "desc": "Ancient carved wooden prayer beads lying on an embroidered velvet cloth",
    "source": "unsplash",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-12-04",
    "stock_id": "unsplash:s3lfVBU-Nxg",
-   "last_day": 43
+   "last_day": 44
   },
   {
    "file": "images/scales-rays-stone_1.jpg",
@@ -2866,10 +2866,10 @@
    ],
    "desc": "Warm glowing lantern illuminating a simple terracotta bowl of fresh olives and branch",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-18",
    "stock_id": "unsplash:3JzuzJ-5Myo",
-   "last_day": 43
+   "last_day": 44
   },
   {
    "file": "images/lantern-light-wood_1.jpg",
@@ -2889,6 +2889,25 @@
    "created": "2026-12-18",
    "stock_id": "unsplash:NP1S8vDnXfs",
    "last_day": 43
+  },
+  {
+   "file": "images/rain-window-glow_1.jpg",
+   "tags": [
+    "rain",
+    "window",
+    "glow",
+    "glass",
+    "raindrops",
+    "gently",
+    "falling",
+    "against"
+   ],
+   "desc": "raindrops gently falling against vintage glass window pane with warm indoor glow",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-19",
+   "stock_id": "unsplash:tT_SrSMhhgE",
+   "last_day": 44
   }
  ]
 }
