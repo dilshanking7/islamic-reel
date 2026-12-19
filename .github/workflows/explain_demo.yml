@@ -25,6 +25,12 @@ jobs:
           GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
           GEMINI_API_KEY2: "${{ secrets.GEMINI_API_KEY2 }}"
         run: python motion-engine/scripts/build_explain_audio.py
+      - name: Upload explain timeline
+        uses: actions/upload-artifact@v4
+        with:
+          name: explain-timeline-demo
+          path: motion-engine/src/data/timeline.explain.generated.json
+          retention-days: 3
       - name: Install Remotion
         run: |
           cd motion-engine
