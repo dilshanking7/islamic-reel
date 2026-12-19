@@ -24,11 +24,7 @@ jobs:
         env:
           GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
           GEMINI_API_KEY2: "${{ secrets.GEMINI_API_KEY2 }}"
-        run: |
-          python motion-engine/scripts/build_audio.py \
-            --config explain.json \
-            --timeline src/data/timeline.explain.generated.json \
-            --prefix explain
+        run: python motion-engine/scripts/build_explain_audio.py
       - name: Install Remotion
         run: |
           cd motion-engine
