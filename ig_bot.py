@@ -550,7 +550,7 @@ def coach_hint():
         parts.append("Improve karna hai: " + "; ".join(str(x)[:130] for x in imp[:3]))
     nxt = d.get("next_topics") or []
     if nxt:
-        parts.append("AI Coach ke next topic ideas (inme se koi lo): " + "; ".join(str(x)[:110] for x in nxt[:5]))
+        parts.append("AI Coach ke next topic ideas (inme se koi lo): " + "; ".join(str(x)[:110] for x in nxt[:8]))
     hooks = d.get("hook_ideas") or []
     if hooks:
         parts.append("Hook ke andaz: " + "; ".join(str(x)[:100] for x in hooks[:3]))
@@ -649,13 +649,22 @@ Sirf JSON: {{"notes": "Hinglish mein 3-4 line: kya chal raha hai, agle videos me
         print("Learning update fail:", str(e)[:100])
 
 
-def make_script(category, recent, region, hint, recent_lanes=""):
+def make_script(category, recent, region, hint, recent_lanes="", custom_topic=""):
+    custom_block = ""
+    if custom_topic:
+        custom_block = ("Is baar ka topic FIXED hai — isi topic par reel banao, apna topic mat badlo: "
+                        + str(custom_topic) + "\n"
+                        + "Series: Dua Ki Fajilat — har reel ek naya topic; pehla reel dua ki fajilat par. "
+                          "Dua ke faida, Nabi (SAW) ki seerat, rozmarra duas, psychology aur real-life examples shamil karo; "
+                          "jahan topic se mel khe tuhadith/dua ka zikr karo, warna zaroor nahi. "
+                          "Sach/benefit ke liye source ho to source_note mein likho; koi guaranteed material result nahi.\n")
     prompt = f"""Tum ek Hinglish (Roman script) Islamic Instagram Reels creator ho. Audience: Hindi/Urdu bolne wale log.
 Is baar ka lane (sirf ishara hai, apna topic KHUD chuno, bilkul naya aur specific): {category}
 Jagah ka ishara (sirf agar topic se mel khaye, warna ignore): {region}
 Pichle topics (inhe ya inse milte-julte topic repeat mat karna): {recent}
 Pichle videos ke lane: {recent_lanes}. Is baar bilkul alag qism ka topic lo (har baar jagah/qila/itihaas mat chuno).
 {hint}
+{custom_block}
 
 Ek reel ka content likho. Chaar hisse:
 (A) hook: sabse pehli line (5-9 shabd). Chhoti, tez, scroll rokne wali — ek hi saans mein poori baat mat kholna. Sirf ek raaz/sawal chhodo, jawab aakhir tak chhupa rakho, taaki log poora sunne ke liye rukein.
@@ -2331,6 +2340,7 @@ def main():
     data = load_data()
     data["videos"] = [v for v in data["videos"] if isinstance(v, dict)]
     force = bool(os.environ.get("FORCE"))
+    custom_topic = os.environ.get("CUSTOM_TOPIC", "").strip()
     try:
         media = list_recent_media(12)
     except Exception:
@@ -2366,7 +2376,7 @@ def main():
     script, issues = None, []
     for _ in range(6):
         try:
-            cand = make_script(category, recent, region, hint, recent_lanes)
+            cand = make_script(category, recent, region, hint, recent_lanes, custom_topic)
             if not valid(cand):
                 continue
             ok, complete, found = True, True, []
