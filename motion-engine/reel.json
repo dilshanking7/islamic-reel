@@ -1,0 +1,188 @@
+{
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "sabr",
+      "chapter": 1,
+      "title": "Sabr Ki Taqat",
+      "theme": {
+        "bg": "#0B0F19",
+        "fg": "#F4F6FA",
+        "muted": "#9BA6B8",
+        "accent": "#5B8CFF",
+        "accent2": "#FFD166",
+        "card": "rgba(255,255,255,0.06)"
+      },
+      "ui": {
+        "type": "geometric",
+        "title": "SABR",
+        "subtitle": "Mushkil ke beech ki qeemat"
+      },
+      "phrases": [
+        {
+          "text": "Jab andar ka kuch bhaari ho jaaye, to sabr kya kehta hai?",
+          "keywords": ["sabr"]
+        }
+      ]
+    },
+    {
+      "id": "quran",
+      "chapter": 2,
+      "title": "Quran Ka Paigham",
+      "theme": {
+        "bg": "#F4F6FA",
+        "fg": "#111827",
+        "muted": "#5B6474",
+        "accent": "#1D4ED8",
+        "accent2": "#0F766E",
+        "card": "rgba(17,24,39,0.045)"
+      },
+      "ui": {
+        "type": "reference",
+        "title": "QURAN",
+        "subtitle": "Sabr Ki Paham",
+        "lines": ["Surah Al-Asr", "Sabr", "Sabr"]
+      },
+      "phrases": [
+        {
+          "text": "Quran mein sabr ki paham hai,",
+          "keywords": ["Quran", "sabr"]
+        },
+        {
+          "text": "jo dil dheema rakhta hai, wo jeet jaata hai.",
+          "keywords": ["dheema"]
+        }
+      ]
+    },
+    {
+      "id": "hadith",
+      "chapter": 3,
+      "title": "Hadith Reference",
+      "theme": {
+        "bg": "#062E2A",
+        "fg": "#F2FBF7",
+        "muted": "#9CC8BE",
+        "accent": "#34D399",
+        "accent2": "#FCD34D",
+        "card": "rgba(255,255,255,0.06)"
+      },
+      "ui": {
+        "type": "reference",
+        "title": "HADITH",
+        "subtitle": "Sabr Ki Qeemat",
+        "lines": ["Sahih Al-Bukhari", "Sabr", "Iman"]
+      },
+      "phrases": [
+        {
+          "text": "Hadith mein bhi sabr ki qeemat ki gayi hai,",
+          "keywords": ["Hadith", "sabr"]
+        },
+        {
+          "text": "jo sahaara ke saath chalta hai, wo kamzor nahi hota.",
+          "keywords": ["sahaara", "kamzor"]
+        }
+      ]
+    },
+    {
+      "id": "dua",
+      "chapter": 4,
+      "title": "Dua Ki Fajilat",
+      "theme": {
+        "bg": "#F6EBDD",
+        "fg": "#2B1E16",
+        "muted": "#7A6658",
+        "accent": "#B45309",
+        "accent2": "#0F766E",
+        "card": "rgba(43,30,22,0.05)"
+      },
+      "ui": {
+        "type": "counter",
+        "title": "DUA",
+        "subtitle": "Har saans mein",
+        "from": 0,
+        "to": 1,
+        "suffix": ""
+      },
+      "phrases": [
+        {
+          "text": "Jab dil thak jaaye, ek chhoti dua aur ek saans mein wapas aana hi sabr ka shuru hota hai.",
+          "keywords": ["dua", "saans"]
+        }
+      ]
+    },
+    {
+      "id": "tawakkul",
+      "chapter": 5,
+      "title": "Tawakkul",
+      "theme": {
+        "bg": "#0B0F19",
+        "fg": "#F4F6FA",
+        "muted": "#9BA6B8",
+        "accent": "#5B8CFF",
+        "accent2": "#FFD166",
+        "card": "rgba(255,255,255,0.06)"
+      },
+      "ui": {
+        "type": "checklist",
+        "title": "TAWAKKUL",
+        "items": ["Mehnat", "Bharosa", "Sabr"]
+      },
+      "phrases": [
+        {
+          "text": "Sabr ke saath tawakkul; jo tumhara kamna hai, uske liye mehnat aur Allah par bharosa.",
+          "keywords": ["tawakkul", "mehnat", "bharosa"]
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "chapter": 6,
+      "title": "Aaj Ka Qadam",
+      "theme": {
+        "bg": "#F4F6FA",
+        "fg": "#111827",
+        "muted": "#5B6474",
+        "accent": "#1D4ED8",
+        "accent2": "#0F766E",
+        "card": "rgba(17,24,39,0.045)"
+      },
+      "ui": {
+        "type": "steps",
+        "title": "Aaj KA QADAM",
+        "steps": ["Samaajh", "Sabr", "Chhota qadam"]
+      },
+      "phrases": [
+        {
+          "text": "Aaj ka ek chhota qadam — kal ke liye thoda sa aada bana deta hai.",
+          "keywords": ["qadam", "aaj"]
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "chapter": 7,
+      "title": "Daily Reminders",
+      "theme": {
+        "bg": "#F6EBDD",
+        "fg": "#2B1E16",
+        "muted": "#7A6658",
+        "accent": "#B45309",
+        "accent2": "#0F766E",
+        "card": "rgba(43,30,22,0.05)"
+      },
+      "ui": {
+        "type": "cta",
+        "title": "FOLLOW",
+        "subtitle": "Daily Islamic reminders"
+      },
+      "phrases": [
+        {
+          "text": "Daily Islamic reminders ke liye follow karein.",
+          "keywords": ["follow"]
+        }
+      ]
+    }
+  ]
+}

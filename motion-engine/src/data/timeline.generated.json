@@ -1,0 +1,32 @@
+{
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 1800,
+  "duration": 30,
+  "scenes": [
+    {
+      "id": "sabr",
+      "chapter": 1,
+      "title": "Sabr Ki Taqat",
+      "theme": {
+        "bg": "#0B0F19",
+        "fg": "#F4F6FA",
+        "muted": "#9BA6B8",
+        "accent": "#5B8CFF",
+        "accent2": "#FFD166",
+        "card": "rgba(255,255,255,0.06)"
+      },
+      "ui": {
+        "type": "geometric",
+        "title": "SABR",
+        "subtitle": "Mushkil ke beech ki qeemat"
+      },
+      "start": 0,
+      "end": 30,
+      "startFrame": 0,
+      "endFrame": 1800,
+      "phrases": []
+    }
+  ]
+}
