@@ -1,0 +1,26 @@
+name: Explain Debug
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python libraries
+        run: pip install -r requirements.txt
+      - name: Build explain timeline
+        env:
+          GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
+          GEMINI_API_KEY2: "${{ secrets.GEMINI_API_KEY2 }}"
+        run: python motion-engine/scripts/build_explain_audio.py
+      - name: Upload timeline
+        uses: actions/upload-artifact@v4
+        with:
+          name: explain-timeline
+          path: motion-engine/src/data/timeline.explain.generated.json
+          retention-days: 3
