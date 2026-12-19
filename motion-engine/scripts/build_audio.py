@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,17 +28,23 @@ def duration(path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", default="reel.json")
+    parser.add_argument("--timeline", default="src/data/timeline.generated.json")
+    parser.add_argument("--prefix", default="phrase")
+    args = parser.parse_args()
+
     AUDIO.mkdir(parents=True, exist_ok=True)
-    DATA.mkdir(parents=True, exist_ok=True)
-    data = json.loads((ENGINE / "reel.json").read_text(encoding="utf-8"))
+    (ENGINE / args.timeline).parent.mkdir(parents=True, exist_ok=True)
+    data = json.loads((ENGINE / args.config).read_text(encoding="utf-8"))
     scenes = []
     t = 0.0
     for si, sc in enumerate(data["scenes"]):
         scene_start = t
         phrases = []
         for pi, ph in enumerate(sc["phrases"]):
-            raw = AUDIO / f"phrase_{si:02d}_{pi:02d}_raw.wav"
-            out = AUDIO / f"phrase_{si:02d}_{pi:02d}.wav"
+            raw = AUDIO / f"{args.prefix}_{si:02d}_{pi:02d}_raw.wav"
+            out = AUDIO / f"{args.prefix}_{si:02d}_{pi:02d}.wav"
             if not bot.tts_gemini(ph["text"], str(raw)):
                 raise SystemExit(f"TTS fail: {ph['text'][:80]}")
             run([
@@ -49,7 +56,7 @@ def main():
                 "index": pi,
                 "text": ph["text"],
                 "keywords": ph.get("keywords", []),
-                "file": f"audio/phrase_{si:02d}_{pi:02d}.wav",
+                "file": f"audio/{args.prefix}_{si:02d}_{pi:02d}.wav",
                 "start": round(t, 4),
                 "end": round(t + d, 4),
                 "startFrame": round(t * FPS),
@@ -76,7 +83,7 @@ def main():
         "duration": round(t, 4),
         "scenes": scenes,
     }
-    (DATA / "timeline.generated.json").write_text(
+    (ENGINE / args.timeline).write_text(
         json.dumps(timeline, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(f"Voiceover ready: {len(scenes)} scenes, {sum(len(s['phrases']) for s in scenes)} phrases, {t:.1f}s")

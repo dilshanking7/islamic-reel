@@ -1,0 +1,213 @@
+{
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "durationFrames": 4800,
+  "duration": 80.0,
+  "scenes": [
+    {
+      "id": "toolkit",
+      "chapter": 1,
+      "title": "Naya Toolkit",
+      "theme": {
+        "bg": "#0B0F19",
+        "fg": "#F4F6FA",
+        "muted": "#9BA6B8",
+        "accent": "#5B8CFF",
+        "accent2": "#FFD166",
+        "card": "rgba(255,255,255,0.06)"
+      },
+      "ui": {
+        "type": "toolkit",
+        "items": [
+          "Agents",
+          "Skills",
+          "Commands",
+          "Hooks"
+        ]
+      },
+      "startFrame": 0,
+      "endFrame": 600,
+      "duration": 10.0,
+      "phrases": []
+    },
+    {
+      "id": "stars",
+      "chapter": 2,
+      "title": "GitHub Stars",
+      "theme": {
+        "bg": "#F4F6FA",
+        "fg": "#111827",
+        "muted": "#5B6474",
+        "accent": "#1D4ED8",
+        "accent2": "#0F766E",
+        "card": "rgba(17,24,39,0.045)"
+      },
+      "ui": {
+        "type": "stars",
+        "value": "323,637",
+        "label": "GitHub stars",
+        "caption": "Open-source community"
+      },
+      "startFrame": 600,
+      "endFrame": 1200,
+      "duration": 10.0,
+      "phrases": []
+    },
+    {
+      "id": "inside",
+      "chapter": 3,
+      "title": "Andar Kya Milta Hai",
+      "theme": {
+        "bg": "#EAF2FF",
+        "fg": "#111827",
+        "muted": "#5B6474",
+        "accent": "#2563EB",
+        "accent2": "#0F766E",
+        "card": "rgba(17,24,39,0.045)"
+      },
+      "ui": {
+        "type": "inside",
+        "items": [
+          [
+            "60+",
+            "AI Agents"
+          ],
+          [
+            "137+",
+            "Skills"
+          ],
+          [
+            "40+",
+            "Commands & Hooks"
+          ]
+        ]
+      },
+      "startFrame": 1200,
+      "endFrame": 1800,
+      "duration": 10.0,
+      "phrases": []
+    },
+    {
+      "id": "team",
+      "chapter": 4,
+      "title": "Poori AI Team",
+      "theme": {
+        "bg": "#0B0F19",
+        "fg": "#F4F6FA",
+        "muted": "#9BA6B8",
+        "accent": "#5B8CFF",
+        "accent2": "#FFD166",
+        "card": "rgba(255,255,255,0.06)"
+      },
+      "ui": {
+        "type": "team",
+        "members": [
+          "Planner",
+          "Builder",
+          "Reviewer"
+        ],
+        "caption": "Ek poori AI development team"
+      },
+      "startFrame": 1800,
+      "endFrame": 2400,
+      "duration": 10.0,
+      "phrases": []
+    },
+    {
+      "id": "creator",
+      "chapter": 5,
+      "title": "Banane Wala Kaun?",
+      "theme": {
+        "bg": "#F4F6FA",
+        "fg": "#111827",
+        "muted": "#5B6474",
+        "accent": "#1D4ED8",
+        "accent2": "#D97706",
+        "card": "rgba(17,24,39,0.045)"
+      },
+      "ui": {
+        "type": "creator",
+        "badge": "ANTHROPIC HACKATHON WINNER",
+        "caption": "Ek random developer nahi"
+      },
+      "startFrame": 2400,
+      "endFrame": 3000,
+      "duration": 10.0,
+      "phrases": []
+    },
+    {
+      "id": "terminal",
+      "chapter": 6,
+      "title": "Free + Ek Command",
+      "theme": {
+        "bg": "#0B0F19",
+        "fg": "#F4F6FA",
+        "muted": "#9BA6B8",
+        "accent": "#5B8CFF",
+        "accent2": "#34D399",
+        "card": "rgba(255,255,255,0.06)"
+      },
+      "ui": {
+        "type": "terminal",
+        "command": "npx ecc-universal install --guid",
+        "caption": "sirf ek command se"
+      },
+      "startFrame": 3000,
+      "endFrame": 3600,
+      "duration": 10.0,
+      "phrases": []
+    },
+    {
+      "id": "tools",
+      "chapter": 7,
+      "title": "Har Tool Mein Chalta",
+      "theme": {
+        "bg": "#F4F6FA",
+        "fg": "#111827",
+        "muted": "#5B6474",
+        "accent": "#1D4ED8",
+        "accent2": "#0F766E",
+        "card": "rgba(17,24,39,0.045)"
+      },
+      "ui": {
+        "type": "tools",
+        "tools": [
+          "Claude Code",
+          "Codex",
+          "Cursor",
+          "OpenCode",
+          "Kimi Code",
+          "GitHub"
+        ],
+        "caption": "ECC operating layer"
+      },
+      "startFrame": 3600,
+      "endFrame": 4200,
+      "duration": 10.0,
+      "phrases": []
+    },
+    {
+      "id": "cta",
+      "chapter": 8,
+      "title": "Link Chahiye?",
+      "theme": {
+        "bg": "#0B0F19",
+        "fg": "#F4F6FA",
+        "muted": "#9BA6B8",
+        "accent": "#5B8CFF",
+        "accent2": "#FFD166",
+        "card": "rgba(255,255,255,0.06)"
+      },
+      "ui": {
+        "type": "cta",
+        "placeholder": "Add a comment...",
+        "caption": "comment karo"
+      },
+      "startFrame": 4200,
+      "endFrame": 4800,
+      "duration": 10.0,
+      "phrases": []
+    }
+  ]
+}

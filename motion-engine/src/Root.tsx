@@ -1,7 +1,9 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { MotionReel } from './MotionReel';
+import { ExplainReel } from './ExplainReel';
 import timeline from './data/timeline.generated.json';
+import timelineExplain from './data/timeline.explain.generated.json';
 
 export const Root: React.FC = () => (
   <>
@@ -12,6 +14,14 @@ export const Root: React.FC = () => (
       fps={timeline.fps}
       width={timeline.width}
       height={timeline.height}
+    />
+    <Composition
+      id="ExplainReel"
+      component={ExplainReel}
+      durationInFrames={timelineExplain.durationFrames}
+      fps={timelineExplain.fps}
+      width={timelineExplain.width}
+      height={timelineExplain.height}
     />
   </>
 );

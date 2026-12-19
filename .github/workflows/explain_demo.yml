@@ -1,0 +1,45 @@
+name: Explain Reel Demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Python libraries
+        run: pip install -r requirements.txt
+      - name: Build voiceover (Gemini TTS only)
+        env:
+          GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
+          GEMINI_API_KEY2: "${{ secrets.GEMINI_API_KEY2 }}"
+        run: |
+          python motion-engine/scripts/build_audio.py \
+            --config explain.json \
+            --timeline src/data/timeline.explain.generated.json \
+            --prefix explain
+      - name: Install Remotion
+        run: |
+          cd motion-engine
+          npm install
+      - name: Render 60fps explainer
+        run: |
+          cd motion-engine
+          npx remotion render ExplainReel out/explain_demo.mp4 --codec=h264 --pixel-format=yuv420p --audio-audio-codec=aac --concurrency=2
+      - name: Upload demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: explain-demo
+          path: motion-engine/out/explain_demo.mp4
+          retention-days: 7
