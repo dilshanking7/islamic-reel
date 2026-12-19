@@ -45,7 +45,8 @@ DEFAULT_CFG = {
     "intro_text": "Main hoon {name}, ye hai {series}.",
     "day_text": "Aaj Day {day}.",
     "lead_text": "Chaliye shuru karte hain.",
-    "cta_text": "Aisi aur videos ke liye page ko follow karein, comment mein apni baat zaroor likhein aur ye reel kisi ko bhi share kar dein.",
+    "cta_text": "Daily Islamic reminders ke liye follow karein",
+    "cta_text_backup": "Aisi aur videos ke liye page ko follow karein, comment mein apni baat zaroor likhein aur ye reel kisi ko bhi share kar dein.",
     "ambient_fallback": False,         # True = asli music na ho tab banawati music (iski wajah se hiss aa sakti hai)
     "thumb_offset_ms": 1500,           # Reel ka cover is millisecond wale frame se banega
     "tts_style_prefix": "",            # khaali rakho (normal awaaz). Likhne par TTS us andaz mein bolega
@@ -101,12 +102,14 @@ THEMES = {
     "emerald": dict(canvas=(4, 13, 11), glow=(8, 72, 56), panel=(9, 62, 49), petal=(255, 205, 215), spark=(255, 226, 150)),
     "maroon": dict(canvas=(11, 6, 8), glow=(70, 8, 10), panel=(92, 8, 8), petal=(255, 190, 190), spark=(255, 220, 150)),
     "midnight": dict(canvas=(5, 6, 14), glow=(16, 34, 92), panel=(14, 30, 72), petal=(200, 220, 255), spark=(255, 230, 160)),
+    "charcoal": dict(canvas=(12, 12, 14), glow=(48, 48, 54), panel=(58, 58, 64), petal=(230, 225, 210), spark=(255, 220, 150)),
     "brown": dict(canvas=(14, 9, 6), glow=(84, 52, 28), panel=(92, 58, 34), petal=(255, 215, 170), spark=(255, 225, 150)),
     "plum": dict(canvas=(12, 5, 14), glow=(76, 22, 84), panel=(70, 20, 70), petal=(255, 200, 235), spark=(255, 225, 160)),
     "teal": dict(canvas=(3, 12, 16), glow=(8, 70, 84), panel=(10, 62, 74), petal=(200, 245, 235), spark=(255, 230, 160)),
     "sand": dict(canvas=(18, 13, 8), glow=(120, 88, 40), panel=(122, 90, 48), petal=(255, 235, 200), spark=(255, 240, 190)),
 }
 THEME = THEMES["emerald"]
+THEME_CYCLE = ["maroon", "emerald", "midnight", "charcoal"]
 PATTERNS = ["stars", "diamonds", "dots", "waves"]
 
 
@@ -120,7 +123,7 @@ def pick_theme(data):
     if want in THEMES:
         return want
     recent = [v.get("theme") for v in data["videos"][-2:]]
-    opts = [t for t in THEMES if t not in recent] or list(THEMES)
+    opts = [t for t in THEME_CYCLE if t not in recent] or THEME_CYCLE
     return random.choice(opts)
 
 
@@ -689,7 +692,7 @@ Rules:
 - Saal, naam, jagah sahi ho. Exact figure pata na ho toh "lagbhag".
 - speech: bolne wale andaz mein, simple Roman Hinglish, chhote vakya. Har scene mein 1 poora vakya (8-14 shabd). Koi emoji ya bracket nahi.
   Har scene mein 1-2 sabse khaas shabdon ko *star* se gher do (sirf screen par bade dikhane ke liye).
-- Script mein CTA mat likhna — follow, comment aur share ka CTA alag se judta hai. Salam/intro bhi alag se judta hai.
+- Script mein CTA mat likhna — follow, comment aur share ka CTA alag se judta hai. Hook ke turant baad story shuru karo; salam/intro/Day/lead mat banao.
 - emotion_en: har scene ka bhaav English mein (sirf record ke liye). mood: EK chuno: explain, serious, wow, happy, book, neutral.
 - pause_after: 0.1 se 0.3 second.
 - image_query: us scene ko dikhane wali tasveer ka English description (8-15 shabd). SIRF bejaan cheezein: imarat, kitaab, manuscript, instrument, naksha, registan, bagh, aasman, tiles, noor/roshni, dastarkhwan, shehar ka drishya.
@@ -1458,6 +1461,19 @@ def prep_scene_image(src, out):
     return out
 
 
+def prep_full_bleed(src, out):
+    """Scene ko 1080x1920 cover me crop — poore center container ke full-bleed background ke liye."""
+    im = Image.open(src).convert("RGB")
+    tw, th = 1080, 1920
+    sc = max(tw / im.width, th / im.height)
+    im = im.resize((int(im.width * sc) + 1, int(im.height * sc) + 1), Image.LANCZOS)
+    l, t = (im.width - tw) // 2, (im.height - th) // 2
+    im = im.crop((l, t, l + tw, t + th))
+    im = ImageEnhance.Contrast(im).enhance(1.04)
+    im.save(out)
+    return out
+
+
 def make_card_assets():
     m = Image.new("L", (CARD_W, CARD_H), 0)
     ImageDraw.Draw(m).rounded_rectangle((0, 0, CARD_W - 1, CARD_H - 1), radius=22, fill=255)
@@ -1577,6 +1593,15 @@ def make_background(day, pattern="stars", glow_y=0, path="bg.png", frame_path="f
     star(d, W / 2, 1545, 10, GOLD)
     img.save(path)
 
+    # dark gradient overlay — text/caption readability ke liye, poore frame pe
+    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grad)
+    for y in range(H):
+        t = y / max(1, H - 1)
+        a = int(30 + 175 * (t ** 1.5))
+        gd.line((0, y, W, y), fill=(0, 0, 0, a))
+    grad.save("grad.png")
+
     # frame (sunehri patli line) alag layer, taaki image ke upar bhi dikhe
     fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     fd = ImageDraw.Draw(fr)
@@ -1595,27 +1620,27 @@ FONT_SERIF = os.environ.get("CAPTION_FONT", "DejaVu Serif")
 LIGHT = "&H00F2F2F2&"
 UNSPOKEN = "&H78F2F2F2&"     # abhi na bole gaye shabd: halke/aadhe-saaf
 CREAM = "&H00A0CDE1&"
-GOLD_ASS = "&H0037AFD4&"
+GOLD_ASS = "&H0000D7FF&"
 
 TEMPLATES = {
     None: {   # card nahi (opening / CTA): poora panel
-        "center":   dict(an=5, x=540, y=700, size=74, ml=110, mr=110),
+        "center":   dict(an=5, x=540, y=700, size=88, ml=110, mr=110),
         "topleft":  dict(an=7, x=96, y=585, size=64, ml=96, mr=330),
         "botleft":  dict(an=1, x=96, y=1075, size=56, ml=96, mr=420),
         "topright": dict(an=9, x=984, y=585, size=60, ml=330, mr=96),
-        "big":      dict(an=5, x=540, y=770, size=100, ml=100, mr=100),
+        "big":      dict(an=5, x=540, y=770, size=112, ml=100, mr=100),
     },
     "A": {    # card upar-beech, text neeche
-        "center": dict(an=8, x=434, y=805, size=66, ml=88, mr=300),
+        "center": dict(an=8, x=434, y=805, size=84, ml=88, mr=300),
         "left":   dict(an=7, x=88, y=805, size=60, ml=88, mr=300),
         "right":  dict(an=9, x=780, y=805, size=58, ml=88, mr=300),
-        "big":    dict(an=8, x=434, y=820, size=84, ml=88, mr=300),
+        "big":    dict(an=8, x=434, y=820, size=104, ml=88, mr=300),
     },
     "B": {    # card neeche-baayen, text upar
-        "center": dict(an=5, x=540, y=700, size=72, ml=100, mr=100),
+        "center": dict(an=5, x=540, y=700, size=88, ml=100, mr=100),
         "left":   dict(an=7, x=96, y=585, size=64, ml=96, mr=120),
         "right":  dict(an=9, x=984, y=585, size=62, ml=120, mr=96),
-        "big":    dict(an=5, x=540, y=715, size=96, ml=100, mr=100),
+        "big":    dict(an=5, x=540, y=715, size=112, ml=100, mr=100),
     },
 }
 _last_tpl = {}
@@ -1693,7 +1718,7 @@ def make_scene_ass(speech, speech_dur, total_dur, path, layout=None, lead=0.1):
         for w, em in pg:
             cs = max(5, int(round(pdur * (len(w) + 1) / pchars * 100)))
             fs = int(size * 1.35) if em else size
-            col = GOLD_ASS if em else LIGHT
+            col = GOLD_ASS
             txt += "{\\k%d\\fs%d\\1c%s}%s " % (cs, fs, col, w.upper())
         x, y, an = tpl["x"], tpl["y"], tpl["an"]
         anim = random.choice(["pop", "slide", "fade"])
@@ -1832,29 +1857,33 @@ def build_scene(i, sc, dur, speech_dur, lead):
     def loop_in(path):
         return ["-loop", "1", "-framerate", "30", "-t", f"{dur:.3f}", "-i", path]
 
-    cmd = ["ffmpeg", "-y", "-loglevel", "error"] + loop_in("bg.png")
-    n, cur, fc = 1, "0:v", ""
-    img_file, layout = None, None
-    if sc.get("image") and os.path.exists(sc["image"]) and sc.get("layout") in CARD_POS:
+    full_file, layout = None, None
+    if sc.get("image") and os.path.exists(sc["image"]):
         try:
-            img_file = prep_scene_image(sc["image"], f"simg{i}.png")
-            layout = sc["layout"]
+            full_file = prep_full_bleed(sc["image"], f"fbig{i}.png")
+            layout = sc.get("layout")
         except Exception as e:
             print("Scene image prep fail:", str(e)[:100])
     make_scene_ass(sc["speech"], speech_dur, dur, f"s{i}.ass", layout, lead)
-    if img_file:
-        cx, cy = CARD_POS[layout]
-        i_img, i_mask, i_cf = n, n + 1, n + 2
-        cmd += loop_in(img_file) + loop_in("card_mask.png") + loop_in(f"card_frame_{layout}.png")
-        n += 3
-        kbx = f"80*t/{dur:.2f}" if i % 2 == 0 else f"80-80*t/{dur:.2f}"
-        kby = f"45*t/{dur:.2f}" if (i // 2) % 2 == 0 else f"45-45*t/{dur:.2f}"
-        fc += (f"[{i_img}:v]crop={CARD_W}:{CARD_H}:x='{kbx}':y='{kby}',format=rgba[kb];"
-               f"[{i_mask}:v]format=gray[mk];"
-               f"[kb][mk]alphamerge,fade=t=in:st=0:d=0.3:alpha=1[kbm];"
-               f"[{cur}][kbm]overlay={cx}:{cy}:format=auto[o1];"
-               f"[o1][{i_cf}:v]overlay=0:0:format=auto[o1b];")
-        cur = "o1b"
+    if full_file:
+        # poore frame me full-bleed slow zoom — koi chhota card/PiP nahi
+        cmd = ["ffmpeg", "-y", "-loglevel", "error"] + loop_in(full_file)
+        n, cur, fc = 1, "0:v", ""
+        fc += (f"[0:v]scale=1200:2133:force_original_aspect_ratio=increase,crop=1080:1920,"
+               f"zoompan=z='1+0.0006*on':x='(iw-iw/2)/2':y='(ih-ih/2)/2':s=1080x1920:fps=30[bg];")
+        cur = "[bg]"
+    else:
+        # bina image ke bhi slow-zoom background
+        cmd = ["ffmpeg", "-y", "-loglevel", "error"] + loop_in("bg.png")
+        n, cur, fc = 1, "0:v", ""
+        fc += ("[0:v]scale=1080:1920,zoompan=z='1+0.0005*on':"
+               "x='(iw-iw/2)/2':y='(ih-ih/2)/2':s=1080x1920:fps=30[bg];")
+        cur = "[bg]"
+    i_grad = n
+    cmd += loop_in("grad.png")
+    n += 1
+    fc += f"[{cur}][{i_grad}:v]overlay=0:0:format=auto[o1];"
+    cur = "o1"
     i_fr = n
     cmd += loop_in("frame.png")
     n += 1
@@ -1863,7 +1892,7 @@ def build_scene(i, sc, dur, speech_dur, lead):
     sticker = find_asset(sc.get("sticker"))
     if sticker:
         anim = STICKER_ANIMS[i % len(STICKER_ANIMS)]
-        bob = "5*sin(2*PI*t/2.4)"
+        bob = "8*sin(2*PI*t/2.8)"
         if anim == "slide":
             ox, oy = "1016-w+330*max(0,1-t/0.45)", f"826+{bob}"
         elif anim == "rise":
@@ -2027,23 +2056,18 @@ def build_reel(scenes, day, style, out="reel.mp4"):
 
 
 # =====================================================================
-#  SCRIPT -> SCENE LIST (hook, opening, story, cta) + images
+# SCRIPT -> SCENE LIST (hook, story, cta) + images
 # =====================================================================
 def assemble_scenes(script, day):
     single = str(CFG.get("sticker_mode", "multi")).lower() == "single"
     char = CFG.get("character") or "st_explain.png"
     rs = CFG["role_stickers"]
-    name, series = CFG["display_name"], CFG["series"]
     kw = str(CFG.get("gate_keyword", "NOTES")).upper()
-    opening = " ".join([CFG["salam_text"], CFG["intro_text"].format(name=name, series=series),
-                        CFG["day_text"].format(day=day), CFG["lead_text"]])
     hook = script["hook"]
     scenes = [
         {"kind": "hook", "speech": hook["speech"], "emotion_en": hook.get("emotion_en", "mysterious and curious"),
          "pause_after": 0.35, "sticker": char if single else rs.get("hook"),
          "image_query": hook.get("image_query", ""), "image_tags": hook.get("image_tags", [])},
-        {"kind": "opening", "speech": opening, "emotion_en": "warm, friendly and welcoming", "pause_after": 0.25,
-         "sticker": char if single else rs.get("opening")},
     ]
     last = scenes[0]["sticker"]
     for sc in script["scenes"]:
