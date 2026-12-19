@@ -68,9 +68,9 @@
    ],
    "desc": "Ornate Fatimid palace courtyard architecture with intricate carvings and tiles.",
    "source": "procedural",
-   "uses": 8,
+   "uses": 9,
    "created": "2026-11-11",
-   "last_day": 0
+   "last_day": 45
   },
   {
    "file": "images/desk-scholarly-quill_1.jpg",
@@ -1526,10 +1526,10 @@
    ],
    "desc": "A beautiful, intricate fountain with clear water flowing, surrounded by blooming flowers.",
    "source": "unsplash",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-18",
    "stock_id": "unsplash:JjBxrpJH5FU",
-   "last_day": 43
+   "last_day": 45
   },
   {
    "file": "images/book-old-tear_1.jpg",
@@ -2284,10 +2284,10 @@
    ],
    "desc": "Soft morning sunlight beaming through intricate marble lattice window in a sanctuary",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-29",
    "stock_id": "unsplash:ZVMlab81PFY",
-   "last_day": 0
+   "last_day": 45
   },
   {
    "file": "images/sabr-shukr-sukoon_1.jpg",
@@ -2449,10 +2449,10 @@
    ],
    "desc": "historic stone library courtyard with traditional arches in warm morning light",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-12-01",
    "stock_id": "unsplash:JunZiFy0ER0",
-   "last_day": 44
+   "last_day": 45
   },
   {
    "file": "images/cairo-minarets-sunrise_1.jpg",
@@ -2771,10 +2771,10 @@
    ],
    "desc": "ancient astrolabe and vintage medical charts sitting on an old carved wooden table",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-09",
    "stock_id": "unsplash:BgAARH1_Szs",
-   "last_day": 42
+   "last_day": 45
   },
   {
    "file": "images/majlis-carpet-cushions_1.jpg",
@@ -2885,10 +2885,10 @@
    ],
    "desc": "an antique open brass lantern glowing warmly on carved dark wood",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-18",
    "stock_id": "unsplash:NP1S8vDnXfs",
-   "last_day": 43
+   "last_day": 45
   },
   {
    "file": "images/rain-window-glow_1.jpg",
@@ -2908,6 +2908,44 @@
    "created": "2026-12-19",
    "stock_id": "unsplash:tT_SrSMhhgE",
    "last_day": 44
+  },
+  {
+   "file": "images/instruments-vintage-drawings_1.jpg",
+   "tags": [
+    "instruments",
+    "vintage",
+    "drawings",
+    "brass",
+    "medical",
+    "botanical",
+    "islamic",
+    "golden"
+   ],
+   "desc": "brass medical instruments and botanical drawings from islamic golden age",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-19",
+   "stock_id": "unsplash:Wrx0iVcYKmM",
+   "last_day": 45
+  },
+  {
+   "file": "images/pillars-glow-water_1.jpg",
+   "tags": [
+    "pillars",
+    "glow",
+    "water",
+    "tranquil",
+    "soft",
+    "golden",
+    "falling",
+    "over"
+   ],
+   "desc": "soft golden glow falling over calm water basin and ancient carved pillars",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-19",
+   "stock_id": "unsplash:7awUPr-JnZE",
+   "last_day": 45
   }
  ]
 }
