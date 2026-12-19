@@ -2,7 +2,9 @@ name: Daily Islamic Reel
 
 on:
   schedule:
-    - cron: "30 13 * * *"    # roz shaam 7:00 baje (India time)
+    - cron: "30 3 * * *"    # 9:00 AM IST
+    - cron: "30 9 * * *"    # 3:00 PM IST
+    - cron: "30 18 * * *"   # 12:00 AM IST (next day)
   workflow_dispatch:
     inputs:
       dry_run:
