@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   make-reel:
-    runs-on: [self-hosted, islreel]
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -54,19 +54,6 @@ jobs:
           NO_POST: ${{ inputs.dry_run && '1' || '' }}
         run: python ig_bot.py
 
-      - name: Save reel and files
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: reel-${{ github.run_number }}
-          path: |
-            reel.mp4
-            caption.txt
-            script_review.txt
-            cover.png
-          retention-days: 14
-          if-no-files-found: ignore
-
       - name: Save data and image library
         if: ${{ !inputs.dry_run }}
         run: |
@@ -92,3 +79,8 @@ jobs:
             echo "::error::Unable to save generated state to origin after 5 attempts"
             exit 1
           fi
+
+      - name: Cleanup temp media
+        if: always()
+        run: |
+          rm -f reel.mp4 reel_safe.mp4 raw.mp4 raw_fit.mp4 voice_*.wav tmp.pcm list.txt caption.txt script_review.txt cover.png simg*.png sc*.mp4 particles.mp4
