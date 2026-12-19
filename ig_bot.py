@@ -1871,14 +1871,14 @@ def build_scene(i, sc, dur, speech_dur, lead):
         n, cur, fc = 1, "0:v", ""
         fc += (f"[0:v]scale=1200:2133:force_original_aspect_ratio=increase,crop=1080:1920,"
                f"zoompan=z='1+0.0006*on':x='(iw-iw/2)/2':y='(ih-ih/2)/2':s=1080x1920:fps=30[bg];")
-        cur = "[bg]"
+        cur = "bg"
     else:
         # bina image ke bhi slow-zoom background
         cmd = ["ffmpeg", "-y", "-loglevel", "error"] + loop_in("bg.png")
         n, cur, fc = 1, "0:v", ""
         fc += ("[0:v]scale=1080:1920,zoompan=z='1+0.0005*on':"
                "x='(iw-iw/2)/2':y='(ih-ih/2)/2':s=1080x1920:fps=30[bg];")
-        cur = "[bg]"
+        cur = "bg"
     i_grad = n
     cmd += loop_in("grad.png")
     n += 1
