@@ -1,0 +1,30 @@
+name: Explain Still
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Remotion
+        run: |
+          cd motion-engine
+          npm install
+      - name: Render still
+        run: |
+          cd motion-engine
+          npx remotion still ExplainReel still.png --frame=180
+      - name: Upload still
+        uses: actions/upload-artifact@v4
+        with:
+          name: explain-still
+          path: motion-engine/still.png
+          retention-days: 3
