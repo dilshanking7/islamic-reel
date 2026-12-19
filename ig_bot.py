@@ -2336,6 +2336,27 @@ def valid(cand):
         return False
 
 
+def reels_today(media):
+    """Aaj (IST) post hue reels ki ginti."""
+    if not media:
+        return 0
+    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    today = datetime.datetime.now(ist).date()
+    n = 0
+    for m in media:
+        try:
+            ts = str(m.get("timestamp") or "").replace("Z", "+00:00")
+            dt = datetime.datetime.fromisoformat(ts)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            dt = dt.astimezone(ist)
+        except Exception:
+            continue
+        if dt.date() == today and (m.get("media_product_type") in ("REELS", None)):
+            n += 1
+    return n
+
+
 def main():
     data = load_data()
     data["videos"] = [v for v in data["videos"] if isinstance(v, dict)]
@@ -2346,13 +2367,12 @@ def main():
     except Exception:
         media = None
     if media and not force:
-        today = find_reel_today(media)
-        if today:
-            if _record_skip(data, today, "Aaj ki reel pehle se post hai", "skip"):
-                print("Aaj ki reel pehle se post hai — aaj naya reel nahi banaya.")
-            else:
-                print("Aaj ki reel pehle se post hai (record pehle se hai) — naya reel nahi banaya.")
+        today_n = reels_today(media)
+        if today_n >= 3:
+            print("Aaj ke 3 reels already post ho chuke hain — naya reel nahi banaya.")
             return
+        if today_n:
+            print(f"Aaj {today_n} reels already post hain — 3 tak banega.")
     try:
         refresh_metrics(data)
         snapshot_followers(data)
