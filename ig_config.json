@@ -1,8 +1,8 @@
 {
   "handle": "@dilshan.islamicfacts",
   "display_name": "Dilshan",
-  "series": "Islamic Facts",
-  "tagline": "Roz ek naya Islamic fact",
+  "series": "Dua Ki Fajilat",
+  "tagline": "Dua, seerat aur rozmarra ka faida",
   "start_day": 1,
   "theme": "random",
   "animation": true,
