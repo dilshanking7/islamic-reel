@@ -9,6 +9,14 @@ on:
         description: "Sirf generate karo, post/push mat karo"
         type: boolean
         default: false
+      force:
+        description: "Purana data/IG skip ignore karke naya reel banao"
+        type: boolean
+        default: false
+      custom_topic:
+        description: "Custom topic/prompt (khali chhodne pe default)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -57,6 +65,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           TTS_VOICE: Arlo
           NO_POST: ${{ inputs.dry_run && '1' || '' }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+          CUSTOM_TOPIC: ${{ inputs.custom_topic }}
         run: python ig_bot.py
 
       - name: Save data and image library
