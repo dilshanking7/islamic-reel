@@ -14,17 +14,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install Remotion
+      - name: Install ffmpeg and Python libraries
         run: |
-          cd motion-engine
-          npm install
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
+      - name: Build explain timeline
+        env:
+          GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
+          GEMINI_API_KEY2: "${{ secrets.GEMINI_API_KEY2 }}"
+        run: python motion-engine/scripts/build_explain_audio.py
       - name: Render still
         run: |
           cd motion-engine
+          npm install
           npx remotion still ExplainReel still.png --frame=180
-      - name: Upload still
+      - name: Upload still and timeline
         uses: actions/upload-artifact@v4
         with:
-          name: explain-still
-          path: motion-engine/still.png
+          name: explain-still-generated
+          path: |
+            motion-engine/still.png
+            motion-engine/src/data/timeline.explain.generated.json
           retention-days: 3
