@@ -625,9 +625,9 @@
    ],
    "desc": "A simple, empty wooden bench under a large tree in a serene, park-like setting.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-12",
-   "last_day": 30
+   "last_day": 46
   },
   {
    "file": "images/mosaic-tiles-pattern_1.jpg",
@@ -733,9 +733,9 @@
    ],
    "desc": "A single, glowing ancient book open on a pedestal, emitting a soft, golden light, in a dark, grand hall.",
    "source": "procedural",
-   "uses": 8,
+   "uses": 9,
    "created": "2026-11-12",
-   "last_day": 35
+   "last_day": 46
   },
   {
    "file": "images/bread-dates-plate_1.jpg",
@@ -913,9 +913,9 @@
    ],
    "desc": "A beautiful mosque minaret reaching towards a clear blue sky.",
    "source": "procedural",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-13",
-   "last_day": 30
+   "last_day": 46
   },
   {
    "file": "images/dewdrops-leaf-nature_1.jpg",
@@ -1180,9 +1180,9 @@
    ],
    "desc": "A serene desert landscape with a lone date palm tree, bathed in soft morning light.",
    "source": "procedural",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-14",
-   "last_day": 43
+   "last_day": 46
   },
   {
    "file": "images/mortar-pestle-brass_1.jpg",
@@ -2265,10 +2265,10 @@
    ],
    "desc": "A fresh bowl of ripe dates and water in copper vessels on traditional table",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-29",
    "stock_id": "unsplash:CnTHObADVTI",
-   "last_day": 34
+   "last_day": 46
   },
   {
    "file": "images/sunlight-marble-window_1.jpg",
@@ -2411,10 +2411,10 @@
    ],
    "desc": "Abstract glowing digital blue and gold light beams over dark surface",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-01",
    "stock_id": "unsplash:CoDn9af-CJ4",
-   "last_day": 0
+   "last_day": 46
   },
   {
    "file": "images/particles-gold-architecture_1.jpg",
@@ -2847,10 +2847,10 @@
    ],
    "desc": "Ancient sprawling olive tree with gnarled trunk basking in morning golden light",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-18",
    "stock_id": "unsplash:Gt4FnWPbjfo",
-   "last_day": 43
+   "last_day": 46
   },
   {
    "file": "images/lantern-olives-terracotta_1.jpg",
@@ -2946,6 +2946,25 @@
    "created": "2026-12-19",
    "stock_id": "unsplash:7awUPr-JnZE",
    "last_day": 45
+  },
+  {
+   "file": "images/bread-plates-cloth_1.jpg",
+   "tags": [
+    "bread",
+    "plates",
+    "cloth",
+    "vintage",
+    "middle",
+    "eastern",
+    "clay",
+    "fresh"
+   ],
+   "desc": "traditional middle eastern clay plates and fresh bread on cloth",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-20",
+   "stock_id": "unsplash:BGVXqf7S_pw",
+   "last_day": 46
   }
  ]
 }
