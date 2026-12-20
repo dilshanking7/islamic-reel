@@ -984,9 +984,9 @@
    ],
    "desc": "Vast, silent desert dunes under a dark, star-filled night sky.",
    "source": "procedural",
-   "uses": 10,
+   "uses": 11,
    "created": "2026-11-13",
-   "last_day": 43
+   "last_day": 47
   },
   {
    "file": "images/astrolabe-navigation-map_1.jpg",
@@ -1002,9 +1002,9 @@
    ],
    "desc": "An ancient, intricately designed astrolabe, lying on a map of the world.",
    "source": "procedural",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-11-13",
-   "last_day": 18
+   "last_day": 47
   },
   {
    "file": "images/observatory-celestial-astronomy_1.jpg",
@@ -1526,10 +1526,10 @@
    ],
    "desc": "A beautiful, intricate fountain with clear water flowing, surrounded by blooming flowers.",
    "source": "unsplash",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-18",
    "stock_id": "unsplash:JjBxrpJH5FU",
-   "last_day": 45
+   "last_day": 47
   },
   {
    "file": "images/book-old-tear_1.jpg",
@@ -2354,10 +2354,10 @@
    ],
    "desc": "Deep blue starry night sky seen through ornate Islamic geometric stone window",
    "source": "unsplash",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-30",
    "stock_id": "unsplash:xktaUxeTocM",
-   "last_day": 44
+   "last_day": 47
   },
   {
    "file": "images/mountains-crescent-twilight_1.jpg",
@@ -2449,10 +2449,10 @@
    ],
    "desc": "historic stone library courtyard with traditional arches in warm morning light",
    "source": "unsplash",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-12-01",
    "stock_id": "unsplash:JunZiFy0ER0",
-   "last_day": 45
+   "last_day": 47
   },
   {
    "file": "images/cairo-minarets-sunrise_1.jpg",
@@ -2486,10 +2486,10 @@
    ],
    "desc": "ancient open Arabic manuscript on wooden rehal stand with warm candlelight",
    "source": "unsplash",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-12-01",
    "stock_id": "unsplash:csr_pl3YwEU",
-   "last_day": 43
+   "last_day": 47
   },
   {
    "file": "images/mashrabiya-carpet-hall_1.jpg",
@@ -2657,10 +2657,10 @@
    ],
    "desc": "Majestic starry night sky shining over quiet desert hills",
    "source": "unsplash",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-12-04",
    "stock_id": "unsplash:Jztmx9yqjBw",
-   "last_day": 43
+   "last_day": 47
   },
   {
    "file": "images/lake-ripples-twilight_1.jpg",
@@ -2695,10 +2695,10 @@
    ],
    "desc": "Warm morning sunlight filtering through ancient Islamic arched windows onto tiled floor",
    "source": "unsplash",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-12-05",
    "stock_id": "unsplash:c6kRw7nQPKI",
-   "last_day": 43
+   "last_day": 47
   },
   {
    "file": "images/madrasa-courtyard-tiles_1.jpg",
