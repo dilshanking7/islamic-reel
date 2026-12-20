@@ -1469,10 +1469,10 @@
    ],
    "desc": "An ancient, glowing lamp in a dimly lit, richly decorated room.",
    "source": "unsplash",
-   "uses": 6,
+   "uses": 7,
    "created": "2026-11-18",
    "stock_id": "unsplash:ahUazctKkgw",
-   "last_day": 0
+   "last_day": 48
   },
   {
    "file": "images/plant-green-thriving_1.jpg",
@@ -2058,10 +2058,10 @@
    ],
    "desc": "A tranquil mosque courtyard with a fountain, symbolizing peace and spiritual connection.",
    "source": "unsplash",
-   "uses": 6,
+   "uses": 7,
    "created": "2026-11-24",
    "stock_id": "unsplash:K-VoxgZMhYQ",
-   "last_day": 43
+   "last_day": 48
   },
   {
    "file": "images/tasbih-prayer-beads_1.jpg",
@@ -2449,10 +2449,10 @@
    ],
    "desc": "historic stone library courtyard with traditional arches in warm morning light",
    "source": "unsplash",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-12-01",
    "stock_id": "unsplash:JunZiFy0ER0",
-   "last_day": 47
+   "last_day": 48
   },
   {
    "file": "images/cairo-minarets-sunrise_1.jpg",
@@ -2885,10 +2885,10 @@
    ],
    "desc": "an antique open brass lantern glowing warmly on carved dark wood",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-18",
    "stock_id": "unsplash:NP1S8vDnXfs",
-   "last_day": 45
+   "last_day": 48
   },
   {
    "file": "images/rain-window-glow_1.jpg",
@@ -2965,6 +2965,82 @@
    "created": "2026-12-20",
    "stock_id": "unsplash:BGVXqf7S_pw",
    "last_day": 46
+  },
+  {
+   "file": "images/manuscripts-shelves-candlelight_1.jpg",
+   "tags": [
+    "manuscripts",
+    "shelves",
+    "candlelight",
+    "wood",
+    "endless",
+    "wooden",
+    "leather",
+    "bound"
+   ],
+   "desc": "endless wooden shelves of leather-bound ancient arabic manuscripts warm candlelight",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-20",
+   "stock_id": "unsplash:lmZtT6q8tt0",
+   "last_day": 48
+  },
+  {
+   "file": "images/lattice-sunbeam-stone_1.jpg",
+   "tags": [
+    "lattice",
+    "sunbeam",
+    "stone",
+    "peaceful",
+    "open",
+    "courtyards",
+    "cordoba",
+    "sunbeams"
+   ],
+   "desc": "open courtyards of cordoba with peaceful sunbeams through carved stone lattices",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-20",
+   "stock_id": "unsplash:iGdPKRImk1I",
+   "last_day": 48
+  },
+  {
+   "file": "images/garden-water-andalus_1.jpg",
+   "tags": [
+    "garden",
+    "water",
+    "andalus",
+    "trees",
+    "lush",
+    "andalusian",
+    "pomegranate",
+    "flowing"
+   ],
+   "desc": "lush andalusian garden with pomegranate trees and flowing stone water channels",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-20",
+   "stock_id": "unsplash:VvDPKiAFChQ",
+   "last_day": 48
+  },
+  {
+   "file": "images/arches-cordoba-stone_1.jpg",
+   "tags": [
+    "arches",
+    "cordoba",
+    "stone",
+    "heritage",
+    "great",
+    "mosque",
+    "cathedral",
+    "white"
+   ],
+   "desc": "great mosque cathedral of cordoba red and white stone arches in perspective",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-20",
+   "stock_id": "unsplash:147dh7xZ6z0",
+   "last_day": 48
   }
  ]
 }
