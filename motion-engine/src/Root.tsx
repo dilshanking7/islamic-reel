@@ -23,5 +23,13 @@ export const Root: React.FC = () => (
       width={timelineExplain.width}
       height={timelineExplain.height}
     />
+    <Composition
+      id="Explain"
+      component={ExplainReel}
+      durationInFrames={timelineExplain.durationFrames}
+      fps={timelineExplain.fps}
+      width={timelineExplain.width}
+      height={timelineExplain.height}
+    />
   </>
 );

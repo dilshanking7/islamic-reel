@@ -38,7 +38,7 @@ jobs:
       - name: Render 60fps explainer
         run: |
           cd motion-engine
-          npx remotion render ExplainReel out/explain_demo.mp4 --codec=h264 --pixel-format=yuv420p --audio-audio-codec=aac --concurrency=2
+          npx remotion render Explain out/explain_demo.mp4 --codec=h264 --pixel-format=yuv420p --audio-audio-codec=aac --concurrency=2
       - name: Upload demo
         uses: actions/upload-artifact@v4
         with:
