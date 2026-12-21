@@ -536,9 +536,9 @@
    ],
    "desc": "Sunlight filtering through an archway onto an ancient wall with a subtle bird motif.",
    "source": "procedural",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-12",
-   "last_day": 36
+   "last_day": 50
   },
   {
    "file": "images/street-old-city_1.jpg",
@@ -1341,9 +1341,9 @@
    ],
    "desc": "Grand mosque interior with detailed geometric tilework on walls and arches",
    "source": "procedural",
-   "uses": 6,
+   "uses": 7,
    "created": "2026-11-16",
-   "last_day": 43
+   "last_day": 50
   },
   {
    "file": "images/symmetry-design-abstract_1.jpg",
@@ -1469,10 +1469,10 @@
    ],
    "desc": "An ancient, glowing lamp in a dimly lit, richly decorated room.",
    "source": "unsplash",
-   "uses": 8,
+   "uses": 9,
    "created": "2026-11-18",
    "stock_id": "unsplash:ahUazctKkgw",
-   "last_day": 49
+   "last_day": 50
   },
   {
    "file": "images/plant-green-thriving_1.jpg",
@@ -2265,10 +2265,10 @@
    ],
    "desc": "A fresh bowl of ripe dates and water in copper vessels on traditional table",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-11-29",
    "stock_id": "unsplash:CnTHObADVTI",
-   "last_day": 46
+   "last_day": 50
   },
   {
    "file": "images/sunlight-marble-window_1.jpg",
@@ -2354,10 +2354,10 @@
    ],
    "desc": "Deep blue starry night sky seen through ornate Islamic geometric stone window",
    "source": "unsplash",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-11-30",
    "stock_id": "unsplash:xktaUxeTocM",
-   "last_day": 47
+   "last_day": 50
   },
   {
    "file": "images/mountains-crescent-twilight_1.jpg",
@@ -2486,10 +2486,10 @@
    ],
    "desc": "ancient open Arabic manuscript on wooden rehal stand with warm candlelight",
    "source": "unsplash",
-   "uses": 6,
+   "uses": 7,
    "created": "2026-12-01",
    "stock_id": "unsplash:csr_pl3YwEU",
-   "last_day": 47
+   "last_day": 50
   },
   {
    "file": "images/mashrabiya-carpet-hall_1.jpg",
@@ -2676,10 +2676,10 @@
    ],
    "desc": "Calm water ripples on a silent lake during twilight with distant stone arches",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-05",
    "stock_id": "unsplash:Lqk0E197e5A",
-   "last_day": 38
+   "last_day": 50
   },
   {
    "file": "images/arch-sunlight-tiles_1.jpg",
@@ -2885,10 +2885,10 @@
    ],
    "desc": "an antique open brass lantern glowing warmly on carved dark wood",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-12-18",
    "stock_id": "unsplash:NP1S8vDnXfs",
-   "last_day": 48
+   "last_day": 50
   },
   {
    "file": "images/rain-window-glow_1.jpg",
