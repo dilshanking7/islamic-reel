@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Islamic reel builder: content chunna -> template chunna -> Hinglish voiceover (Gemini TTS) -> word timing -> timeline.
+"""Islamic reel builder: content chunna -> template chunna -> ek hi Hinglish voiceover (Gemini TTS) -> word timing -> timeline.
 
 Output:
   motion-engine/src/data/timeline.islamic.generated.json   (Remotion isse render karta hai)
-  motion-engine/public/audio/islamic_voice.wav             (poori voiceover, ek track)
+  motion-engine/public/audio/islamic_voice.wav             (poori voiceover, ek lagataar track)
   motion-engine/out/islamic_meta.json                      (caption, hashtags, item id, template; upload ke liye)
 
 Chalane ka tareeka (repo root se):
@@ -35,7 +35,7 @@ TIMELINE = ENGINE / "src" / "data" / "timeline.islamic.generated.json"
 META = ENGINE / "out" / "islamic_meta.json"
 CFG_FILE = ENGINE / "islamic_config.json"
 
-FPS = 30
+FPS = 50
 W, H = 1080, 1920
 ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F]")
 UI_TYPES = {"hook", "monogram", "number", "list", "steps", "timeline", "quote", "arabic", "question", "cta"}
@@ -45,11 +45,11 @@ HOOK_TITLE = {"dua": "Aaj Ki Dua", "personality": "Mashoor Shakhsiyat", "fact": 
 def load_cfg():
     cfg = {
         "handle": "@dilshan.islamicfacts",
-        "voice_speed": 1.22,
-        "target_min": 28.0,
-        "target_max": 36.0,
-        "head": 0.08,
-        "gap": 0.10,
+        "voice_speed": 1.12,
+        "target_min": 40.0,
+        "target_max": 45.0,
+        "head": 0.12,
+        "gap": 0.14,
         "tail": 0.35,
         "dedupe_days": 60,
         "template_no_repeat": 5,
@@ -69,11 +69,14 @@ def run(cmd):
 
 
 def dur_of(path):
-    out = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], text=True)
-    return float(out.strip())
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-f", "null", "-"], capture_output=True, text=True)
+    times = re.findall(r"time=(\d+):(\d+):([\d.]+)", r.stderr)
+    if not times:
+        raise RuntimeError(f"duration nahi mila: {path}")
+    h, m, s = times[-1]
+    return int(h) * 3600 + int(m) * 60 + float(s)
 
 
-# ---------------------------------------------------------------- content
 def validate_item(it):
     errs = []
     if len(it.get("beats", [])) != 5:
@@ -83,8 +86,8 @@ def validate_item(it):
     for i, b in enumerate(it.get("beats", [])):
         if ARABIC_RE.search(b.get("say", "")):
             errs.append(f"beat {i+1}: 'say' mein Arabic nahi (TTS se Arabic/ayat mat padhwao)")
-        if len(b.get("say", "").split()) > 30:
-            errs.append(f"beat {i+1}: say bahut lamba (30 shabd tak)")
+        if len(b.get("say", "").split()) > 34:
+            errs.append(f"beat {i+1}: say bahut lamba (34 shabd tak)")
         ui = b.get("ui", {})
         if ui.get("type") not in UI_TYPES:
             errs.append(f"beat {i+1}: ui.type galat")
@@ -155,7 +158,6 @@ def theme_ids():
     return re.findall(r"id: '([a-z0-9\-]+)', name:", src)
 
 
-# ---------------------------------------------------------------- script -> scenes
 def build_scenes(it, cfg):
     sc = [{"title": HOOK_TITLE.get(it["kind"], "Aaj Ka Sawaal"), "say": it["hook"], "ui": {"type": "hook", "text": it["hook"]}}]
     for b in it["beats"]:
@@ -169,32 +171,32 @@ def build_scenes(it, cfg):
 
 
 # ---------------------------------------------------------------- voice
-def tts_real(text, out_wav):
+# Ek hi TTS call poore transcript ke liye: scene-to-scene "chiss/chiss" ya breath
+# artifacts nahi aate, aur awaaz ek hi style/lagataar rehti hai.
+def tts_real(transcript, out_wav):
     import ig_bot as bot
-    clean = bot.clean_for_tts(text)
+    clean = "\n".join(bot.clean_for_tts(x) for x in transcript.splitlines() if x.strip())
     if not bot.tts_gemini(clean, str(out_wav)):
-        raise SystemExit(f"TTS fail: {text[:80]}")
+        raise SystemExit("TTS fail")
 
 
-def tts_fake(text, out_wav):
-    """Sirf layout/timing test ke liye: har shabd ke liye halki beep. Asli voice nahi."""
-    words = text.split()
-    d = max(0.9, 0.34 * len(words))
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency=220:duration={d}", "-af", "volume=0.15,tremolo=f=3:d=0.8", "-ar", "24000", "-ac", "1", str(out_wav)])
+def tts_fake(transcript, out_wav):
+    words = len(transcript.split())
+    d = max(2.0, 0.32 * words)
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=frequency=220:duration={d}", "-af", "volume=0.12,tremolo=f=3:d=0.8", "-ar", "24000", "-ac", "1", str(out_wav)])
 
 
 def process(raw, out, speed):
-    clean = ("highpass=f=80,lowpass=f=11000,afftdn=nr=14,"
-             "agate=threshold=0.01:ratio=4:attack=5:release=50,")
-    tail = (f"atempo={speed:.4f},silenceremove=start_periods=1:start_threshold=-42dB:detection=peak,"
-            "areverse,silenceremove=start_periods=1:start_threshold=-42dB:detection=peak,areverse")
-    for prefix in (clean, ""):
+    base = ("highpass=f=80,lowpass=f=10500,afftdn=nr=18,"
+            "agate=threshold=0.015:ratio=5:attack=3:release=35,"
+            f"atempo={speed:.4f}")
+    for af in (base, f"atempo={speed:.4f}"):
         try:
-            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", prefix + tail,
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", af,
                  "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(out)])
             return dur_of(out)
         except subprocess.CalledProcessError:
-            if not prefix:
+            if af.startswith("atempo="):
                 raise
 
 
@@ -230,8 +232,83 @@ def make_chunks(words):
     return [{"text": " ".join(x["w"] for x in c), "start": c[0]["start"], "end": c[-1]["end"], "words": c} for c in chunks]
 
 
+def detect_silences(wav, noise="-36dB", d=0.12):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af", f"silencedetect=noise={noise}:d={d}",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    out, start = [], None
+    for line in r.stderr.splitlines():
+        m = re.search(r"silence_start: ([\d.]+)", line)
+        if m:
+            start = float(m.group(1))
+            continue
+        m = re.search(r"silence_end: ([\d.]+)", line)
+        if m and start is not None:
+            out.append((start, float(m.group(1))))
+            start = None
+    if start is not None:
+        out.append((start, None))
+    return out
+
+
+def split_points(sil, total, weights):
+    n = len(weights)
+    if n <= 1:
+        return []
+    wts = [w + 5 for w in weights]
+    tw = float(sum(wts)) or 1.0
+    exp, acc = [], 0.0
+    for w in wts[:-1]:
+        acc += w
+        exp.append(total * acc / tw)
+    cands = []
+    for s, e in sil:
+        if e is None:
+            continue
+        mid = (s + e) / 2
+        if 0.35 < mid < total - 0.35:
+            cands.append({"start": s, "end": e, "mid": mid, "real": True})
+    kn = n - 1
+    INF = 1e9
+    options = [sorted(list(cands) + [{"start": exp[k], "end": exp[k], "mid": exp[k], "real": False}], key=lambda c: c["mid"]) for k in range(kn)]
+
+    def cost(c, k):
+        if not c["real"]:
+            return 1.2
+        return (abs(c["mid"] - exp[k]) / (0.06 * total)) ** 2 - min(c["end"] - c["start"], 0.6) / 0.3
+
+    dp = [[INF] * len(options[k]) for k in range(kn)]
+    back = [[-1] * len(options[k]) for k in range(kn)]
+    for j, c in enumerate(options[0]):
+        dp[0][j] = cost(c, 0)
+    for k in range(1, kn):
+        for j, c in enumerate(options[k]):
+            best, bi = INF, -1
+            for i, p in enumerate(options[k - 1]):
+                if p["mid"] + 0.6 <= c["mid"] and dp[k - 1][i] < best:
+                    best, bi = dp[k - 1][i], i
+            if bi >= 0:
+                dp[k][j] = best + cost(c, k)
+                back[k][j] = bi
+    j = min(range(len(options[-1])), key=lambda x: dp[-1][x])
+    if dp[-1][j] >= INF:
+        return [{"start": e, "end": e, "mid": e, "real": False} for e in exp]
+    path = [None] * kn
+    for k in range(kn - 1, -1, -1):
+        path[k] = options[k][j]
+        j = back[k][j] if k > 0 else -1
+    return path
+
+
+def split_scene_bounds(p_wav, total, scenes):
+    weights = [max(3, len(s["say"].split())) for s in scenes]
+    sil = detect_silences(p_wav)
+    bounds = split_points(sil, total, weights)
+    cuts = [0.0] + [b["mid"] for b in bounds] + [total]
+    return [round(cuts[i], 3) for i in range(len(cuts))]
+
+
 def main():
-    os.chdir(ROOT)   # ig_bot config/tmp files repo root se kaam karte hain
+    os.chdir(ROOT)
     ap = argparse.ArgumentParser()
     ap.add_argument("--item", default=os.environ.get("ITEM_ID", ""))
     ap.add_argument("--template", default=os.environ.get("TEMPLATE", ""))
@@ -260,64 +337,53 @@ def main():
     work = AUDIO / "_work"
     work.mkdir(exist_ok=True)
 
-    tts = tts_fake if a.fake_tts else tts_real
-    raws = []
-    for i, s in enumerate(scenes):
-        raw = work / f"raw_{i:02d}.wav"
-        tts(s["say"], raw)
-        raws.append(raw)
-        print(f"  voice {i+1}/{len(scenes)} ok")
+    transcript = "\n".join(s["say"] for s in scenes)
+    raw = work / "raw_full.wav"
+    (tts_fake if a.fake_tts else tts_real)(transcript, raw)
+    print("  voice ok (ek hi lagataar track)")
 
     speed = float(cfg["voice_speed"])
-    head, gap, tail = float(cfg["head"]), float(cfg["gap"]), float(cfg["tail"])
-    durs = [process(r, work / f"p_{i:02d}.wav", speed) for i, r in enumerate(raws)]
-    total = head + sum(durs) + gap * (len(durs) - 1) + tail
-    if total > cfg["target_max"]:
-        speech_budget = cfg["target_max"] - 0.4 - head - gap * (len(durs) - 1) - tail
-        extra = min(1.3, sum(durs) / speech_budget)
-        print(f"  lamba ({total:.1f}s) -> voice {extra:.2f}x tez")
-        durs = [process(r, work / f"p_{i:02d}.wav", speed * extra) for i, r in enumerate(raws)]
-        total = head + sum(durs) + gap * (len(durs) - 1) + tail
-    elif total < cfg["target_min"]:
-        add = min(4.0, cfg["target_min"] - total)
-        tail_add = min(0.4, add * 0.1)
-        gap += (add - tail_add) / max(1, len(durs) - 1)
-        tail += tail_add
-        total = head + sum(durs) + gap * (len(durs) - 1) + tail
-        print(f"  chhota -> gaps badhaye ({total:.1f}s)")
-    print(f"Total duration: {total:.1f}s")
+    head, tail = float(cfg["head"]), float(cfg["tail"])
+    p_full = work / "p_full.wav"
+    speech = process(raw, p_full, speed)
+    if speech > cfg["target_max"] - head - tail:
+        extra = min(1.35, speech / (cfg["target_max"] - head - tail))
+        print(f"  lamba ({speech:.1f}s) -> voice {extra:.2f}x tez")
+        speech = process(raw, p_full, speed * extra)
+    elif speech < cfg["target_min"] - head - tail:
+        slow = max(0.85, speech / (cfg["target_min"] - head - tail))
+        print(f"  chhota ({speech:.1f}s) -> voice {slow:.2f}x")
+        speech = process(raw, p_full, speed * slow)
 
-    # concat voice
     parts = []
     s_head = work / "sil_head.wav"; silence(s_head, head); parts.append(s_head)
-    s_gap = work / "sil_gap.wav"; silence(s_gap, gap)
     s_tail = work / "sil_tail.wav"; silence(s_tail, tail)
-    t = head
+    joined = work / "joined.wav"
+    lst = work / "list.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in [s_head, p_full, s_tail]), encoding="utf-8")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)])
+    total = head + speech + tail
+    print(f"Total duration: {total:.1f}s")
+
+    cuts = split_scene_bounds(p_full, speech, scenes)
     out_scenes = []
-    for i, (s, d) in enumerate(zip(scenes, durs)):
-        parts.append(work / f"p_{i:02d}.wav")
-        start = t
-        end = t + d + (gap if i < len(durs) - 1 else tail)
-        # scene boundary gap ke beech mein rakhte hain
-        sc_start = 0.0 if i == 0 else start - gap / 2
-        sc_end = (end - gap / 2) if i < len(durs) - 1 else total
-        words = word_times(s["say"], start, d)
+    for i, s in enumerate(scenes):
+        st = head + cuts[i]
+        en = head + cuts[i + 1]
+        d = max(0.8, en - st)
+        words = word_times(s["say"], st, d)
         out_scenes.append({
             "id": f"s{i+1}", "chapter": i + 1, "title": s["title"], "alt": bool(i % 2),
-            "start": round(sc_start, 3), "end": round(sc_end, 3), "ui": s["ui"], "say": s["say"],
-            "chunks": make_chunks(words),
+            "start": round(0.0 if i == 0 else st - float(cfg["gap"]) / 2, 3),
+            "end": round(total if i == len(scenes) - 1 else en + float(cfg["gap"]) / 2, 3),
+            "ui": s["ui"], "say": s["say"], "chunks": make_chunks(words),
         })
-        t = end
-        parts.append(s_gap if i < len(durs) - 1 else s_tail)
-    lst = work / "list.txt"
-    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
-    cat = work / "cat.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(cat)])
+
     voice = AUDIO / "islamic_voice.wav"
-    for af in ("afftdn=nr=10,agate=threshold=0.008:ratio=3:attack=5:release=40,loudnorm=I=-16:TP=-1.5:LRA=11",
+    for af in ("afftdn=nr=10,agate=threshold=0.008:ratio=3:attack=3:release=35,loudnorm=I=-16:TP=-1.5:LRA=11",
                "loudnorm=I=-16:TP=-1.5:LRA=11"):
         try:
-            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cat), "-af", af, "-ar", "44100", "-ac", "2", str(voice)])
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(joined), "-af", af, "-ar", "44100", "-ac", "2", str(voice)])
             break
         except subprocess.CalledProcessError:
             if af.startswith("loudnorm"):

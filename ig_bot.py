@@ -132,10 +132,10 @@ CATEGORIES = [
     "sunnat ka tarika: roz ki zindagi ki sunnatein aur unka tarika (khana, sona, milna-julna, safar, safai)",
     "akhlaq aur adab: sabr, shukr, maafi, sach, padosi aur walidain ke haqooq par seekh dene wali baatein",
     "dua aur zikr: mashhoor duaon ka matlab, kab aur kyun padhi jaati hain",
-    "qissa aur sabaq: purane buzurgon, scholars ya mashhoor waqiyat (kisi ki tasveer nahi, sirf bayaan) se seekh",
-    "itihaas: Islamic civilization ke dilchasp aur kam sune waqiyat",
-    "vigyan aur khoj: Muslim scientists ke avishkar aur unki soch",
-    "jagah aur imarat: masjid, library, university, qila ya shehar ki kahani",
+    "qissa aur sabaq: Bharat ke mashhoor Sufiyon aur aalimon (Khwaja Garib Nawaz, Makhdum Ashraf, Nizamuddin Auliya, Amir Khusrau, Maulana Azad) ki zindagi se seekh",
+    "itihaas: Bharat ke mashhoor Islamic waqiyat, dargahin, masjidein aur Mughal/Sultanat daur ke sach",
+    "dua aur faida: mashhoor Quranic duaon ka matlab, faida aur hindustani zindagi mein amal",
+    "jagah aur imarat: sirf Bharat ki masjid, dargah, qila, minar ya shehar (Taj Mahal, Qutb Minar, Fatehpur Sikri, Ajmer Sharif) ki kahani",
     "ganit aur astronomy: algebra, tare, calendar, naksha aur ginti ki kahaniyan",
     "sehat aur khana: sunnat aur purane daur mein kya kaha ya mana jaata tha (dawa ka claim nahi)",
     "Islamic mahine aur mauqe: Ramadan, Muharram, Rabi ul Awwal, Hajj jaise mauqon ki jankari aur tarika",
@@ -145,9 +145,11 @@ CATEGORIES = [
     "safar aur explorers: Ibn Battuta jaise musafir, vyapar ke raaste",
     "kala aur design: calligraphy, tiles, carpet, geometric pattern ke piche ki kahani",
 ]
-REGIONS = ["Baghdad", "Cordoba aur Andalus", "Cairo", "Samarkand aur Bukhara", "Delhi aur Hindustan", "Istanbul/Ottoman",
-           "Fez aur Morocco", "Damascus", "Persia/Iran", "Timbuktu aur West Africa", "Mughal daur", "Yemen aur Arab",
-           "Indonesia aur Malaysia", "Makkah aur Madinah", "Central Asia", "Kashmir aur South Asia"]
+REGIONS = ["Ajmer Sharif, Rajasthan", "Kichhauchha Sharif, Uttar Pradesh", "Nizamuddin Dargah, Delhi",
+           "Fatehpur Sikri, Uttar Pradesh", "Taj Mahal, Agra", "Qutb Minar, Delhi", "Jama Masjid, Delhi",
+           "Buland Darwaza, Fatehpur Sikri", "Red Fort, Delhi", "Agra Fort, Uttar Pradesh", "Srinagar, Kashmir",
+           "Bhopal, Madhya Pradesh", "Kolkata, West Bengal", "Hyderabad, Telangana", "Lucknow, Uttar Pradesh",
+           "Mughal daur, Bharat", "Chishti silsila, Hindustan", "Bharat ki masjidein aur dargahin"]
 
 
 class VoiceError(Exception):
@@ -662,8 +664,11 @@ def make_script(category, recent, region, hint, recent_lanes="", custom_topic=""
                           "jahan topic se mel khe tuhadith/dua ka zikr karo, warna zaroor nahi. "
                           "Sach/benefit ke liye source ho to source_note mein likho; koi guaranteed material result nahi.\n")
     prompt = f"""Tum ek Hinglish (Roman script) Islamic Instagram Reels creator ho. Audience: Hindi/Urdu bolne wale log.
+ZAROORI: Sirf BHARAT (India) ki tareekh, jagah aur mashhoor shakhsiyatein; bahar ke deshon (Baghdad, Andalus, Cairo, Persia, Turkey, Central Asia) ka zikr BILKUL NAHI.
+ZAROORI: Sirf woh naam lo jo aam log jaante hon — jaise Khwaja Garib Nawaz (Moinuddin Chishti), Makhdum Ashraf Jahangir Simnani, Hazrat Nizamuddin Auliya, Amir Khusrau, Maulana Abul Kalam Azad, Shah Jahan, Akbar. Koi anjaan/obscure shakhs ka naam mat lo.
+ZAROORI: Har reel mein dua ka zikr aur uska faida (benefit) ho, aur kam az kam ek thos historical fact ho.
 Is baar ka lane (sirf ishara hai, apna topic KHUD chuno, bilkul naya aur specific): {category}
-Jagah ka ishara (sirf agar topic se mel khaye, warna ignore): {region}
+Jagah ka ishara (sirf Bharat ke andar, topic se mel khaye to): {region}
 Pichle topics (inhe ya inse milte-julte topic repeat mat karna): {recent}
 Pichle videos ke lane: {recent_lanes}. Is baar bilkul alag qism ka topic lo (har baar jagah/qila/itihaas mat chuno).
 {hint}
@@ -682,7 +687,8 @@ KAHANI POORI AUR TARK WALI HO (sabse zaroori):
 - Har scene pichle se judta ho (jaise "isliye", "kyunki", "phir", "is wajah se"). Bina wajah ke dawa mat karo, har baat ke peeche logic ho.
 - Har vaakya poora ho aur sahi punctuation (. ? !) par khatam ho. "..." par ya beech mein kaat kar khatam mat karna.
 Rules:
-- Topic koi bhi Islamic ho sakta hai: hadees ka matlab, sunnat ka tarika, akhlaq, dua, qissa-sabaq, itihaas, vigyan, jagah, Arabic alfaaz. "Hadees ka matlab", "dua aur zikr", "qissa aur sabaq" lanes bhi zaroor chuno — sirf jagah/itihaas mat dohrao.
+- Topic Islamic + Bharat-centered ho: hadees/dua ka matlab aur faida, sunnat, akhlaq, Bharatiya Sufiya/mashhoor shakhsiyat, ya sirf India ke historical places/facts. "Hadees ka matlab", "dua aur faida", "qissa aur sabaq" lanes bhi zaroor chuno — sirf jagah/itihaas mat dohrao.
+- Historical jagah sirf India ki (Ajmer Sharif, Kichhauchha Sharif, Nizamuddin Dargah, Taj Mahal, Qutb Minar, Fatehpur Sikri, Delhi/Agra/UP/Rajasthan); koi foreign place ya obscure personality nahi.
 - Har reel me kahani ke saath ek chhoti hadith ya dua ka matlab bhi shamil karo (jab tak pakka/source wala ho). Hadith mashhoor ho, source_note mein kitaab ka naam ho.
 - Hadees ya aayat ka zikr karo toh sirf mashhoor, pakki baat. Kitaab ka naam (jaise Sahih Bukhari, Sahih Muslim, Tirmidhi) source_note aur notes mein likho.
   Hadees ka number ya darja pakka na ho toh mat likho. Khud se alfaaz ghadh kar "hadees" mat kaho. Pakka na ho toh topic badal do.

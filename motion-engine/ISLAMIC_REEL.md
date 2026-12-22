@@ -22,12 +22,14 @@ motion-engine/
 ```
 `src/Root.tsx` mein `IslamicReel` composition register hui hai.
 
-## Video ka structure (28-36 sec, 1080x1920, 30fps)
+## Video ka structure (40-45 sec, 1080x1920, 50fps)
 1 Hook → 2-6 (item ke 5 beats) → 7 Sawaal (engagement) → 8 CTA (save/share/follow).
 Upar progress bar + scene badge, neeche ticker; captions IG safe zone ke andar.
+Har ~1.7s par naya clean page + naya template (turant page/template cuts), koi continuous hila-dula/rotation effect nahi.
+Voice ek hi lagataar Gemini TTS track mein banti hai (scene-to-scene hiss/breath artifacts nahi).
 
 ## Template rotation
-`themes.ts` mein 8 templates hain. `build_islamic_reel.py` date se seed leke template chunta hai, aur pichhle 5 posts mein jo template use hua wo nahi (`data/islamic_history.json`). Alternate scenes dark/light palette mein aate hain. Naya template: `themes.ts` mein ek entry joDo, bas.
+`themes.ts` mein 8 templates hain. `build_islamic_reel.py` date se seed leke base template chunta hai, aur `IslamicReel.tsx` har ~1.7s par agla template + dark/light palette par switch karta hai. Pichhle 5 posts mein jo base template use hua wo nahi (`data/islamic_history.json`). Naya template: `themes.ts` mein ek entry joDo, bas.
 
 ## Content jodna (bank.json)
 Har item: `id, kind (personality|dua|fact), lane, hook, beats (EXACTLY 5), question, hashtags, reviewed`.
@@ -53,7 +55,7 @@ Workflow: *Islamic Motion Reel*. Pehli baar `workflow_dispatch` se chalao (dry_r
 - QA fail hua to upload nahi hota.
 
 ## QA gate (`qa_video.py`)
-1080x1920 / H.264 / AAC / 24-40s; har second ki frame khaali ya ek-rang to nahi; audio silent nahi aur 2s se lamba silence nahi; contact sheet `islamic_reel.sheet.jpg`.
+1080x1920 / 50fps / H.264 / AAC / 40-45s (38-46s allowed); har second ki frame khaali ya ek-rang to nahi; audio silent nahi aur 2s se lamba silence nahi; contact sheet `islamic_reel.sheet.jpg`.
 
 ## Jaanne wali baatein
 - Voice ki word-timing shabd ki lambai se andaza hoti hai (Gemini TTS word timestamps nahi deta); captions thoDe aage-peechhe ho sakte hain. Zyada exact chahiye to forced alignment (jaise whisper) baad mein jod sakte ho.

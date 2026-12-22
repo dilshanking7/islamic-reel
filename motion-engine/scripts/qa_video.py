@@ -2,7 +2,7 @@
 """QA gate: render ke turant baad, upload se pehle. Fail hua to exit code 1 (workflow upload nahi karega).
 
 Checks:
-  1. ffprobe: 1080x1920, H.264, AAC audio, duration 24-40s
+  1. ffprobe: 1080x1920, 50fps, H.264, AAC audio, duration 40-45s (38-46 allowed)
   2. Har 1 second par frame: khaali/ek-rang wali frame nahi, content area mein detail ho
   3. Audio: silent nahi, beech mein 2s se lamba silence nahi
   4. Contact sheet save (preview)
@@ -13,11 +13,12 @@ import re
 import subprocess
 import sys
 import tempfile
+from fractions import Fraction
 from pathlib import Path
 
 from PIL import Image, ImageStat
 
-MIN_DUR, MAX_DUR = 24.0, 40.0
+MIN_DUR, MAX_DUR = 38.0, 46.0
 
 
 def sh(cmd):
@@ -43,6 +44,9 @@ def main():
             problems.append(f"resolution {v['width']}x{v['height']} (1080x1920 chahiye)")
         if v["codec_name"] != "h264":
             problems.append(f"codec {v['codec_name']} (h264 chahiye)")
+        fps = float(Fraction(v.get("r_frame_rate", "0/1")))
+        if abs(fps - 50.0) > 0.5:
+            problems.append(f"fps {fps:.1f} (50fps chahiye)")
     if not a:
         problems.append("audio stream nahi")
     if not (MIN_DUR <= dur <= MAX_DUR):
@@ -52,7 +56,7 @@ def main():
     tmp = Path(tempfile.mkdtemp())
     sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1,scale=270:-1", str(tmp / "f_%03d.png")])
     frames = sorted(tmp.glob("f_*.png"))
-    if len(frames) < 30:
+    if len(frames) < 38:
         problems.append(f"sirf {len(frames)} frames nikle")
     blank = []
     for i, f in enumerate(frames):
