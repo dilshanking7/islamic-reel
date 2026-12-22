@@ -2,7 +2,9 @@ name: Islamic Motion Reel
 
 on:
   schedule:
-    - cron: "30 6 * * *"    # 12:00 PM IST (dopahar ka slot aapke analytics mein sabse achha tha)
+    - cron: "30 3 * * *"    # 9:00 AM IST
+    - cron: "30 9 * * *"    # 3:00 PM IST
+    - cron: "30 18 * * *"   # 12:00 AM IST (next day)
   workflow_dispatch:
     inputs:
       item_id:
