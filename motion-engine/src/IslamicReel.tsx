@@ -7,9 +7,10 @@ import { getTheme, Palette, TEMPLATE_IDS, Theme } from './islamic/themes';
 import { Background } from './islamic/Background';
 import { Visual, SANS } from './islamic/Visuals';
 import { Captions } from './islamic/Captions';
+import { ArtKind, artFor, topicThemeFor } from './islamic/TopicArt';
 
 const T: any = timeline;
-const PAGE_SEC = 1.7;
+const PAGE_SEC = 2.0;
 const TR = 0.14;
 
 type Page = {
@@ -18,10 +19,10 @@ type Page = {
   end: number;
   themeId: string;
   alt: boolean;
+  art: ArtKind;
   chapter: number;
   title: string;
   ui: any;
-  chunks: any[];
 };
 
 const FONT_FILES: [string, string, string][] = [
@@ -53,64 +54,50 @@ const useFonts = () => {
 };
 
 const palOf = (theme: Theme, alt: boolean): Palette => (alt ? theme.light : theme.dark);
+const shortTag = (s: string, max = 3) => s.replace(/[.,!?:"'’]/g, '').split(/\s+/).filter(Boolean).slice(0, max).join(' ');
 
-const phraseOf = (chunks: any[]): string => {
-  const txt = chunks.map((c) => c.text).join(' ').trim();
-  return txt.length > 90 ? txt.slice(0, 87).trimEnd() + '...' : txt;
-};
-
-const derivePageUi = (scene: any, p: number, chunks: any[]): any => {
-  const ui = scene.ui;
-  const quote = (text: string) => ({ type: 'quote', text, by: scene.title });
-  if (ui.type === 'arabic') {
-    if (p === 1) return quote(ui.meaning);
-    if (p === 2) return quote(ui.translit);
-    return quote(ui.source);
-  }
-  if (ui.type === 'monogram' && p === 1) return quote(ui.tag);
-  if (ui.type === 'number') return quote(p === 1 ? (ui.sub || ui.label) : ui.label);
-  if (ui.type === 'list' || ui.type === 'steps') {
-    const items: string[] = ui.items || [];
-    return quote(items[(p - 1) % Math.max(1, items.length)] || scene.title);
-  }
-  if (ui.type === 'timeline') {
-    const items: [string, string][] = ui.items || [];
-    const [a, b] = items[(p - 1) % Math.max(1, items.length)] || [scene.title, ''];
-    return quote(`${a} — ${b}`);
-  }
-  return quote(phraseOf(chunks) || scene.title);
-};
-
-// Har ~1.7 second par naya clean page + naya template: turant-turant page/template badalta hai,
-// lekin koi continuous hila-dula/rotation/zoom illusion nahi.
+// Har beat (boli gayi line) ka apna topic, apna template, apna background-emblem aur apni caption.
+// Beat ke andar ~2s par clean topic-focus page badalta hai, lekin topic/theme/art wahi rehta hai.
 const buildPages = (scenes: any[], seed: number): Page[] => {
   const pages: Page[] = [];
   scenes.forEach((scene, si) => {
+    const art = artFor(scene);
+    const themeId = topicThemeFor(scene, si, seed, TEMPLATE_IDS);
+    const alt = pages.length % 2 === 1;
+    const ui = scene.ui;
     const dur = scene.end - scene.start;
     const n = Math.max(1, Math.round(dur / PAGE_SEC));
     const step = dur / n;
     for (let p = 0; p < n; p++) {
-      const start = scene.start + p * step;
-      const end = scene.start + (p + 1) * step;
-      const chunks = (scene.chunks || []).filter((c: any) => c.end > start && c.start < end);
-      const gi = pages.length;
+      let pageUi: any;
+      if (p === 0) {
+        if (ui.type === 'hook') pageUi = { type: 'topic', title: scene.title, sub: shortTag(scene.say, 3) };
+        else if (ui.type === 'quote') pageUi = { type: 'topic', title: scene.title, sub: shortTag(ui.text || '', 3) };
+        else pageUi = ui;
+      } else {
+        let sub = shortTag(scene.say.split(/[.,!?]/)[p] || scene.say, 3);
+        if (ui.type === 'arabic') sub = ui.source || '';
+        else if (ui.type === 'list' || ui.type === 'steps') sub = shortTag((ui.items || [])[(p - 1) % Math.max(1, (ui.items || []).length)] || '', 3);
+        else if (ui.type === 'timeline') sub = (ui.items || [])[(p - 1) % Math.max(1, (ui.items || []).length)]?.[0] || '';
+        pageUi = { type: 'topic', title: scene.title, sub };
+      }
       pages.push({
         key: `${scene.id}-${p}`,
-        start,
-        end,
-        themeId: TEMPLATE_IDS[(si * 2 + p + (seed % TEMPLATE_IDS.length)) % TEMPLATE_IDS.length],
-        alt: gi % 2 === 1,
+        start: scene.start + p * step,
+        end: scene.start + (p + 1) * step,
+        themeId,
+        alt,
+        art,
         chapter: scene.chapter,
         title: scene.title,
-        ui: p === 0 ? scene.ui : derivePageUi(scene, p, chunks.length ? chunks : scene.chunks || []),
-        chunks,
+        ui: pageUi,
       });
     }
   });
   return pages;
 };
 
-const Badge: React.FC<{ page: Page; total: number; pal: Palette; theme: Theme; local: number; fps: number }> = ({ page, total, pal, local, fps }) => {
+const Badge: React.FC<{ page: Page; total: number; pal: Palette; local: number; fps: number }> = ({ page, total, pal, local, fps }) => {
   const p = Math.min(1, (local * fps) / 7);
   return (
     <div style={{ position: 'absolute', top: 262, left: 60, right: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between', opacity: p }}>
@@ -128,9 +115,9 @@ const PageLayer: React.FC<{ page: Page; total: number; frame: number; fps: numbe
   const pal = palOf(theme, page.alt);
   return (
     <AbsoluteFill>
-      <Background theme={theme} pal={pal} frame={frame} fps={fps} seed={seed} />
-      <Badge page={page} total={total} pal={pal} theme={theme} local={localT} fps={fps} />
-      <Visual ui={page.ui} pal={pal} theme={theme} t={localT} fps={fps} chunks={page.chunks} />
+      <Background theme={theme} pal={pal} frame={frame} fps={fps} seed={seed} art={page.art} />
+      <Badge page={page} total={total} pal={pal} local={localT} fps={fps} />
+      <Visual ui={page.ui} pal={pal} theme={theme} t={localT} fps={fps} art={page.art} />
     </AbsoluteFill>
   );
 };
@@ -195,8 +182,8 @@ export const IslamicReel: React.FC = () => {
     }
   }
 
-  const showCaptions = !['hook', 'quote', 'arabic'].includes(page.ui.type);
-  const sceneChunks: any[] = scenes[page.chapter - 1]?.chunks || [];
+  const scene = scenes[page.chapter - 1];
+  const sceneChunks: any[] = scene?.chunks || [];
   return (
     <AbsoluteFill style={{ backgroundColor: pal.bg }}>
       {prev && t < 1 && <PageLayer page={prev} total={scenes.length} frame={frame} fps={fps} localT={prev.end - prev.start} seed={T.seed} />}
@@ -205,7 +192,7 @@ export const IslamicReel: React.FC = () => {
       </AbsoluteFill>
 
       <Progress scenes={scenes} time={time} pal={pal} />
-      {showCaptions && <Captions key={page.key} chunks={sceneChunks} time={time} fps={fps} pal={pal} theme={theme} dark={!page.alt} />}
+      <Captions key={scene?.id} chunks={sceneChunks} time={time} fps={fps} pal={pal} theme={theme} art={page.art} label={scene?.title || ''} />
       <Ticker words={T.ticker} frame={frame} pal={pal} />
 
       {T.voice ? <Audio src={staticFile(T.voice)} /> : null}

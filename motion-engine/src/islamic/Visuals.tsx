@@ -1,11 +1,12 @@
 import React from 'react';
 import { interpolate, spring } from 'remotion';
 import type { Palette, Theme } from './themes';
+import { ArtKind, TopicArt } from './TopicArt';
 
 export const SANS = "'PoppinsLocal','Poppins','Segoe UI',system-ui,sans-serif";
 export const ARABIC = "'AmiriLocal','Amiri','Noto Naskh Arabic','Traditional Arabic',serif";
 
-type P = { ui: any; pal: Palette; theme: Theme; t: number; fps: number; stage?: number; chunks?: any[] };
+type P = { ui: any; pal: Palette; theme: Theme; t: number; fps: number; stage?: number; chunks?: any[]; art?: ArtKind };
 
 export const pop = (t: number, fps: number, delay = 0, damping = 18, mass = 0.8) =>
   spring({ frame: Math.max(0, (t - delay) * fps), fps, from: 0, to: 1, config: { damping, mass } });
@@ -265,8 +266,22 @@ export const Cta: React.FC<P> = ({ ui, pal, theme, t, fps }) => {
   );
 };
 
+export const TopicCard: React.FC<P> = ({ ui, pal, theme, t, fps, art }) => {
+  const p = pop(t, fps, 0, 16, 0.8);
+  return (
+    <Center>
+      <div style={{ width: 420, height: 420, borderRadius: 210, background: pal.card, border: `2px solid ${pal.line}`, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: p, transform: `scale(${0.88 + 0.12 * p})`, boxShadow: `0 0 44px ${pal.accent}44` }}>
+        <TopicArt kind={art || 'dua'} color={pal.accent} accent={pal.accent2} size={290} />
+      </div>
+      <div style={{ marginTop: 48, fontFamily: SANS, fontWeight: 800, fontSize: 72, color: pal.fg, textAlign: 'center', lineHeight: 1.14, opacity: pop(t, fps, 0.14), transform: `translateY(${(1 - pop(t, fps, 0.14)) * 30}px)` }}>{ui.title}</div>
+      {ui.sub && <div style={{ marginTop: 18, padding: '10px 30px', borderRadius: 999, background: pal.accent2, color: pal.bg, fontFamily: SANS, fontWeight: 700, fontSize: 30, opacity: pop(t, fps, 0.32) }}>{ui.sub}</div>}
+    </Center>
+  );
+};
+
 export const Visual: React.FC<P> = (props) => {
   switch (props.ui.type) {
+    case 'topic': return <TopicCard {...props} />;
     case 'hook': return <Hook {...props} />;
     case 'monogram': return <Monogram {...props} />;
     case 'number': return <NumberCard {...props} />;

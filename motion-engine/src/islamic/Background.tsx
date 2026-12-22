@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import type { Palette, Theme } from './themes';
+import { ArtKind, TopicArt } from './TopicArt';
 
 const Star: React.FC<{ cx: number; cy: number; r: number; stroke: string; w: number }> = ({ cx, cy, r, stroke, w }) => {
   const pts: string[] = [];
@@ -29,7 +30,7 @@ const PatternTile: React.FC<{ kind: Theme['pattern']; c: string }> = ({ kind, c 
   }
 };
 
-export const Background: React.FC<{ theme: Theme; pal: Palette; frame: number; fps: number; seed: number }> = ({ theme, pal }) => {
+export const Background: React.FC<{ theme: Theme; pal: Palette; frame: number; fps: number; seed: number; art?: ArtKind }> = ({ theme, pal, art }) => {
   const S = 220;
   return (
     <AbsoluteFill style={{ background: `linear-gradient(165deg, ${pal.bg} 0%, ${pal.bg2} 100%)` }}>
@@ -53,6 +54,16 @@ export const Background: React.FC<{ theme: Theme; pal: Palette; frame: number; f
           <Star cx={0} cy={0} r={380} stroke={pal.accent2} w={2} />
         </g>
       </svg>
+      {art && (
+        <>
+          <div style={{ position: 'absolute', left: 180, top: 520, opacity: 0.14, pointerEvents: 'none' }}>
+            <TopicArt kind={art} color={pal.accent} accent={pal.accent2} size={720} />
+          </div>
+          <div style={{ position: 'absolute', right: 70, top: 300, opacity: 0.35, pointerEvents: 'none' }}>
+            <TopicArt kind={art} color={pal.accent2} accent={pal.accent} size={110} />
+          </div>
+        </>
+      )}
     </AbsoluteFill>
   );
 };

@@ -12,7 +12,8 @@ motion-engine/
   scripts/post_islamic.py           # Instagram upload + history
   scripts/preview_sheet.py          # local preview (nakli voice, stills ki sheet)
   src/IslamicReel.tsx               # main composition
-  src/islamic/themes.ts             # 8 templates (palette, pattern, card, caption, transition)
+   src/islamic/themes.ts             # 8 templates (palette, pattern, card, caption, transition)
+   src/islamic/TopicArt.tsx          # topic-matched SVG emblems (dua, dargah, taj, minar, gateway, book, music...)
   src/islamic/Background.tsx        # Islamic geometric patterns (sirf shapes)
   src/islamic/Visuals.tsx           # layouts: hook, monogram, number, list, steps, timeline, quote, arabic, question, cta
   src/islamic/Captions.tsx          # word-by-word captions (4 styles)
@@ -25,11 +26,12 @@ motion-engine/
 ## Video ka structure (40-45 sec, 1080x1920, 50fps)
 1 Hook → 2-6 (item ke 5 beats) → 7 Sawaal (engagement) → 8 CTA (save/share/follow).
 Upar progress bar + scene badge, neeche ticker; captions IG safe zone ke andar.
-Har ~1.7s par naya clean page + naya template (turant page/template cuts), koi continuous hila-dula/rotation effect nahi.
+Har boli gayi line (beat) ka apna topic, template, background-watermark aur topic-emblem/logo; beat ke andar ~2s par clean topic-focus page badalta hai, koi continuous hila-dula/rotation effect nahi.
+Caption alag floating text nahi: template ke andar card style mein, topic logo ke saath, aur jaise-jaise shabd bole jaate hain colour hota jaata hai.
 Voice ek hi lagataar Gemini TTS track mein banti hai (scene-to-scene hiss/breath artifacts nahi).
 
 ## Template rotation
-`themes.ts` mein 8 templates hain. `build_islamic_reel.py` date se seed leke base template chunta hai, aur `IslamicReel.tsx` har ~1.7s par agla template + dark/light palette par switch karta hai. Pichhle 5 posts mein jo base template use hua wo nahi (`data/islamic_history.json`). Naya template: `themes.ts` mein ek entry joDo, bas.
+`themes.ts` mein 8 templates hain. `TopicArt.tsx` har beat ke topic se emblem aur template chunta hai (dua, dargah, taj, minar, gateway, book, music...), aur `IslamicReel.tsx` har beat par dark/light palette alternate karta hai. Pichhle 5 posts mein jo base template use hua wo nahi (`data/islamic_history.json`). Naya template: `themes.ts` mein ek entry joDo, bas.
 
 ## Content jodna (bank.json)
 Har item: `id, kind (personality|dua|fact), lane, hook, beats (EXACTLY 5), question, hashtags, reviewed`.
