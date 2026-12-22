@@ -2,7 +2,7 @@
 """QA gate: render ke turant baad, upload se pehle. Fail hua to exit code 1 (workflow upload nahi karega).
 
 Checks:
-  1. ffprobe: 1080x1920, H.264, AAC audio, duration 38-46s
+  1. ffprobe: 1080x1920, H.264, AAC audio, duration 24-40s
   2. Har 1 second par frame: khaali/ek-rang wali frame nahi, content area mein detail ho
   3. Audio: silent nahi, beech mein 2s se lamba silence nahi
   4. Contact sheet save (preview)
@@ -17,7 +17,7 @@ from pathlib import Path
 
 from PIL import Image, ImageStat
 
-MIN_DUR, MAX_DUR = 38.0, 46.0
+MIN_DUR, MAX_DUR = 24.0, 40.0
 
 
 def sh(cmd):

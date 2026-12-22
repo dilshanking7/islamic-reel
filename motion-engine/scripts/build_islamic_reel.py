@@ -45,12 +45,12 @@ HOOK_TITLE = {"dua": "Aaj Ki Dua", "personality": "Mashoor Shakhsiyat", "fact": 
 def load_cfg():
     cfg = {
         "handle": "@dilshan.islamicfacts",
-        "voice_speed": 1.05,
-        "target_min": 40.0,
-        "target_max": 45.0,
-        "head": 0.15,
-        "gap": 0.28,
-        "tail": 1.0,
+        "voice_speed": 1.22,
+        "target_min": 28.0,
+        "target_max": 36.0,
+        "head": 0.08,
+        "gap": 0.10,
+        "tail": 0.35,
         "dedupe_days": 60,
         "template_no_repeat": 5,
         "music": "none",
@@ -184,10 +184,18 @@ def tts_fake(text, out_wav):
 
 
 def process(raw, out, speed):
-    af = (f"atempo={speed:.4f},silenceremove=start_periods=1:start_threshold=-45dB:detection=peak,"
-          "areverse,silenceremove=start_periods=1:start_threshold=-45dB:detection=peak,areverse")
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", af, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(out)])
-    return dur_of(out)
+    clean = ("highpass=f=80,lowpass=f=11000,afftdn=nr=14,"
+             "agate=threshold=0.01:ratio=4:attack=5:release=50,")
+    tail = (f"atempo={speed:.4f},silenceremove=start_periods=1:start_threshold=-42dB:detection=peak,"
+            "areverse,silenceremove=start_periods=1:start_threshold=-42dB:detection=peak,areverse")
+    for prefix in (clean, ""):
+        try:
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", prefix + tail,
+                 "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(out)])
+            return dur_of(out)
+        except subprocess.CalledProcessError:
+            if not prefix:
+                raise
 
 
 def silence(path, d):
@@ -306,7 +314,14 @@ def main():
     cat = work / "cat.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(cat)])
     voice = AUDIO / "islamic_voice.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cat), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2", str(voice)])
+    for af in ("afftdn=nr=10,agate=threshold=0.008:ratio=3:attack=5:release=40,loudnorm=I=-16:TP=-1.5:LRA=11",
+               "loudnorm=I=-16:TP=-1.5:LRA=11"):
+        try:
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cat), "-af", af, "-ar", "44100", "-ac", "2", str(voice)])
+            break
+        except subprocess.CalledProcessError:
+            if af.startswith("loudnorm"):
+                raise
 
     music = None
     mode = os.environ.get("MUSIC", cfg["music"])

@@ -22,7 +22,7 @@ motion-engine/
 ```
 `src/Root.tsx` mein `IslamicReel` composition register hui hai.
 
-## Video ka structure (40-45 sec, 1080x1920, 30fps)
+## Video ka structure (28-36 sec, 1080x1920, 30fps)
 1 Hook → 2-6 (item ke 5 beats) → 7 Sawaal (engagement) → 8 CTA (save/share/follow).
 Upar progress bar + scene badge, neeche ticker; captions IG safe zone ke andar.
 
@@ -53,7 +53,7 @@ Workflow: *Islamic Motion Reel*. Pehli baar `workflow_dispatch` se chalao (dry_r
 - QA fail hua to upload nahi hota.
 
 ## QA gate (`qa_video.py`)
-1080x1920 / H.264 / AAC / 38-46s; har second ki frame khaali ya ek-rang to nahi; audio silent nahi aur 2s se lamba silence nahi; contact sheet `islamic_reel.sheet.jpg`.
+1080x1920 / H.264 / AAC / 24-40s; har second ki frame khaali ya ek-rang to nahi; audio silent nahi aur 2s se lamba silence nahi; contact sheet `islamic_reel.sheet.jpg`.
 
 ## Jaanne wali baatein
 - Voice ki word-timing shabd ki lambai se andaza hoti hai (Gemini TTS word timestamps nahi deta); captions thoDe aage-peechhe ho sakte hain. Zyada exact chahiye to forced alignment (jaise whisper) baad mein jod sakte ho.

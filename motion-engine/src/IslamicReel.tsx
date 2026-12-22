@@ -54,13 +54,26 @@ const Badge: React.FC<{ scene: any; total: number; pal: Palette; theme: Theme; l
   );
 };
 
+const STAGE = 1.7;
+
 const SceneLayer: React.FC<{ scene: any; total: number; theme: Theme; frame: number; fps: number; localT: number; seed: number }> = ({ scene, total, theme, frame, fps, localT, seed }) => {
   const pal = palOf(theme, scene);
+  const stage = Math.floor(localT / STAGE);
+  const phase = (localT % STAGE) / STAGE;
+  const punch = phase < 0.18 ? 1 - phase / 0.18 : 0;
+  const zoom = 1 + 0.035 * Math.sin(localT * 1.8) + punch * 0.025;
+  const panX = 10 * Math.sin(localT * 0.9);
+  const panY = 8 * Math.cos(localT * 1.1);
   return (
     <AbsoluteFill>
       <Background theme={theme} pal={pal} frame={frame} fps={fps} seed={seed} />
-      <Badge scene={scene} total={total} pal={pal} theme={theme} local={localT} fps={fps} />
-      <Visual ui={scene.ui} pal={pal} theme={theme} t={localT} fps={fps} />
+      <AbsoluteFill style={{ transform: `scale(${zoom}) translate(${panX}px, ${panY}px)` }}>
+        <Badge scene={scene} total={total} pal={pal} theme={theme} local={localT} fps={fps} />
+        <Visual ui={scene.ui} pal={pal} theme={theme} t={localT} fps={fps} stage={stage} chunks={scene.chunks} />
+      </AbsoluteFill>
+      {punch > 0 && (
+        <AbsoluteFill style={{ pointerEvents: 'none', opacity: punch * 0.16, background: `linear-gradient(120deg, transparent 20%, ${pal.accent2} 50%, transparent 80%)`, transform: `translateX(${(1 - punch) * 60 - 30}px)` }} />
+      )}
     </AbsoluteFill>
   );
 };
@@ -69,7 +82,7 @@ const Ticker: React.FC<{ words: string[]; frame: number; pal: Palette }> = ({ wo
   // Har shabd ek fixed-width cell mein, taaki loop bina jhatke ke ghoome.
   const CELL = 380;
   const unit = words.length * CELL;
-  const x = -((frame * 2.4) % unit);
+  const x = -((frame * 4.4) % unit);
   const reps = Math.ceil(1080 / unit) + 2;
   const cells: React.ReactNode[] = [];
   for (let r = 0; r < reps; r++) {
@@ -114,7 +127,7 @@ export const IslamicReel: React.FC = () => {
   const localT = time - scene.start;
   const pal = palOf(theme, scene);
 
-  const TR = 0.5; // transition seconds
+  const TR = 0.28; // transition seconds
   const p = prev ? interpolate(localT, [0, TR], [0, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) }) : 1;
   let style: React.CSSProperties = {};
   if (p < 1) {
@@ -137,7 +150,7 @@ export const IslamicReel: React.FC = () => {
       </AbsoluteFill>
 
       <Progress scenes={scenes} time={time} pal={pal} />
-      <Captions chunks={scene.chunks} time={time} fps={fps} pal={pal} theme={theme} dark={dark} />
+      {scene.ui.type !== 'hook' && <Captions chunks={scene.chunks} time={time} fps={fps} pal={pal} theme={theme} dark={dark} />}
       <Ticker words={T.ticker} frame={frame} pal={pal} />
 
       {T.voice ? <Audio src={staticFile(T.voice)} /> : null}
