@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "render": "remotion render MotionReel out/motion_demo.mp4 --codec=h264 --pixel-format=yuv420p --audio-audio-codec=aac"
+    "render": "remotion render MotionReel out/motion_demo.mp4 --codec=h264 --pixel-format=yuv420p --audio-audio-codec=aac",
+    "islamic:build": "python scripts/build_islamic_reel.py",
+    "islamic:render": "remotion render IslamicReel out/islamic_reel.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --concurrency=2",
+    "islamic:studio": "remotion studio src/index.tsx"
   },
   "dependencies": {
     "remotion": "^4.0.0",

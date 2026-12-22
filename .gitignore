@@ -29,3 +29,6 @@ data/runs.json
 data/health.json
 data/experiments.json
 engage_state.json
+motion-engine/out/
+motion-engine/public/audio/
+motion-engine/node_modules/

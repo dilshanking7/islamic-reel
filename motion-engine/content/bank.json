@@ -1,0 +1,228 @@
+{
+  "_readme": "Har item mein: hook + EXACTLY 5 beats. 'say' = voiceover (Roman Hinglish, Arabic script kabhi nahi). Arabic sirf 'arabic' ui mein, exact text. 'reviewed': false jab tak aap khud ya kisi aalim se verify na kar lein. REQUIRE_REVIEWED=1 set karoge to sirf reviewed:true items hi banenge. Kisi insaan ka chehra/tasveer kabhi nahi: personalities ke liye monogram (initials) use hota hai.",
+  "items": [
+    {
+      "id": "p-kalam", "kind": "personality", "lane": "Hindustan ke roshan sitare", "reviewed": false,
+      "monogram": "APJ",
+      "hook": "Akhbaar bechne wala ladka, Hindustan ka President kaise bana?",
+      "beats": [
+        {"title": "Kaun The", "say": "Ye the Dr. A.P.J. Abdul Kalam. Rameswaram ke ek saade Muslim parivar mein paida hue.",
+         "ui": {"type": "monogram", "name": "Dr. A.P.J. Abdul Kalam", "tag": "Rameswaram, Tamil Nadu"}},
+        {"title": "Bachpan", "say": "Bachpan mein ghar ka kharcha chalane ke liye akhbaar baante. Unke walid kashti chalate aur masjid mein imaam the.",
+         "ui": {"type": "list", "items": ["Akhbaar baante", "Walid: kashti wale", "Walid: masjid ke imaam"]}},
+        {"title": "Kaam", "say": "Padhai ke baad DRDO aur ISRO mein scientist bane. Hindustan ke rocket aur missile programs mein bada role raha. Isliye Missile Man kehlaye.",
+         "ui": {"type": "list", "items": ["DRDO", "ISRO", "Missile Man"]}},
+        {"title": "Sab Se Bada Ohda", "say": "Do hazaar do se do hazaar saat tak gyarahwein President rahe. Bharat Ratna bhi mila.",
+         "ui": {"type": "number", "value": "11", "suffix": "th", "label": "Hindustan ke President", "sub": "2002 se 2007"}},
+        {"title": "Seekh", "say": "Unki zindagi ek hi baat sikhati hai. Haalat chhote hon, ya sapne bade, mehnat aur ilm rasta bana dete hain.",
+         "ui": {"type": "quote", "text": "Mehnat aur ilm se rasta banta hai", "by": "Dr. Kalam ki zindagi ka sabaq"}}
+      ],
+      "question": "Dr. Kalam ki kaun si baat aapko sabse zyada inspire karti hai?",
+      "hashtags": ["APJAbdulKalam", "MissileMan", "IndianMuslims", "Inspiration"]
+    },
+    {
+      "id": "p-azad", "kind": "personality", "lane": "Hindustan ke roshan sitare", "reviewed": false,
+      "monogram": "MAA",
+      "hook": "Makkah mein paida hua shakhs, Hindustan ka pehla Education Minister kaise bana?",
+      "beats": [
+        {"title": "Kaun The", "say": "Maulana Abul Kalam Azad. Unka janm Makkah mein hua, lekin dil Hindustan ke liye dhadka.",
+         "ui": {"type": "monogram", "name": "Maulana Abul Kalam Azad", "tag": "Aalim, Sahafi, Azaadi ke sipahi"}},
+        {"title": "Qalam Ki Taqat", "say": "Unhone Al-Hilal naam ka akhbaar nikaala, jisne azaadi ki aawaz ko tez kiya.",
+         "ui": {"type": "number", "value": "1912", "suffix": "", "label": "Al-Hilal shuru hua", "sub": "Azaadi ki aawaz"}},
+        {"title": "Azaad Hindustan Mein", "say": "Azaadi ke baad wo pehle Education Minister bane. Unke daur mein IIT Kharagpur, UGC aur Sahitya Akademi jaise idare bane.",
+         "ui": {"type": "list", "items": ["IIT Kharagpur", "UGC", "Sahitya Akademi"]}},
+        {"title": "Yaad Mein", "say": "Unke janmdin, gyarah November ko, National Education Day manaya jata hai.",
+         "ui": {"type": "number", "value": "11", "suffix": " Nov", "label": "National Education Day", "sub": "Unka janmdin"}},
+        {"title": "Seekh", "say": "Taleem sabse badi taqat hai. Jo qaum padhti hai, wahi aage badhti hai.",
+         "ui": {"type": "quote", "text": "Taleem sabse badi taqat hai", "by": "Maulana Azad ka paigham"}}
+      ],
+      "question": "Aap apne bachon ko padhai ke liye kya sikhate ho? Comment karo.",
+      "hashtags": ["MaulanaAzad", "NationalEducationDay", "IndianHistory", "Taleem"]
+    },
+    {
+      "id": "p-syed", "kind": "personality", "lane": "Hindustan ke roshan sitare", "reviewed": false,
+      "monogram": "SSA",
+      "hook": "Ek college ne poori qaum ki taqdeer kaise badli?",
+      "beats": [
+        {"title": "Kaun The", "say": "Sir Syed Ahmad Khan. Dilli mein paida hue aur taleem ko apni zindagi ka maqsad bana liya.",
+         "ui": {"type": "monogram", "name": "Sir Syed Ahmad Khan", "tag": "Taleemi islaah ke rahnuma"}},
+        {"title": "Sab Se Badi Soch", "say": "Unka maanna tha ke jadeed ilm aur deeni samajh saath chal sakte hain.",
+         "ui": {"type": "list", "items": ["Jadeed ilm", "Science aur zubaanein", "Qaum ki taraqqi"]}},
+        {"title": "Aligarh", "say": "Unhone athaarah sau pachattar mein Aligarh mein Muhammadan Anglo-Oriental College shuru kiya.",
+         "ui": {"type": "number", "value": "1875", "suffix": "", "label": "Aligarh mein college shuru", "sub": "Aage chal kar AMU bana"}},
+        {"title": "Aaj", "say": "Wahi college aage chal kar Aligarh Muslim University bani, jo aaj bhi hazaron talebilmon ko padhati hai.",
+         "ui": {"type": "timeline", "items": [["1875", "College ki buniyaad"], ["1920", "University ban gayi"], ["Aaj", "Hazaron students"]]}},
+        {"title": "Seekh", "say": "Ek sahi idara, ek poori nasl badal sakta hai.",
+         "ui": {"type": "quote", "text": "Ek sahi idara poori nasl badal deta hai", "by": "Sir Syed ki kahani"}}
+      ],
+      "question": "Aapke shehar mein kaunsa idara taleem ke liye sabse achha kaam kar raha hai?",
+      "hashtags": ["SirSyed", "AMU", "Aligarh", "IndianHistory"]
+    },
+    {
+      "id": "p-zakir", "kind": "personality", "lane": "Hindustan ke roshan sitare", "reviewed": false,
+      "monogram": "ZH",
+      "hook": "Ek ustaad, jo Hindustan ka teesra President bana. Kaun?",
+      "beats": [
+        {"title": "Kaun The", "say": "Dr. Zakir Husain. Taleem ke maahir aur Hindustan ke teesre President.",
+         "ui": {"type": "monogram", "name": "Dr. Zakir Husain", "tag": "Ustaad, Rahnuma, President"}},
+        {"title": "Jamia", "say": "Unhone Jamia Millia Islamia ki buniyaad rakhne walon mein ahem kirdaar nibhaya.",
+         "ui": {"type": "number", "value": "1920", "suffix": "", "label": "Jamia Millia Islamia ki shuruaat", "sub": "Taleem azaadi ke liye"}},
+        {"title": "Bada Ohda", "say": "Unnees sau satsath mein wo Hindustan ke teesre President bane.",
+         "ui": {"type": "number", "value": "3", "suffix": "rd", "label": "Hindustan ke President", "sub": "1967 se 1969"}},
+        {"title": "Sammaan", "say": "Unnees sau teresath mein Bharat Ratna se nawaze gaye.",
+         "ui": {"type": "list", "items": ["Taleem ke maahir", "Jamia ke bani", "Bharat Ratna"]}},
+        {"title": "Seekh", "say": "Ek ustaad ki soch, poore mulk ka raasta bana sakti hai.",
+         "ui": {"type": "quote", "text": "Ustaad ki soch, mulk ka raasta", "by": "Dr. Zakir Husain ki zindagi"}}
+      ],
+      "question": "Aapke sabse pasandida ustaad kaun the? Naam comment karo.",
+      "hashtags": ["ZakirHusain", "JamiaMilliaIslamia", "Teacher", "IndianHistory"]
+    },
+    {
+      "id": "p-ajmal", "kind": "personality", "lane": "Hindustan ke roshan sitare", "reviewed": false,
+      "monogram": "HAK",
+      "hook": "Dilli ka ek hakeem, jisne ilaaj aur taleem dono ko roshan kiya.",
+      "beats": [
+        {"title": "Kaun The", "say": "Hakeem Ajmal Khan. Dilli ke mashhoor Unani tabeeb.",
+         "ui": {"type": "monogram", "name": "Hakeem Ajmal Khan", "tag": "Unani tabeeb, Dilli"}},
+        {"title": "Ilaaj", "say": "Unhone Dilli mein Tibbiya College shuru karaya, taaki Unani tibb ki taleem aage badhe.",
+         "ui": {"type": "list", "items": ["Unani tibb", "Tibbiya College, Dilli", "Taleem aur ilaaj"]}},
+        {"title": "Jamia", "say": "Wo Jamia Millia Islamia ke pehle chancellor bhi rahe.",
+         "ui": {"type": "number", "value": "1920", "suffix": "", "label": "Jamia ki shuruaat", "sub": "Pehle chancellor: Hakeem Ajmal Khan"}},
+        {"title": "Kirdaar", "say": "Ilaaj ho ya taleem, unka maqsad ek hi tha. Insaan ki khidmat.",
+         "ui": {"type": "list", "items": ["Ilaaj", "Taleem", "Khidmat"]}},
+        {"title": "Seekh", "say": "Hunar jab khidmat ke liye ho, to wo ibadat jaisa ban jata hai.",
+         "ui": {"type": "quote", "text": "Hunar jab khidmat ke liye ho, ibadat ban jata hai", "by": "Hakeem Ajmal Khan ki zindagi"}}
+      ],
+      "question": "Aap apne hunar se kisi ki kya madad karte ho? Comment karo.",
+      "hashtags": ["HakimAjmalKhan", "Unani", "Delhi", "IndianHistory"]
+    },
+    {
+      "id": "p-biruni", "kind": "personality", "lane": "Ilm ka safar", "reviewed": false,
+      "monogram": "ABR",
+      "hook": "Ek aalim, jisne Sanskrit seekhi aur Hindustan ko samjha. Kaun?",
+      "beats": [
+        {"title": "Kaun The", "say": "Al-Biruni. Hazaar saal pehle ke bade scientist aur ilm ke shaidai.",
+         "ui": {"type": "monogram", "name": "Al-Biruni", "tag": "Scientist aur safar ke aalim"}},
+        {"title": "Hindustan Aaye", "say": "Wo Hindustan aaye, yahan ke logon se mile, aur Sanskrit seekhi.",
+         "ui": {"type": "list", "items": ["Hindustan ka safar", "Sanskrit seekhi", "Logon se mile"]}},
+        {"title": "Kitab", "say": "Unhone Kitab al-Hind likhi, jisme Hindustan ke ilm, tehzeeb aur samaj ka zikr hai.",
+         "ui": {"type": "number", "value": "1030", "suffix": "", "label": "Kitab al-Hind ke aas-paas", "sub": "Hindustan ka ilmi tazkira"}},
+        {"title": "Soch", "say": "Unhone doosri tehzeebon ko samajhne ki koshish ki, bina jaldbaazi ke.",
+         "ui": {"type": "list", "items": ["Sunna", "Samajhna", "Phir likhna"]}},
+        {"title": "Seekh", "say": "Doosre ko samajhna bhi ilm ka ek hissa hai.",
+         "ui": {"type": "quote", "text": "Samajhna bhi ilm ka hissa hai", "by": "Al-Biruni ka tareeqa"}}
+      ],
+      "question": "Aapne haal mein koi nayi cheez seekhi? Comment mein batao.",
+      "hashtags": ["AlBiruni", "IslamicScholars", "Science", "KitabAlHind"]
+    },
+    {
+      "id": "d-zidni", "kind": "dua", "lane": "Dua ki Fazilat", "reviewed": false,
+      "hook": "Padhai mein dil na lage to ye chhoti si dua padho.",
+      "beats": [
+        {"title": "Dua", "say": "Ye dua Quran mein hai. Surah Taha, ayat ek sau chaudah.",
+         "ui": {"type": "arabic", "arabic": "رَبِّ زِدْنِي عِلْمًا", "translit": "Rabbi zidni ilma", "meaning": "Aye mere Rab, mere ilm mein izafa farma.", "source": "Quran 20:114"}},
+        {"title": "Matlab", "say": "Matlab saaf hai. Aye Allah, mere ilm mein izafa kar.",
+         "ui": {"type": "quote", "text": "Aye mere Rab, mere ilm mein izafa farma", "by": "Surah Taha 20:114"}},
+        {"title": "Kab Padhein", "say": "Padhai shuru karne se pehle, ya jab samajh na aaye.",
+         "ui": {"type": "list", "items": ["Padhai se pehle", "Exam ki tayyari", "Kuch naya seekhte waqt"]}},
+        {"title": "Chhota Amal", "say": "Dua ke saath koshish bhi zaroori hai. Aaj bas bees minute dil laga kar padho.",
+         "ui": {"type": "number", "value": "20", "suffix": " min", "label": "Aaj ka chhota target", "sub": "Dua + koshish"}},
+        {"title": "Seekh", "say": "Ilm mangna bhi ek dua hai. Aur seekhna ek ibadat.",
+         "ui": {"type": "quote", "text": "Ilm mangna bhi dua hai", "by": "Yaad rakhein"}}
+      ],
+      "question": "Aap ye dua kitne logon ko yaad dilaoge? Tag karo.",
+      "hashtags": ["Dua", "Quran", "IslamicReminder", "Ilm"]
+    },
+    {
+      "id": "d-hasana", "kind": "dua", "lane": "Dua ki Fazilat", "reviewed": false,
+      "hook": "Duniya aur aakhirat dono ki bhalai ek hi dua mein.",
+      "beats": [
+        {"title": "Dua", "say": "Ye Quran ki ek jaami dua hai. Surah Baqarah, ayat do sau ek.",
+         "ui": {"type": "arabic", "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "translit": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina azaban-nar", "meaning": "Aye hamare Rab, hamein duniya mein bhalai de, aakhirat mein bhalai de, aur hamein aag ke azaab se bacha.", "source": "Quran 2:201"}},
+        {"title": "Matlab", "say": "Aye hamare Rab, hamein duniya mein bhi bhalai de, aakhirat mein bhi, aur hamein jahannam ke azaab se bacha.",
+         "ui": {"type": "list", "items": ["Duniya ki bhalai", "Aakhirat ki bhalai", "Azaab se hifazat"]}},
+        {"title": "Khaas Kya Hai", "say": "Is ek dua mein zindagi ki zaroorat bhi hai, aur aakhirat ki fikr bhi.",
+         "ui": {"type": "number", "value": "1", "suffix": " dua", "label": "Dono jahan ki bhalai", "sub": "Chhoti, par jaami"}},
+        {"title": "Kab Padhein", "say": "Subah, shaam, ya kisi bhi waqt. Dil se maango.",
+         "ui": {"type": "list", "items": ["Subah", "Shaam", "Kisi bhi waqt"]}},
+        {"title": "Seekh", "say": "Dua mein bhalai maango, aur apne amal mein bhi bhalai laao.",
+         "ui": {"type": "quote", "text": "Dua bhi maango, amal bhi karo", "by": "Yaad rakhein"}}
+      ],
+      "question": "Aapko Quran ki kaun si dua sabse zyada pasand hai? Comment karo.",
+      "hashtags": ["Dua", "Quran", "Rabbana", "IslamicReminder"]
+    },
+    {
+      "id": "d-hasbunallah", "kind": "dua", "lane": "Dua ki Fazilat", "reviewed": false,
+      "hook": "Pareshani badh jaye to bas ye ek jumla yaad rakho.",
+      "beats": [
+        {"title": "Dua", "say": "Ye Quran ka jumla hai. Surah Aal-e-Imran, ayat ek sau tirahttar.",
+         "ui": {"type": "arabic", "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", "translit": "Hasbunallahu wa ni'mal wakil", "meaning": "Hamare liye Allah kaafi hai, aur wo behtareen kaarsaaz hai.", "source": "Quran 3:173"}},
+        {"title": "Matlab", "say": "Hamare liye Allah kaafi hai, aur wahi behtareen kaarsaaz hai.",
+         "ui": {"type": "quote", "text": "Allah hamare liye kaafi hai", "by": "Surah Aal-e-Imran 3:173"}},
+        {"title": "Kab Padhein", "say": "Jab dil ghabrae, ya koi mushkil saamne ho.",
+         "ui": {"type": "list", "items": ["Ghabrahat mein", "Mushkil ke waqt", "Dil bhaari ho to"]}},
+        {"title": "Tawakkul", "say": "Tawakkul ka matlab haath par haath rakhna nahi. Koshish karo, aur nateeja Allah par chhodo.",
+         "ui": {"type": "steps", "items": ["Koshish", "Dua", "Bharosa"]}},
+        {"title": "Seekh", "say": "Jab bharosa sahi jagah ho, to dil halka ho jata hai.",
+         "ui": {"type": "quote", "text": "Bharosa sahi jagah ho to dil halka hota hai", "by": "Yaad rakhein"}}
+      ],
+      "question": "Mushkil waqt mein aap sabse pehle kya padhte ho? Comment karo.",
+      "hashtags": ["Hasbunallah", "Tawakkul", "Dua", "IslamicReminder"]
+    },
+    {
+      "id": "d-sadr", "kind": "dua", "lane": "Dua ki Fazilat", "reviewed": false,
+      "hook": "Bolne se pehle dil ghabrata hai? Ye dua padho.",
+      "beats": [
+        {"title": "Dua", "say": "Ye Hazrat Musa ki dua hai. Surah Taha, ayat paiseeswi aur chhabbeeswi.",
+         "ui": {"type": "arabic", "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي", "translit": "Rabbi ishrah li sadri wa yassir li amri", "meaning": "Aye mere Rab, mera seena khol de aur mera kaam aasaan kar de.", "source": "Quran 20:25-26"}},
+        {"title": "Matlab", "say": "Aye mere Rab, mera seena khol de, aur mere kaam ko aasaan kar de.",
+         "ui": {"type": "list", "items": ["Seena khol de", "Kaam aasaan kar de", "Himmat de"]}},
+        {"title": "Kab Padhein", "say": "Interview, presentation, ya koi bhi bada kaam shuru karne se pehle.",
+         "ui": {"type": "list", "items": ["Interview se pehle", "Presentation se pehle", "Bada kaam shuru karte waqt"]}},
+        {"title": "Chhota Amal", "say": "Dua ke baad gehri saans lo, aur pehla qadam uthao.",
+         "ui": {"type": "steps", "items": ["Dua", "Gehri saans", "Pehla qadam"]}},
+        {"title": "Seekh", "say": "Himmat maangna bhi dua hai. Allah aasaani karta hai.",
+         "ui": {"type": "quote", "text": "Himmat maangna bhi dua hai", "by": "Yaad rakhein"}}
+      ],
+      "question": "Aapko kis kaam se pehle sabse zyada ghabrahat hoti hai? Comment karo.",
+      "hashtags": ["Dua", "Quran", "Confidence", "IslamicReminder"]
+    },
+    {
+      "id": "d-sleep", "kind": "dua", "lane": "Dua ki Fazilat", "reviewed": false,
+      "hook": "Sone se pehle ek chhoti dua, jo aksar log bhool jaate hain.",
+      "beats": [
+        {"title": "Dua", "say": "Ye sone ki dua hai. Sahih Bukhari, hadees chhe hazaar teen sau chaubees.",
+         "ui": {"type": "arabic", "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "translit": "Bismika Allahumma amutu wa ahya", "meaning": "Aye Allah, tere hi naam se marta hoon aur jeeta hoon.", "source": "Sahih Bukhari 6324"}},
+        {"title": "Matlab", "say": "Aye Allah, tere hi naam se marta hoon, aur tere hi naam se jeeta hoon.",
+         "ui": {"type": "quote", "text": "Tere hi naam se marta aur jeeta hoon", "by": "Sahih Bukhari 6324"}},
+        {"title": "Kab Padhein", "say": "Raat ko bistar par jaate waqt.",
+         "ui": {"type": "list", "items": ["Bistar par jaate waqt", "Phone side mein", "Dil ko sukoon"]}},
+        {"title": "Chhota Amal", "say": "Aaj raat phone rakh do, aur ye dua padh kar sone chalo.",
+         "ui": {"type": "steps", "items": ["Phone side mein", "Dua padho", "Sukoon se so jao"]}},
+        {"title": "Seekh", "say": "Din ka aakhri khayal, Allah ke naam ka ho.",
+         "ui": {"type": "quote", "text": "Din ka aakhri khayal Allah ke naam ka ho", "by": "Yaad rakhein"}}
+      ],
+      "question": "Aap sone se pehle kya padhte ho? Comment karo.",
+      "hashtags": ["Dua", "NightRoutine", "Sunnah", "IslamicReminder"]
+    },
+    {
+      "id": "f-fatima", "kind": "fact", "lane": "Ilm ka safar", "reviewed": false,
+      "monogram": "FF",
+      "hook": "Duniya ki sabse purani university ek Muslim aurat ne banwai. Jaante ho?",
+      "beats": [
+        {"title": "Kaun Thi", "say": "Fatima al-Fihri. Wo Fez, Morocco ki rehne wali thi.",
+         "ui": {"type": "monogram", "name": "Fatima al-Fihri", "tag": "Fez, Morocco"}},
+        {"title": "Kya Banwaya", "say": "Unhone aath sau unsath mein Al-Qarawiyyin masjid aur madrasa ki buniyaad rakhi.",
+         "ui": {"type": "number", "value": "859", "suffix": " CE", "label": "Al-Qarawiyyin ki buniyaad", "sub": "Fez, Morocco"}},
+        {"title": "Aage Chal Kar", "say": "Wo madrasa aage chal kar University ban gaya, jise duniya ki sabse purani chalti hui degree dene wali university maana jata hai.",
+         "ui": {"type": "list", "items": ["Masjid", "Madrasa", "University"]}},
+        {"title": "Kyun Khaas", "say": "Ye batata hai ke Muslim samaj mein taleem ke liye aurat ka kirdaar bhi bahut bada raha hai.",
+         "ui": {"type": "list", "items": ["Taleem ki khidmat", "Samaj ke liye", "Sadiyon tak asar"]}},
+        {"title": "Seekh", "say": "Ek neik niyat, sadiyon tak roshni bhej sakti hai.",
+         "ui": {"type": "quote", "text": "Ek neik niyat, sadiyon ki roshni", "by": "Fatima al-Fihri ki kahani"}}
+      ],
+      "question": "Aap kis aurat ko apna role model maante ho? Comment karo.",
+      "hashtags": ["FatimaAlFihri", "Qarawiyyin", "WomenInIslam", "IslamicHistory"]
+    }
+  ]
+}

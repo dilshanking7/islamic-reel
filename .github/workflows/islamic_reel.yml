@@ -1,0 +1,117 @@
+name: Islamic Motion Reel
+
+on:
+  schedule:
+    - cron: "30 6 * * *"    # 12:00 PM IST (dopahar ka slot aapke analytics mein sabse achha tha)
+  workflow_dispatch:
+    inputs:
+      item_id:
+        description: "Content item id (khali = auto). Jaise: d-zidni, p-kalam"
+        type: string
+        default: ""
+      template:
+        description: "Template id (khali = auto rotation). Jaise: maroon-gold"
+        type: string
+        default: ""
+      dry_run:
+        description: "Render + QA karo, Instagram par post mat karo"
+        type: boolean
+        default: true
+      approval:
+        description: "manual = post nahi hoga, video artifact mein review ke liye; auto = QA pass par post"
+        type: choice
+        options: [auto, manual]
+        default: manual
+      require_reviewed:
+        description: "Sirf bank.json mein reviewed:true items"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: islamic-reel
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python libraries
+        run: pip install -r requirements.txt
+
+      - name: Build script, voiceover and timeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          TTS_VOICE: Arlo
+          ITEM_ID: ${{ inputs.item_id }}
+          TEMPLATE: ${{ inputs.template }}
+          REQUIRE_REVIEWED: ${{ (inputs.require_reviewed || vars.REQUIRE_REVIEWED == '1') && '1' || '' }}
+        run: python motion-engine/scripts/build_islamic_reel.py
+
+      - name: Install Remotion
+        working-directory: motion-engine
+        run: npm install --no-audit --no-fund
+
+      - name: Render reel (30fps, 1080x1920)
+        working-directory: motion-engine
+        run: >
+          npx remotion render IslamicReel out/islamic_reel.mp4
+          --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --concurrency=2
+
+      - name: QA gate
+        run: python motion-engine/scripts/qa_video.py motion-engine/out/islamic_reel.mp4
+
+      - name: Upload video and preview (review ke liye)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: islamic-reel
+          path: |
+            motion-engine/out/islamic_reel.mp4
+            motion-engine/out/islamic_reel.sheet.jpg
+            motion-engine/out/islamic_meta.json
+            motion-engine/src/data/timeline.islamic.generated.json
+          retention-days: 7
+
+      - name: Post to Instagram
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          NO_POST: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '' }}
+          APPROVAL: ${{ github.event_name == 'workflow_dispatch' && inputs.approval || (vars.APPROVAL_MODE || 'manual') }}
+        run: python motion-engine/scripts/post_islamic.py motion-engine/out/islamic_reel.mp4
+
+      - name: Save history
+        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        run: |
+          git config user.name "reel-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f data/islamic_history.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "islamic reel history"
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash && git push; then break; fi
+              sleep $((i * 5))
+            done
+          fi

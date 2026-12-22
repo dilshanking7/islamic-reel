@@ -1,0 +1,870 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 40.0,
+ "durationFrames": 1200,
+ "theme": "midnight-silver",
+ "seed": 65,
+ "voice": "audio/islamic_voice.wav",
+ "music": null,
+ "musicVolume": 0.07,
+ "ticker": [
+  "SIRSYED",
+  "AMU",
+  "ALIGARH",
+  "INDIANHISTORY"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "chapter": 1,
+   "title": "Mashoor Shakhsiyat",
+   "alt": false,
+   "start": 0.0,
+   "end": 3.4,
+   "ui": {
+    "type": "hook",
+    "text": "Ek college ne poori qaum ki taqdeer kaise badli?"
+   },
+   "say": "Ek college ne poori qaum ki taqdeer kaise badli?",
+   "chunks": [
+    {
+     "text": "Ek college ne poori",
+     "start": 0.15,
+     "end": 1.298,
+     "words": [
+      {
+       "w": "Ek",
+       "start": 0.15,
+       "end": 0.341
+      },
+      {
+       "w": "college",
+       "start": 0.341,
+       "end": 0.772
+      },
+      {
+       "w": "ne",
+       "start": 0.772,
+       "end": 0.963
+      },
+      {
+       "w": "poori",
+       "start": 0.963,
+       "end": 1.298
+      }
+     ]
+    },
+    {
+     "text": "qaum ki taqdeer kaise badli?",
+     "start": 1.298,
+     "end": 3.068,
+     "words": [
+      {
+       "w": "qaum",
+       "start": 1.298,
+       "end": 1.585
+      },
+      {
+       "w": "ki",
+       "start": 1.585,
+       "end": 1.776
+      },
+      {
+       "w": "taqdeer",
+       "start": 1.776,
+       "end": 2.207
+      },
+      {
+       "w": "kaise",
+       "start": 2.207,
+       "end": 2.542
+      },
+      {
+       "w": "badli?",
+       "start": 2.542,
+       "end": 3.068
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "chapter": 2,
+   "title": "Kaun The",
+   "alt": true,
+   "start": 3.4,
+   "end": 9.569,
+   "ui": {
+    "type": "monogram",
+    "name": "Sir Syed Ahmad Khan",
+    "tag": "Taleemi islaah ke rahnuma",
+    "monogram": "SSA"
+   },
+   "say": "Sir Syed Ahmad Khan. Dilli mein paida hue aur taleem ko apni zindagi ka maqsad bana liya.",
+   "chunks": [
+    {
+     "text": "Sir Syed Ahmad Khan.",
+     "start": 3.733,
+     "end": 5.096,
+     "words": [
+      {
+       "w": "Sir",
+       "start": 3.733,
+       "end": 3.976
+      },
+      {
+       "w": "Syed",
+       "start": 3.976,
+       "end": 4.268
+      },
+      {
+       "w": "Ahmad",
+       "start": 4.268,
+       "end": 4.609
+      },
+      {
+       "w": "Khan.",
+       "start": 4.609,
+       "end": 5.096
+      }
+     ]
+    },
+    {
+     "text": "Dilli mein paida hue",
+     "start": 5.096,
+     "end": 6.314,
+     "words": [
+      {
+       "w": "Dilli",
+       "start": 5.096,
+       "end": 5.437
+      },
+      {
+       "w": "mein",
+       "start": 5.437,
+       "end": 5.73
+      },
+      {
+       "w": "paida",
+       "start": 5.73,
+       "end": 6.071
+      },
+      {
+       "w": "hue",
+       "start": 6.071,
+       "end": 6.314
+      }
+     ]
+    },
+    {
+     "text": "aur taleem ko apni",
+     "start": 6.314,
+     "end": 7.434,
+     "words": [
+      {
+       "w": "aur",
+       "start": 6.314,
+       "end": 6.558
+      },
+      {
+       "w": "taleem",
+       "start": 6.558,
+       "end": 6.947
+      },
+      {
+       "w": "ko",
+       "start": 6.947,
+       "end": 7.142
+      },
+      {
+       "w": "apni",
+       "start": 7.142,
+       "end": 7.434
+      }
+     ]
+    },
+    {
+     "text": "zindagi ka maqsad bana liya.",
+     "start": 7.434,
+     "end": 9.237,
+     "words": [
+      {
+       "w": "zindagi",
+       "start": 7.434,
+       "end": 7.873
+      },
+      {
+       "w": "ka",
+       "start": 7.873,
+       "end": 8.068
+      },
+      {
+       "w": "maqsad",
+       "start": 8.068,
+       "end": 8.457
+      },
+      {
+       "w": "bana",
+       "start": 8.457,
+       "end": 8.749
+      },
+      {
+       "w": "liya.",
+       "start": 8.749,
+       "end": 9.237
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "chapter": 3,
+   "title": "Sab Se Badi Soch",
+   "alt": false,
+   "start": 9.569,
+   "end": 14.443,
+   "ui": {
+    "type": "list",
+    "items": [
+     "Jadeed ilm",
+     "Science aur zubaanein",
+     "Qaum ki taraqqi"
+    ]
+   },
+   "say": "Unka maanna tha ke jadeed ilm aur deeni samajh saath chal sakte hain.",
+   "chunks": [
+    {
+     "text": "Unka maanna tha ke",
+     "start": 9.902,
+     "end": 11.027,
+     "words": [
+      {
+       "w": "Unka",
+       "start": 9.902,
+       "end": 10.195
+      },
+      {
+       "w": "maanna",
+       "start": 10.195,
+       "end": 10.587
+      },
+      {
+       "w": "tha",
+       "start": 10.587,
+       "end": 10.831
+      },
+      {
+       "w": "ke",
+       "start": 10.831,
+       "end": 11.027
+      }
+     ]
+    },
+    {
+     "text": "jadeed ilm aur deeni",
+     "start": 11.027,
+     "end": 12.251,
+     "words": [
+      {
+       "w": "jadeed",
+       "start": 11.027,
+       "end": 11.419
+      },
+      {
+       "w": "ilm",
+       "start": 11.419,
+       "end": 11.663
+      },
+      {
+       "w": "aur",
+       "start": 11.663,
+       "end": 11.908
+      },
+      {
+       "w": "deeni",
+       "start": 11.908,
+       "end": 12.251
+      }
+     ]
+    },
+    {
+     "text": "samajh saath chal sakte hain.",
+     "start": 12.251,
+     "end": 14.111,
+     "words": [
+      {
+       "w": "samajh",
+       "start": 12.251,
+       "end": 12.642
+      },
+      {
+       "w": "saath",
+       "start": 12.642,
+       "end": 12.985
+      },
+      {
+       "w": "chal",
+       "start": 12.985,
+       "end": 13.279
+      },
+      {
+       "w": "sakte",
+       "start": 13.279,
+       "end": 13.621
+      },
+      {
+       "w": "hain.",
+       "start": 13.621,
+       "end": 14.111
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "chapter": 4,
+   "title": "Aligarh",
+   "alt": true,
+   "start": 14.443,
+   "end": 18.995,
+   "ui": {
+    "type": "number",
+    "value": "1875",
+    "suffix": "",
+    "label": "Aligarh mein college shuru",
+    "sub": "Aage chal kar AMU bana"
+   },
+   "say": "Unhone aath sau pachattar mein Aligarh mein Muhammadan Anglo-Oriental College shuru kiya.",
+   "chunks": [
+    {
+     "text": "Unhone aath sau pachattar",
+     "start": 14.775,
+     "end": 15.897,
+     "words": [
+      {
+       "w": "Unhone",
+       "start": 14.775,
+       "end": 15.075
+      },
+      {
+       "w": "aath",
+       "start": 15.075,
+       "end": 15.299
+      },
+      {
+       "w": "sau",
+       "start": 15.299,
+       "end": 15.486
+      },
+      {
+       "w": "pachattar",
+       "start": 15.486,
+       "end": 15.897
+      }
+     ]
+    },
+    {
+     "text": "mein Aligarh mein Muhammadan",
+     "start": 15.897,
+     "end": 17.13,
+     "words": [
+      {
+       "w": "mein",
+       "start": 15.897,
+       "end": 16.121
+      },
+      {
+       "w": "Aligarh",
+       "start": 16.121,
+       "end": 16.457
+      },
+      {
+       "w": "mein",
+       "start": 16.457,
+       "end": 16.682
+      },
+      {
+       "w": "Muhammadan",
+       "start": 16.682,
+       "end": 17.13
+      }
+     ]
+    },
+    {
+     "text": "Anglo-Oriental College shuru kiya.",
+     "start": 17.13,
+     "end": 18.663,
+     "words": [
+      {
+       "w": "Anglo-Oriental",
+       "start": 17.13,
+       "end": 17.691
+      },
+      {
+       "w": "College",
+       "start": 17.691,
+       "end": 18.027
+      },
+      {
+       "w": "shuru",
+       "start": 18.027,
+       "end": 18.289
+      },
+      {
+       "w": "kiya.",
+       "start": 18.289,
+       "end": 18.663
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "chapter": 5,
+   "title": "Aaj",
+   "alt": false,
+   "start": 18.995,
+   "end": 25.164,
+   "ui": {
+    "type": "timeline",
+    "items": [
+     [
+      "1875",
+      "College ki buniyaad"
+     ],
+     [
+      "1920",
+      "University ban gayi"
+     ],
+     [
+      "Aaj",
+      "Hazaron students"
+     ]
+    ]
+   },
+   "say": "Wahi college aage chal kar Aligarh Muslim University bani, jo aaj bhi hazaron talebilmon ko padhati hai.",
+   "chunks": [
+    {
+     "text": "Wahi college aage chal",
+     "start": 19.328,
+     "end": 20.489,
+     "words": [
+      {
+       "w": "Wahi",
+       "start": 19.328,
+       "end": 19.586
+      },
+      {
+       "w": "college",
+       "start": 19.586,
+       "end": 19.973
+      },
+      {
+       "w": "aage",
+       "start": 19.973,
+       "end": 20.231
+      },
+      {
+       "w": "chal",
+       "start": 20.231,
+       "end": 20.489
+      }
+     ]
+    },
+    {
+     "text": "kar Aligarh Muslim",
+     "start": 20.489,
+     "end": 21.435,
+     "words": [
+      {
+       "w": "kar",
+       "start": 20.489,
+       "end": 20.704
+      },
+      {
+       "w": "Aligarh",
+       "start": 20.704,
+       "end": 21.091
+      },
+      {
+       "w": "Muslim",
+       "start": 21.091,
+       "end": 21.435
+      }
+     ]
+    },
+    {
+     "text": "University bani,",
+     "start": 21.435,
+     "end": 22.381,
+     "words": [
+      {
+       "w": "University",
+       "start": 21.435,
+       "end": 21.951
+      },
+      {
+       "w": "bani,",
+       "start": 21.951,
+       "end": 22.381
+      }
+     ]
+    },
+    {
+     "text": "jo aaj bhi hazaron",
+     "start": 22.381,
+     "end": 23.37,
+     "words": [
+      {
+       "w": "jo",
+       "start": 22.381,
+       "end": 22.553
+      },
+      {
+       "w": "aaj",
+       "start": 22.553,
+       "end": 22.768
+      },
+      {
+       "w": "bhi",
+       "start": 22.768,
+       "end": 22.983
+      },
+      {
+       "w": "hazaron",
+       "start": 22.983,
+       "end": 23.37
+      }
+     ]
+    },
+    {
+     "text": "talebilmon ko padhati hai.",
+     "start": 23.37,
+     "end": 24.832,
+     "words": [
+      {
+       "w": "talebilmon",
+       "start": 23.37,
+       "end": 23.886
+      },
+      {
+       "w": "ko",
+       "start": 23.886,
+       "end": 24.058
+      },
+      {
+       "w": "padhati",
+       "start": 24.058,
+       "end": 24.445
+      },
+      {
+       "w": "hai.",
+       "start": 24.445,
+       "end": 24.832
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "chapter": 6,
+   "title": "Seekh",
+   "alt": true,
+   "start": 25.164,
+   "end": 28.747,
+   "ui": {
+    "type": "quote",
+    "text": "Ek sahi idara poori nasl badal deta hai",
+    "by": "Sir Syed ki kahani"
+   },
+   "say": "Ek sahi idara, ek poori nasl badal sakta hai.",
+   "chunks": [
+    {
+     "text": "Ek sahi idara,",
+     "start": 25.497,
+     "end": 26.501,
+     "words": [
+      {
+       "w": "Ek",
+       "start": 25.497,
+       "end": 25.688
+      },
+      {
+       "w": "sahi",
+       "start": 25.688,
+       "end": 25.975
+      },
+      {
+       "w": "idara,",
+       "start": 25.975,
+       "end": 26.501
+      }
+     ]
+    },
+    {
+     "text": "ek poori nasl badal",
+     "start": 26.501,
+     "end": 27.649,
+     "words": [
+      {
+       "w": "ek",
+       "start": 26.501,
+       "end": 26.692
+      },
+      {
+       "w": "poori",
+       "start": 26.692,
+       "end": 27.027
+      },
+      {
+       "w": "nasl",
+       "start": 27.027,
+       "end": 27.314
+      },
+      {
+       "w": "badal",
+       "start": 27.314,
+       "end": 27.649
+      }
+     ]
+    },
+    {
+     "text": "sakta hai.",
+     "start": 27.649,
+     "end": 28.414,
+     "words": [
+      {
+       "w": "sakta",
+       "start": 27.649,
+       "end": 27.984
+      },
+      {
+       "w": "hai.",
+       "start": 27.984,
+       "end": 28.414
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "chapter": 7,
+   "title": "Aapka Jawab",
+   "alt": false,
+   "start": 28.747,
+   "end": 33.947,
+   "ui": {
+    "type": "question",
+    "text": "Aapke shehar mein kaunsa idara taleem ke liye sabse achha kaam kar raha hai?"
+   },
+   "say": "Aapke shehar mein kaunsa idara taleem ke liye sabse achha kaam kar raha hai?",
+   "chunks": [
+    {
+     "text": "Aapke shehar mein kaunsa",
+     "start": 29.079,
+     "end": 30.478,
+     "words": [
+      {
+       "w": "Aapke",
+       "start": 29.079,
+       "end": 29.417
+      },
+      {
+       "w": "shehar",
+       "start": 29.417,
+       "end": 29.803
+      },
+      {
+       "w": "mein",
+       "start": 29.803,
+       "end": 30.092
+      },
+      {
+       "w": "kaunsa",
+       "start": 30.092,
+       "end": 30.478
+      }
+     ]
+    },
+    {
+     "text": "idara taleem ke liye",
+     "start": 30.478,
+     "end": 31.685,
+     "words": [
+      {
+       "w": "idara",
+       "start": 30.478,
+       "end": 30.816
+      },
+      {
+       "w": "taleem",
+       "start": 30.816,
+       "end": 31.202
+      },
+      {
+       "w": "ke",
+       "start": 31.202,
+       "end": 31.395
+      },
+      {
+       "w": "liye",
+       "start": 31.395,
+       "end": 31.685
+      }
+     ]
+    },
+    {
+     "text": "sabse achha kaam kar",
+     "start": 31.685,
+     "end": 32.891,
+     "words": [
+      {
+       "w": "sabse",
+       "start": 31.685,
+       "end": 32.022
+      },
+      {
+       "w": "achha",
+       "start": 32.022,
+       "end": 32.36
+      },
+      {
+       "w": "kaam",
+       "start": 32.36,
+       "end": 32.65
+      },
+      {
+       "w": "kar",
+       "start": 32.65,
+       "end": 32.891
+      }
+     ]
+    },
+    {
+     "text": "raha hai?",
+     "start": 32.891,
+     "end": 33.615,
+     "words": [
+      {
+       "w": "raha",
+       "start": 32.891,
+       "end": 33.18
+      },
+      {
+       "w": "hai?",
+       "start": 33.18,
+       "end": 33.615
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "chapter": 8,
+   "title": "Follow Karo",
+   "alt": true,
+   "start": 33.947,
+   "end": 40.0,
+   "ui": {
+    "type": "cta",
+    "title": "Aisi aur baatein?",
+    "handle": "@dilshan.islamicfacts"
+   },
+   "say": "Agar pasand aaya, to save karo, share karo, aur follow karo.",
+   "chunks": [
+    {
+     "text": "Agar pasand aaya,",
+     "start": 34.28,
+     "end": 35.298,
+     "words": [
+      {
+       "w": "Agar",
+       "start": 34.28,
+       "end": 34.534
+      },
+      {
+       "w": "pasand",
+       "start": 34.534,
+       "end": 34.874
+      },
+      {
+       "w": "aaya,",
+       "start": 34.874,
+       "end": 35.298
+      }
+     ]
+    },
+    {
+     "text": "to save karo,",
+     "start": 35.298,
+     "end": 36.147,
+     "words": [
+      {
+       "w": "to",
+       "start": 35.298,
+       "end": 35.468
+      },
+      {
+       "w": "save",
+       "start": 35.468,
+       "end": 35.723
+      },
+      {
+       "w": "karo,",
+       "start": 35.723,
+       "end": 36.147
+      }
+     ]
+    },
+    {
+     "text": "share karo,",
+     "start": 36.147,
+     "end": 36.869,
+     "words": [
+      {
+       "w": "share",
+       "start": 36.147,
+       "end": 36.444
+      },
+      {
+       "w": "karo,",
+       "start": 36.444,
+       "end": 36.869
+      }
+     ]
+    },
+    {
+     "text": "aur follow karo.",
+     "start": 36.869,
+     "end": 37.845,
+     "words": [
+      {
+       "w": "aur",
+       "start": 36.869,
+       "end": 37.081
+      },
+      {
+       "w": "follow",
+       "start": 37.081,
+       "end": 37.421
+      },
+      {
+       "w": "karo.",
+       "start": 37.421,
+       "end": 37.845
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
