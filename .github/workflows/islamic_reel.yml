@@ -71,7 +71,7 @@ jobs:
         working-directory: motion-engine
         run: npm install --no-audit --no-fund
 
-      - name: Render reel (30fps, 1080x1920)
+      - name: Render reel (50fps, 1080x1920)
         working-directory: motion-engine
         run: >
           npx remotion render IslamicReel out/islamic_reel.mp4
