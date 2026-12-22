@@ -984,9 +984,9 @@
    ],
    "desc": "Vast, silent desert dunes under a dark, star-filled night sky.",
    "source": "procedural",
-   "uses": 11,
+   "uses": 12,
    "created": "2026-11-13",
-   "last_day": 47
+   "last_day": 51
   },
   {
    "file": "images/astrolabe-navigation-map_1.jpg",
@@ -2284,10 +2284,10 @@
    ],
    "desc": "Soft morning sunlight beaming through intricate marble lattice window in a sanctuary",
    "source": "unsplash",
-   "uses": 4,
+   "uses": 5,
    "created": "2026-11-29",
    "stock_id": "unsplash:ZVMlab81PFY",
-   "last_day": 45
+   "last_day": 51
   },
   {
    "file": "images/sabr-shukr-sukoon_1.jpg",
@@ -2449,10 +2449,10 @@
    ],
    "desc": "historic stone library courtyard with traditional arches in warm morning light",
    "source": "unsplash",
-   "uses": 6,
+   "uses": 7,
    "created": "2026-12-01",
    "stock_id": "unsplash:JunZiFy0ER0",
-   "last_day": 48
+   "last_day": 51
   },
   {
    "file": "images/cairo-minarets-sunrise_1.jpg",
@@ -2695,10 +2695,10 @@
    ],
    "desc": "Warm morning sunlight filtering through ancient Islamic arched windows onto tiled floor",
    "source": "unsplash",
-   "uses": 5,
+   "uses": 6,
    "created": "2026-12-05",
    "stock_id": "unsplash:c6kRw7nQPKI",
-   "last_day": 47
+   "last_day": 51
   },
   {
    "file": "images/madrasa-courtyard-tiles_1.jpg",
@@ -2752,10 +2752,10 @@
    ],
    "desc": "Ancient stone fortress on mist covered green mountains of Yemen at dawn",
    "source": "unsplash",
-   "uses": 2,
+   "uses": 3,
    "created": "2026-12-06",
    "stock_id": "unsplash:3JMbqvApCOE",
-   "last_day": 43
+   "last_day": 51
   },
   {
    "file": "images/astrolabe-charts-table_1.jpg",
@@ -2866,10 +2866,10 @@
    ],
    "desc": "Warm glowing lantern illuminating a simple terracotta bowl of fresh olives and branch",
    "source": "unsplash",
-   "uses": 3,
+   "uses": 4,
    "created": "2026-12-18",
    "stock_id": "unsplash:3JzuzJ-5Myo",
-   "last_day": 44
+   "last_day": 51
   },
   {
    "file": "images/lantern-light-wood_1.jpg",
@@ -2980,10 +2980,10 @@
    ],
    "desc": "endless wooden shelves of leather-bound ancient arabic manuscripts warm candlelight",
    "source": "unsplash",
-   "uses": 1,
+   "uses": 2,
    "created": "2026-12-20",
    "stock_id": "unsplash:lmZtT6q8tt0",
-   "last_day": 48
+   "last_day": 51
   },
   {
    "file": "images/lattice-sunbeam-stone_1.jpg",
@@ -3060,6 +3060,44 @@
    "created": "2026-12-21",
    "stock_id": "unsplash:BQh4M2KHlCU",
    "last_day": 49
+  },
+  {
+   "file": "images/pathway-mist-cobblestone_1.jpg",
+   "tags": [
+    "pathway",
+    "mist",
+    "cobblestone",
+    "dawn",
+    "misty",
+    "winding",
+    "through",
+    "empty"
+   ],
+   "desc": "Misty cobblestone pathway winding through empty ancient buildings at dawn",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-22",
+   "stock_id": "unsplash:kOuaZs7jDZE",
+   "last_day": 51
+  },
+  {
+   "file": "images/window-lattice-fountain_1.jpg",
+   "tags": [
+    "window",
+    "lattice",
+    "fountain",
+    "garden",
+    "ornate",
+    "stone",
+    "carved",
+    "overlooking"
+   ],
+   "desc": "Ornate stone carved window lattice overlooking a peaceful garden courtyard with water fountain",
+   "source": "unsplash",
+   "uses": 1,
+   "created": "2026-12-22",
+   "stock_id": "unsplash:N0CffWmYAu0",
+   "last_day": 51
   }
  ]
 }
