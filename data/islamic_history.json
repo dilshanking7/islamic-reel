@@ -20,6 +20,13 @@
    "kind": "personality",
    "template": "parchment-brown",
    "media_id": "18664997671041692"
+  },
+  {
+   "date": "2026-12-23",
+   "item": "p-makhdum",
+   "kind": "personality",
+   "template": "maroon-gold",
+   "media_id": "17981728508934769"
   }
  ]
 }
