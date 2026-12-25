@@ -62,6 +62,13 @@
    "kind": "dua",
    "template": "teal-sand",
    "media_id": "18120821915012334"
+  },
+  {
+   "date": "2026-12-25",
+   "item": "f-fatehpur",
+   "kind": "fact",
+   "template": "maroon-gold",
+   "media_id": "17962148424315220"
   }
  ]
 }
