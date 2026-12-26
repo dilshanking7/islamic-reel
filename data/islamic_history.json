@@ -90,6 +90,13 @@
    "kind": "personality",
    "template": "parchment-brown",
    "media_id": "18225838321357574"
+  },
+  {
+   "date": "2026-12-27",
+   "item": "d-hasana",
+   "kind": "dua",
+   "template": "sunrise-navy",
+   "media_id": "17976584601197200"
   }
  ]
 }
