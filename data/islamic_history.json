@@ -97,6 +97,13 @@
    "kind": "dua",
    "template": "sunrise-navy",
    "media_id": "17976584601197200"
+  },
+  {
+   "date": "2026-12-27",
+   "item": "p-khwaja",
+   "kind": "personality",
+   "template": "noir-calligraphy",
+   "media_id": "18017646275989947"
   }
  ]
 }
