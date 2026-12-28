@@ -70,7 +70,6 @@ const altKind = (type: string): number =>
 // Beat ke andar ~2s par clean topic-focus page badalta hai, lekin layout/kind wahi rehta hai.
 const buildPages = (scenes: any[], seed: number): Page[] => {
   const pages: Page[] = [];
-  let prevKind = -1;
   scenes.forEach((scene, si) => {
     const dark = false;
     const ui = scene.ui;
