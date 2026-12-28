@@ -180,7 +180,7 @@ export const SplitComparisonTimeline: React.FC<SceneProps> = ({ ui, t, fps, dark
 // 6) InteractiveCtaPrompt: social comment/save mockup typing "AMEEN" / "DUA" + cursor click.
 export const InteractiveCtaPrompt: React.FC<SceneProps> = ({ ui, t, fps, dark, sceneIndex, pal }) => {
   const isQuestion = ui.type === 'question';
-  const mode = isQuestion ? 'YOUR ANSWER' : 'FOLLOW';
+  const mode = isQuestion ? 'APNA JAWAB' : 'FOLLOW';
   const p = bouncy(t, fps, 0);
   const typed = mode.slice(0, Math.max(0, Math.floor(interpolate(t, [0.3, 1.2], [0, mode.length], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }))));
   const click = bouncy(t, fps, 1.4);
