@@ -622,7 +622,7 @@ def main():
     timeline = {
         "fps": FPS, "width": W, "height": H, "duration": round(total, 3), "durationFrames": int(math.ceil(total * FPS)),
         "theme": tpl, "seed": visual_seed,
-        "canvasMode": random.choice(["dark", "light"]),
+        "canvasMode": "aesthetic",
         "accentPalette": random.choice(["emerald-gold", "teal-sand", "sunrise-coral", "violet-sand", "rose-gold"]),
         "sceneOrder": [SCENE_TYPES[k] for k in scene_kinds],
         "voice": "audio/islamic_voice.wav", "music": music, "musicVolume": cfg["music_volume"],
