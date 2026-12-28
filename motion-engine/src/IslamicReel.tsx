@@ -23,6 +23,7 @@ type Page = {
   kind: number;
   stamp?: string;
   ui: any;
+  say: string;
 };
 
 const FONT_FILES: { family: string; file: string; weight: string; style?: string }[] = [
@@ -97,8 +98,9 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
         const pageStart = scene.start + p * step;
         const pageEnd = scene.start + (p + 1) * step;
         const spokenChunk = (scene.chunks || []).find((chunk: any) => chunk.start < pageEnd && chunk.end > pageStart);
-        const sub = shortTag(spokenChunk?.text || scene.say, 6);
-        pageUi = { type: 'topic', title: scene.title, sub, text: scene.title };
+        const sub = spokenChunk?.text || scene.say;
+        // Beat pages must show the spoken fact, not repeat the same chapter heading.
+        pageUi = { type: 'hook', title: scene.title, text: sub };
       }
       pages.push({
         key: `${scene.id}-${p}`,
@@ -110,6 +112,7 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
         kind,
         stamp,
         ui: pageUi,
+        say: scene.say || '',
       });
     }
   });
@@ -132,7 +135,7 @@ const retroPal = (dark: boolean, paletteKey: string): Palette => {
 };
 
 const PageLayer: React.FC<{ page: Page; frame: number; fps: number; seed: number; localT: number; accentPalette: string }> = ({ page, frame, fps, seed, localT, accentPalette }) => {
-  const art: ArtKind = artFor({ title: page.title, ui: page.ui, say: '' });
+  const art: ArtKind = artFor({ title: page.title, ui: page.ui, say: page.say });
   return (
     <AbsoluteFill>
       <RetroBackground dark={false} frame={frame} fps={fps} seed={seed} art={art} paletteKey={accentPalette} />
@@ -174,7 +177,7 @@ export const IslamicReel: React.FC = () => {
         <PageLayer page={page} frame={frame} fps={fps} seed={T.seed} localT={localT} accentPalette={T.accentPalette || "emerald-gold"} />
       </AbsoluteFill>
 
-      <CaptionsRetro key={scene?.id} chunks={sceneChunks} time={time} fps={fps} dark={false} label={scene?.title || ''} paletteKey={T.accentPalette || 'emerald-gold'} />
+      <CaptionsRetro key={scene?.id} chunks={sceneChunks} time={time} fps={fps} dark={false} label={sceneChunks[0] && time < sceneChunks[0].end + 0.12 ? (scene?.title || '') : ''} paletteKey={T.accentPalette || 'emerald-gold'} />
 
       {T.voice ? <Audio src={staticFile(T.voice)} /> : null}
       {T.music ? <Audio src={staticFile(T.music)} volume={T.musicVolume ?? 0.08} /> : null}
