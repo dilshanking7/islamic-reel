@@ -32,6 +32,7 @@ export const topicThemeFor = (scene: any, si: number, seed: number, ids: string[
   const base: Record<ArtKind, number> = {
     dua: 3, dargah: 0, taj: 2, minar: 4, gateway: 6, book: 1, music: 6,
     shield: 7, crescent: 1, lantern: 4, mosque: 0, cta: 5,
+    science: 2, globe: 6, woman: 1, manuscript: 3, nature: 4, language: 5, medicine: 7,
   };
   const prev = si > 0 ? (base[artFor(scene)] + (si - 1) + (seed % ids.length)) % ids.length : -1;
   let idx = (base[art] + si + (seed % ids.length)) % ids.length;
