@@ -150,8 +150,13 @@ def load_history():
 
 def pick_item(items, hist, cfg, day, forced):
     if forced:
+        posted_ids = {str(p.get("item", "")) for p in hist.get("posts", [])}
         for it in items:
             if it["id"] == forced:
+                if str(it["id"]) in posted_ids:
+                    raise SystemExit(f"Refusing to repeat already-published topic: {forced}")
+                if it.get("lane") in {"india-places", "india-sufi"}:
+                    raise SystemExit(f"Refusing blocked/repeated topic lane: {it.get('lane')}")
                 return it
         raise SystemExit(f"Item nahi mila: {forced}")
     cutoff = (day - datetime.timedelta(days=int(cfg["dedupe_days"]))).isoformat()
@@ -249,7 +254,12 @@ def gemini_make_item(day, occasion, hist, cfg):
     recent_titles = [str(x.get("title") or x.get("slug") or "") for x in recent]
     posted_ids = sorted({str(p.get("item", "")) for p in hist.get("posts", []) if p.get("item")})
     previous = "\\n".join("- " + x for x in recent_titles if x) or "- None yet"
-    posted_list = ", ".join(posted_ids) or "None"
+    try:
+        bank_items = json.loads(BANK.read_text(encoding="utf-8")).get("items", [])
+    except Exception:
+        bank_items = []
+    bank_titles = {str(x.get("id", "")): str(x.get("topic_title") or x.get("hook") or x.get("title") or "") for x in bank_items}
+    posted_list = ", ".join((pid + ": " + bank_titles.get(pid, "previously published")) for pid in posted_ids) or "None"
     briefs = {
         "science_nature": "A surprising, verifiable science or nature fact explained simply, with a reputable scientific source; not a religious claim.",
         "muslim_inventions_world": "One documented contribution by a Muslim scholar/inventor to mathematics, medicine, astronomy, optics or engineering; not an Indian monument or shrine.",
