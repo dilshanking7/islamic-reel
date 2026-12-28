@@ -115,6 +115,9 @@ def validate_item(it):
             for k in ("arabic", "translit", "meaning", "source"):
                 if not ui.get(k):
                     errs.append(f"beat {i+1}: arabic ui mein '{k}' chahiye")
+    all_text = " ".join([str(it.get("topic_title", "")), str(it.get("hook", "")), str(it.get("question", ""))] + [str(b.get("say", "")) + " " + json.dumps(b.get("ui", {}), ensure_ascii=False) for b in it.get("beats", [])]).lower()
+    if re.search(r"\b(qutb|minar|mehrauli)\b", all_text) and re.search(r"\bashokan pillar\b", all_text):
+        errs.append("Qutb complex landmark mismatch: Delhi site has the Iron Pillar, not an Ashokan Pillar")
     if it.get("kind") == "dua" and not any(b.get("ui", {}).get("type") == "arabic" and b["ui"].get("source") for b in it.get("beats", [])):
         errs.append("dua item mein source wala arabic beat zaroori hai")
     return errs
@@ -268,9 +271,6 @@ def gemini_make_item(day, occasion, hist, cfg):
             it.setdefault("hook", it.get("question", ""))
             it.setdefault("question", "Aapko ye fact kaisa laga? Comment karein.")
             if not isinstance(it.get("sources"), list) or not any(str(x).strip() for x in it["sources"]): raise ValueError("source references missing")
-            content_check = " ".join([str(it.get("topic_title", "")), str(it.get("hook", "")), str(it.get("question", ""))] + [str(b.get("say", "")) + " " + json.dumps(b.get("ui", {}), ensure_ascii=False) for b in it.get("beats", [])]).lower()
-            if re.search(r"\b(qutb|minar|mehrauli)\b", content_check) and "ashokan pillar" in content_check:
-                raise ValueError("Qutb complex landmark mismatch: Delhi site has the Iron Pillar, not an Ashokan Pillar")
             title_norm = re.sub(r"[^a-z0-9 ]", " ", str(it["topic_title"]).lower()).strip()
             title_words = set(title_norm.split())
             for previous_title in recent_titles:
