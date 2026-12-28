@@ -7,7 +7,7 @@ import { TopicArt } from '../TopicArt';
 
 // 1) HeroStampHook: tilted manuscript/browser card + angled retro stamp badge.
 export const HeroStampHook: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, art, pal }) => {
-  const card = bouncy(t, fps, 0);
+  const card = 0.5 + 0.5 * bouncy(t, fps, 0);
   const words: string[] = String(ui.text || ui.title || '').split(' ').filter(Boolean);
   return (
     <Stage>
@@ -47,7 +47,7 @@ export const HeroStampHook: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, a
 };
 
 // 2) BentoUnlockGrid: 2x2 bento grid, items ek-ek karke unlock, green checkmark.
-export const BentoUnlockGrid: React.FC<SceneProps> = ({ ui, t, fps, dark, stage = 0, pal }) => {
+export const BentoUnlockGrid: React.FC<SceneProps> = ({ ui, t, fps, dark, stage = 0, pal, art }) => {
   const items: string[] = ui.items || [];
   const focus = stage % Math.max(1, items.length);
   return (
@@ -60,9 +60,7 @@ export const BentoUnlockGrid: React.FC<SceneProps> = ({ ui, t, fps, dark, stage 
             <div key={i} style={neoCard(dark, { gridRow: i === 0 ? 'span 2' : undefined, padding: 34, minHeight: i === 0 ? 300 : 137, display: 'flex', flexDirection: i === 0 ? 'column' : 'row', alignItems: i === 0 ? 'flex-start' : 'center', gap: 22, justifyContent: 'center', opacity: p, transform: `scale(${0.85 + 0.15 * p})`, borderColor: on ? pal.accent : undefined, background: on && !dark ? '#FFFBEB' : undefined })}>
               <div style={{ transform: on ? 'rotate(-6deg)' : 'rotate(0deg)' }}>
                 {on ? (
-                  <div style={{ width: 60, height: 60, borderRadius: 16, background: pal.accent2, border: `2.5px solid ${INK}`, boxShadow: `0 5px 0 ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <svg width={34} height={34} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
-                  </div>
+                  <TopicArt kind={art || 'dua'} color={pal.accent} accent={pal.fg} size={68} />
                 ) : (
                   <Star8 size={60} color={pal.accent} fill={dark ? 'rgba(251,191,36,0.14)' : '#FFFBEB'} />
                 )}
