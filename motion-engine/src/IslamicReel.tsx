@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import timeline from './data/timeline.islamic.generated.json';
-import { getTheme, TEMPLATE_IDS, Theme } from './islamic/themes';
+import { getTheme } from './islamic/themes';
 import type { Palette } from './islamic/themes';
-import { artFor, ArtKind, topicThemeFor } from './islamic/TopicArt';
+import { artFor, ArtKind } from './islamic/TopicArt';
 import { RetroBackground } from './islamic/BackgroundRetro';
-import { CaptionsRetro, StatusPill } from './islamic/CaptionsRetro';
-import { JAKARTA, GOLD, EMERALD, INK } from './islamic/retro';
+import { CaptionsRetro } from './islamic/CaptionsRetro';
+import { INK } from './islamic/retro';
 import { RetroScene } from './islamic/scenes';
 
 const T: any = timeline;
@@ -56,7 +56,6 @@ const useFonts = () => {
   }, [handle]);
 };
 
-const palOf = (theme: Theme, alt: boolean): Palette => (alt ? theme.light : theme.dark);
 const shortTag = (s: string, max = 3) => s.replace(/[.,!?:"'’]/g, '').split(/\s+/).filter(Boolean).slice(0, max).join(' ');
 
 const stampFor = (type: string): string | undefined => {
@@ -79,8 +78,7 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
   const pages: Page[] = [];
   let prevKind = -1;
   scenes.forEach((scene, si) => {
-    const themeId = topicThemeFor(scene, si, seed, TEMPLATE_IDS);
-    const dark = (T.canvasMode || "dark") === "dark" ? si % 2 === 0 : si % 2 !== 0;
+    const dark = false;
     const ui = scene.ui;
     const layoutIds = ["HeroStampHook", "BentoUnlockGrid", "SpotlightRevealCard", "AnimatedCounterMetric", "SplitComparisonTimeline", "InteractiveCtaPrompt"];
     let kind = layoutIds.indexOf(scene.scene_type);
@@ -128,10 +126,10 @@ const retroPal = (dark: boolean, paletteKey: string): Palette => {
   };
   const [accent, accent2] = palettes[paletteKey] || palettes["emerald-gold"];
   return {
-    bg: dark ? "#0B0B0F" : "#F5F5F7", bg2: dark ? "#111118" : "#FFFFFF",
-    fg: dark ? "#F9FAFB" : "#111827", muted: dark ? "#9CA3AF" : "#4B5563",
-    accent, accent2, card: dark ? "rgba(255,255,255,0.06)" : "#FFFFFF",
-    line: dark ? "rgba(255,255,255,0.25)" : INK,
+    bg: "#F1F4EA", bg2: "#E6EDE2",
+    fg: "#26372D", muted: "#68766B",
+    accent, accent2, card: "rgba(255,255,255,0.62)",
+    line: "rgba(77,102,83,0.12)",
   };
 };
 
@@ -139,46 +137,11 @@ const PageLayer: React.FC<{ page: Page; frame: number; fps: number; seed: number
   const art: ArtKind = artFor({ title: page.title, ui: page.ui, say: '' });
   return (
     <AbsoluteFill>
-      <RetroBackground dark={page.dark} frame={frame} fps={fps} seed={seed} art={art} />
+      <RetroBackground dark={false} frame={frame} fps={fps} seed={seed} art={art} paletteKey={accentPalette} />
       <RetroScene kind={page.kind} ui={page.ui} pal={retroPal(page.dark, accentPalette)} theme={getTheme(T.theme || 'noir-calligraphy')} t={localT} fps={fps} dark={page.dark} stage={0} art={art} stamp={page.stamp} sceneIndex={page.chapter - 1} />
     </AbsoluteFill>
   );
 };
-
-const Ticker: React.FC<{ words: string[]; frame: number; dark: boolean }> = ({ words, frame, dark }) => {
-  const CELL = 380;
-  const unit = Math.max(1, words.length) * CELL;
-  const x = -((frame * 2.6) % unit);
-  const reps = Math.ceil(1080 / unit) + 2;
-  const cells: React.ReactNode[] = [];
-  for (let r = 0; r < reps; r++) {
-    words.forEach((w, i) => cells.push(
-      <div key={`${r}-${i}`} style={{ width: CELL, flex: 'none', textAlign: 'center' }}>
-        {w}<span style={{ color: dark ? GOLD : INK, margin: '0 0 0 34px' }}>{'\u2726'}</span>
-      </div>
-    ));
-  }
-  return (
-    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 395, height: 62, overflow: 'hidden', background: dark ? 'rgba(255,255,255,0.05)' : '#FFFFFF', borderTop: `2.5px solid ${dark ? 'rgba(255,255,255,0.25)' : INK}`, borderBottom: `2.5px solid ${dark ? 'rgba(255,255,255,0.25)' : INK}` }}>
-      <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, display: 'flex', alignItems: 'center', transform: `translateX(${x}px)`, fontFamily: JAKARTA, fontWeight: 800, fontSize: 26, letterSpacing: 3, color: dark ? '#F9FAFB' : INK }}>
-        {cells}
-      </div>
-    </div>
-  );
-};
-
-const Progress: React.FC<{ scenes: any[]; time: number; dark: boolean }> = ({ scenes, time, dark }) => (
-  <div style={{ position: 'absolute', top: 214, left: 60, right: 60, display: 'flex', gap: 8 }}>
-    {scenes.map((s) => {
-      const pct = time >= s.end ? 100 : time <= s.start ? 0 : ((time - s.start) / (s.end - s.start)) * 100;
-      return (
-        <div key={s.id} style={{ flex: 1, height: 8, borderRadius: 4, background: dark ? 'rgba(255,255,255,0.14)' : 'rgba(17,24,39,0.14)', overflow: 'hidden' }}>
-          <div style={{ width: `${pct}%`, height: '100%', background: dark ? GOLD : INK }} />
-        </div>
-      );
-    })}
-  </div>
-);
 
 export const IslamicReel: React.FC = () => {
   useFonts();
@@ -206,18 +169,14 @@ export const IslamicReel: React.FC = () => {
 
   const scene = scenes[page.chapter - 1];
   const sceneChunks: any[] = scene?.chunks || [];
-  const occasion = String(T.occasion || (T.ticker && T.ticker[0]) || 'Islamic Facts').slice(0, 16);
   return (
-    <AbsoluteFill style={{ backgroundColor: page.dark ? '#0B0B0F' : '#F5F5F7' }}>
+    <AbsoluteFill style={{ backgroundColor: '#F1F4EA' }}>
       {prev && t < 1 && <PageLayer page={prev} frame={frame} fps={fps} seed={T.seed} localT={prev.end - prev.start} accentPalette={T.accentPalette || "emerald-gold"} />}
       <AbsoluteFill style={style}>
         <PageLayer page={page} frame={frame} fps={fps} seed={T.seed} localT={localT} accentPalette={T.accentPalette || "emerald-gold"} />
       </AbsoluteFill>
 
-      <Progress scenes={scenes} time={time} dark={page.dark} />
-      <CaptionsRetro key={scene?.id} chunks={sceneChunks} time={time} fps={fps} dark={page.dark} label={scene?.title || ''} />
-      <StatusPill index={page.chapter} total={scenes.length} occasion={occasion} dark={page.dark} t={localT} fps={fps} />
-      <Ticker words={T.ticker || []} frame={frame} dark={page.dark} />
+      <CaptionsRetro key={scene?.id} chunks={sceneChunks} time={time} fps={fps} dark={false} label={scene?.title || ''} paletteKey={T.accentPalette || 'emerald-gold'} />
 
       {T.voice ? <Audio src={staticFile(T.voice)} /> : null}
       {T.music ? <Audio src={staticFile(T.music)} volume={T.musicVolume ?? 0.08} /> : null}
