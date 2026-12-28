@@ -22,6 +22,7 @@ import random
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 BANK = ENGINE / "content" / "bank.json"
 HISTORY = ROOT / "data" / "islamic_history.json"
+COACH = ROOT / "data" / "coach.json"
 AUDIO = ENGINE / "public" / "audio"
 TIMELINE = ENGINE / "src" / "data" / "timeline.islamic.generated.json"
 META = ENGINE / "out" / "islamic_meta.json"
@@ -39,7 +41,23 @@ FPS = 50
 W, H = 1080, 1920
 ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F]")
 UI_TYPES = {"hook", "monogram", "number", "list", "steps", "timeline", "quote", "arabic", "question", "cta"}
-HOOK_TITLE = {"dua": "Aaj Ki Dua", "personality": "Mashoor Shakhsiyat", "fact": "Kya Aap Jaante Ho?"}
+HOOK_TITLE = {"dua": "Aaj Ki Dua", "personality": "Mashoor Shakhsiyat", "fact": "Kya Aap Jaante Ho?", "sunnah": "Sunnat Ki Baat"}
+OCCASION_TITLE = {
+    "jumma": "Jumma Mubarak", "ramadan": "Ramadan Kareem", "eid-ul-fitr": "Eid Mubarak", "eid-ul-adha": "Eid Mubarak",
+    "muharram": "Muharram", "shab-e-barat": "Shab-e-Barat", "rabi-ul-awwal": "Rabi-ul-Awwal",
+}
+OCCASION_KIND = {"jumma": "dua", "ramadan": "dua", "eid-ul-fitr": "dua", "eid-ul-adha": "dua",
+                 "muharram": "fact", "shab-e-barat": "dua", "rabi-ul-awwal": "personality"}
+# Hijri approx: 10th of Muharram, 12th of Rabi-ul-Awwal etc. (hijri day thresholds)
+OCCASIONS = [
+    {"name": "eid-ul-adha", "kind": "dua", "weight": 3, "check": lambda hm, hd: hm == 12 and hd == 10},
+    {"name": "eid-ul-fitr", "kind": "dua", "weight": 3, "check": lambda hm, hd: hm == 10 and hd <= 3},
+    {"name": "muharram", "kind": "fact", "weight": 2, "check": lambda hm, hd: hm == 1 and hd <= 10},
+    {"name": "rabi-ul-awwal", "kind": "personality", "weight": 2, "check": lambda hm, hd: hm == 3 and hd <= 12},
+    {"name": "shab-e-barat", "kind": "dua", "weight": 2, "check": lambda hm, hd: hm == 8 and hd in (14, 15)},
+    {"name": "ramadan", "kind": "dua", "weight": 3, "check": lambda hm, hd: hm == 9},
+]
+SCENE_TYPES = ["HeroStampHook", "BentoUnlockGrid", "SpotlightRevealCard", "AnimatedCounterMetric", "SplitComparisonTimeline", "InteractiveCtaPrompt"]
 
 
 def load_cfg():
@@ -153,9 +171,116 @@ def pick_template(hist, cfg, day, forced, all_ids):
     return random.Random(day.toordinal() * 7 + 3).choice(pool)
 
 
+def hijri_today(day):
+    try:
+        from hijridata import GregorianHijri
+        h = GregorianHijri(day.year, day.month, day.day)
+        return int(h.month), int(h.day)
+    except Exception:
+        return None
+
+
+def upcoming_occasion(day, days_ahead=2):
+    """Aaj ya agle kuch dinon mein koi Islamic occasion ho to uska naam, warna None."""
+    for off in range(0, days_ahead + 1):
+        d = day + datetime.timedelta(days=off)
+        hm = hijri_today(d)
+        if hm:
+            for occ in OCCASIONS:
+                try:
+                    if occ["check"](hm[0], hm[1]):
+                        return occ["name"]
+                except Exception:
+                    continue
+    if day.weekday() == 4:    # Friday
+        return "jumma"
+    return None
+
+
+def recent_from_coach(days=30):
+    """coach.json se pichhle dinon ka rukh (recommendations) nikaalo, repeat avoidance ke liye."""
+    try:
+        d = json.loads(COACH.read_text(encoding="utf-8"))
+        txt = " ".join(str(r.get("text", "")) for r in d.get("recommendations", [])).lower()
+        kinds = []
+        for k, kws in {"sunnah": ("sunnat", "sunnah"), "dua": ("dua",), "fact": ("tareekh", "fact", "history")}.items():
+            if any(w in txt for w in kws):
+                kinds.append(k)
+        return kinds
+    except Exception:
+        return []
+
+
+def gemini_make_item(day, occasion, hist, cfg):
+    """Gemini se aaj ka fresh item (dua/fact/personality/sunnah) generate karo. Fallback: bank.json."""
+    import ig_bot as bot
+    used = {p.get("item") for p in hist["posts"][-60:]}
+    recent_ids = ", ".join(sorted(u for u in used if u)) or "(koi nahi)"
+    kind_hint = {"jumma": "dua ya sunnah", "ramadan": "dua", "eid-ul-fitr": "dua", "eid-ul-adha": "dua",
+                 "muharram": "fact", "shab-e-barat": "dua", "rabi-ul-awwal": "personality"}
+    boost = recent_from_coach()
+    if boost:
+        kind_hint_arr = [f"{k} (coach recommendation)" for k in boost[:2]]
+    else:
+        kind_hint_arr = []
+    prompt = f"""Aap ek Islamic Instagram reel writer hain (handle {cfg['handle']}, Hinglish/roman-urdu style).
+Aaj: {day.isoformat()}. {f"Aaj ka mauqa: {occasion} - content {kind_hint.get(occasion, 'kisi bhi')} type ho sakti hai." if occasion else ""}
+Pichhle 60 posts mein ye items use ho chuke hain (inhe dobara mat chhoona): {recent_ids}
+{f"Coach ke hisaab se in topics par zor do: {', '.join(kind_hint_arr)}" if kind_hint_arr else ""}
+Rotate karo: Dua, Islamic Fact, Personality, ya Sunnah.
+Rules:
+- 'say' sirf Roman script Hinglish (koi Arabic script nahi, TTS padhega).
+- Agar dua item ho to kisi ek beat ka ui.type 'arabic' hoga: us mein 'arabic' (Quranic Arabic script), 'translit', 'meaning', 'source' bharo. 'say' mein sirf translation.
+- har beat ke 'say' mein 34 se kam shabd.
+- hook ek sawal ho jo curiosity khole.
+Sirf ye JSON do (koi extra text nahi):
+{{"id":"g-{day.strftime('%m%d')}","kind":"dua|fact|personality|sunnah","title_beats":true,"monogram":"AB","hashtags":["ISLAMICFACTS","DUA"],"hook":"...","question":"...",
+"beats":[{{"title":"...","say":"...","ui":{{...}}}}, ... exactly 5 beats ...]}}"""
+    for attempt in range(2):
+        try:
+            out = bot.gemini(prompt, temperature=0.9)
+            it = out if isinstance(out, dict) else (out.get("item") if isinstance(out, dict) else None)
+            if not it or "beats" not in it:
+                raise ValueError("shape galat")
+            it.setdefault("id", f"g-{day.strftime('%Y%m%d')}")
+            it.setdefault("kind", "fact")
+            it.setdefault("hashtags", ["ISLAMICFACTS", "DILSHAN"])
+            it.setdefault("hook", it.get("question", ""))
+            it.setdefault("question", "Aapka kya jawab hai? Comment karo.")
+            errs = validate_item(it)
+            if errs:
+                print("Gemini item validate nahi hua:", "; ".join(errs))
+                if attempt == 0:
+                    continue
+                return None
+            print(f"Gemini item ready: {it['id']} ({it['kind']})")
+            return it
+        except Exception as e:
+            print(f"Gemini generation fail (attempt {attempt + 1}):", str(e)[:160])
+            time.sleep(6)
+    return None
+
+
 def theme_ids():
     src = (ENGINE / "src" / "islamic" / "themes.ts").read_text(encoding="utf-8")
     return re.findall(r"id: '([a-z0-9\-]+)', name:", src)
+
+
+def pick_item(items, hist, cfg, day, forced):
+    if forced:
+        for it in items:
+            if it["id"] == forced:
+                return it
+        raise SystemExit(f"Item nahi mila: {forced}")
+    cutoff = (day - datetime.timedelta(days=int(cfg["dedupe_days"]))).isoformat()
+    recent = {p["item"] for p in hist["posts"] if p.get("date", "") >= cutoff}
+    pool = [i for i in items if i["id"] not in recent] or items
+    rnd = random.Random(day.toordinal())
+    kinds = [k for k in cfg["mix"] if any(i["kind"] == k for i in pool)]
+    last_kind = hist["posts"][-1].get("kind") if hist["posts"] else None
+    weights = [cfg["mix"][k] * (0.3 if k == last_kind else 1.0) for k in kinds]
+    kind = rnd.choices(kinds, weights=weights)[0]
+    return rnd.choice([i for i in pool if i["kind"] == kind])
 
 
 def build_scenes(it, cfg):
@@ -168,6 +293,34 @@ def build_scenes(it, cfg):
     sc.append({"title": "Aapka Jawab", "say": it["question"], "ui": {"type": "question", "text": it["question"]}})
     sc.append({"title": "Follow Karo", "say": cfg["cta_say"], "ui": {"type": "cta", "title": cfg["cta_title"], "handle": cfg["handle"]}})
     return sc
+
+
+def assign_scene_types(scenes, seed):
+    """Har scene ko 6 layouts mein se ek do, consecutive repeat kabhi nahi.
+    'arabic' beat hamesha SpotlightRevealCard (2) par pin rahega - wahi Quranic text dikhata hai."""
+    kinds = []
+    prev = -1
+    for i, s in enumerate(scenes):
+        t = s["ui"]["type"]
+        pref = {"hook": 0, "monogram": 0, "list": 1, "steps": 1, "quote": 2, "arabic": 2, "number": 3,
+                "timeline": 4, "question": 5, "cta": 5}[t]
+        if t == "arabic":
+            k = 2
+            if prev == 2 and kinds:
+                # pichhla scene spotlight nahi ho sakta: usko non-spotlight layout par shift karo
+                # (uske aage wala bhi na ho)
+                before = kinds[-2] if len(kinds) >= 2 else -1
+                opts = [x for x in [0, 1, 3, 4, 5] if x != before] or [0, 1, 3, 4, 5]
+                kinds[-1] = opts[(seed + i) % len(opts)]
+        else:
+            k = pref
+            if k == prev:
+                k = (k + 1 + (seed + i) % 5) % 6
+                if k == prev:
+                    k = (k + 1) % 6
+        kinds.append(k)
+        prev = k
+    return kinds
 
 
 # ---------------------------------------------------------------- voice
@@ -202,6 +355,27 @@ def process(raw, out, speed):
 
 def silence(path, d):
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{d:.3f}", "-c:a", "pcm_s16le", str(path)])
+
+
+def snap_words(words, sils, st, en):
+    """Har word ko uske aas-paas ki asli TTS silence par snap karo (50fps par sync ke liye)."""
+    mids = sorted(((s + e) / 2 for s, e in sils if e is not None and st - 0.4 <= (s + e) / 2 <= en + 0.4))
+    out = []
+    for w in words:
+        s, e = w["start"], w["end"]
+        if mids:
+            near = min(mids, key=lambda m: min(abs(m - s), abs(m - e)))
+            if abs(near - s) <= 0.12:
+                s = near
+            if abs(near - e) <= 0.12:
+                e = near
+        if e <= s:
+            e = s + 0.05
+        out.append({"w": w["w"], "start": round(s, 3), "end": round(e, 3)})
+    for a, b in zip(out, out[1:]):
+        if b["start"] < a["end"]:
+            b["start"] = a["end"]
+    return out
 
 
 def word_times(text, start, dur):
@@ -326,9 +500,23 @@ def main():
     day = datetime.date.fromisoformat(a.date) if a.date else datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date()
     hist = load_history()
     items = load_bank(os.environ.get("REQUIRE_REVIEWED") == "1")
-    it = pick_item(items, hist, cfg, day, a.item)
+    occasion = upcoming_occasion(day)
+    it = None
+    if not a.item and os.environ.get("NO_GEMINI", "") != "1":
+        try:
+            it = gemini_make_item(day, occasion, hist, cfg)
+        except SystemExit:
+            print("Gemini key nahi mili, bank.json se item uthaya jayega.")
+            it = None
+    if it is None:
+        if occasion:
+            pool = [x for x in items if x["kind"] == OCCASION_KIND.get(occasion)] or items
+            it = pick_item(pool, hist, cfg, day, "")
+        else:
+            it = pick_item(items, hist, cfg, day, "")
     tpl = pick_template(hist, cfg, day, a.template, ids)
-    print(f"Item: {it['id']} ({it['kind']}) | Template: {tpl} | Date: {day}")
+    occasion = occasion or ("jumma" if day.weekday() == 4 else None)
+    print(f"Item: {it['id']} ({it['kind']}) | Template: {tpl} | Occasion: {occasion or '-'} | Date: {day}")
 
     scenes = build_scenes(it, cfg)
     AUDIO.mkdir(parents=True, exist_ok=True)
@@ -366,16 +554,18 @@ def main():
     print(f"Total duration: {total:.1f}s")
 
     cuts = split_scene_bounds(p_full, speech, scenes)
+    scene_kinds = assign_scene_types(scenes, int(hashlib.md5(str(day).encode()).hexdigest()[:6], 16) % 100)
     out_scenes = []
     for i, s in enumerate(scenes):
         st = head + cuts[i]
         en = head + cuts[i + 1]
         d = max(0.8, en - st)
-        words = word_times(s["say"], st, d)
+        words = snap_words(word_times(s["say"], st, d), detect_silences(p_full, noise="-42dB", d=0.06), st, en)
         out_scenes.append({
             "id": f"s{i+1}", "chapter": i + 1, "title": s["title"], "alt": bool(i % 2),
             "start": round(0.0 if i == 0 else st - float(cfg["gap"]) / 2, 3),
             "end": round(total if i == len(scenes) - 1 else en + float(cfg["gap"]) / 2, 3),
+            "scene_type": SCENE_TYPES[scene_kinds[i]],
             "ui": s["ui"], "say": s["say"], "chunks": make_chunks(words),
         })
 
@@ -401,6 +591,7 @@ def main():
         "theme": tpl, "seed": int(hashlib.md5(f"{it['id']}{day}".encode()).hexdigest()[:6], 16) % 100,
         "voice": "audio/islamic_voice.wav", "music": music, "musicVolume": cfg["music_volume"],
         "ticker": [h.upper() for h in it["hashtags"][:4]] or ["DUA", "ILM"],
+        "occasion": occasion or "",
         "scenes": out_scenes,
     }
     TIMELINE.write_text(json.dumps(timeline, ensure_ascii=False, indent=1), encoding="utf-8")

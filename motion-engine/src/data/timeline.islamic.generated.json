@@ -1,90 +1,92 @@
 {
- "fps": 30,
+ "fps": 50,
  "width": 1080,
  "height": 1920,
- "duration": 40.0,
- "durationFrames": 1200,
- "theme": "midnight-silver",
- "seed": 65,
+ "duration": 45.0,
+ "durationFrames": 2250,
+ "theme": "noir-calligraphy",
+ "seed": 19,
  "voice": "audio/islamic_voice.wav",
  "music": null,
  "musicVolume": 0.07,
  "ticker": [
-  "SIRSYED",
-  "AMU",
-  "ALIGARH",
-  "INDIANHISTORY"
+  "RABBIZIDNIILMA",
+  "ILM",
+  "QURAN20114",
+  "ISLAMICREMINDERS"
  ],
+ "occasion": "jumma",
  "scenes": [
   {
    "id": "s1",
    "chapter": 1,
-   "title": "Mashoor Shakhsiyat",
+   "title": "Aaj Ki Dua",
    "alt": false,
    "start": 0.0,
-   "end": 3.4,
+   "end": 3.276,
+   "scene_type": "HeroStampHook",
    "ui": {
     "type": "hook",
-    "text": "Ek college ne poori qaum ki taqdeer kaise badli?"
+    "text": "Ilm maangne ki sabse chhoti aur sabse badi dua!"
    },
-   "say": "Ek college ne poori qaum ki taqdeer kaise badli?",
+   "say": "Ilm maangne ki sabse chhoti aur sabse badi dua!",
    "chunks": [
     {
-     "text": "Ek college ne poori",
-     "start": 0.15,
-     "end": 1.298,
+     "text": "Ilm maangne ki sabse",
+     "start": 0.12,
+     "end": 1.406,
      "words": [
       {
-       "w": "Ek",
-       "start": 0.15,
-       "end": 0.341
+       "w": "Ilm",
+       "start": 0.12,
+       "end": 0.377
       },
       {
-       "w": "college",
-       "start": 0.341,
-       "end": 0.772
+       "w": "maangne",
+       "start": 0.377,
+       "end": 0.84
       },
       {
-       "w": "ne",
-       "start": 0.772,
-       "end": 0.963
+       "w": "ki",
+       "start": 0.84,
+       "end": 1.046
       },
       {
-       "w": "poori",
-       "start": 0.963,
-       "end": 1.298
+       "w": "sabse",
+       "start": 1.046,
+       "end": 1.406
       }
      ]
     },
     {
-     "text": "qaum ki taqdeer kaise badli?",
-     "start": 1.298,
-     "end": 3.068,
+     "text": "chhoti aur sabse badi dua!",
+     "start": 1.406,
+     "end": 3.206,
      "words": [
       {
-       "w": "qaum",
-       "start": 1.298,
-       "end": 1.585
+       "w": "chhoti",
+       "start": 1.406,
+       "end": 1.817
       },
       {
-       "w": "ki",
-       "start": 1.585,
-       "end": 1.776
+       "w": "aur",
+       "start": 1.817,
+       "end": 2.074
       },
       {
-       "w": "taqdeer",
-       "start": 1.776,
-       "end": 2.207
+       "w": "sabse",
+       "start": 2.074,
+       "end": 2.434
       },
       {
-       "w": "kaise",
-       "start": 2.207,
-       "end": 2.542
+       "w": "badi",
+       "start": 2.434,
+       "end": 2.743
       },
       {
-       "w": "badli?",
-       "start": 2.542,
-       "end": 3.068
+       "w": "dua!",
+       "start": 2.743,
+       "end": 3.206
       }
      ]
     }
@@ -93,128 +95,201 @@
   {
    "id": "s2",
    "chapter": 2,
-   "title": "Kaun The",
+   "title": "Chhoti dua, bada matlab",
    "alt": true,
-   "start": 3.4,
-   "end": 9.569,
+   "start": 3.136,
+   "end": 10.11,
+   "scene_type": "HeroStampHook",
    "ui": {
-    "type": "monogram",
-    "name": "Sir Syed Ahmad Khan",
-    "tag": "Taleemi islaah ke rahnuma",
-    "monogram": "SSA"
+    "type": "quote",
+    "text": "Rabbi zidni ilma",
+    "by": "Quran 20:114"
    },
-   "say": "Sir Syed Ahmad Khan. Dilli mein paida hue aur taleem ko apni zindagi ka maqsad bana liya.",
+   "say": "Rabbi zidni ilma, sirf do shabd hain, lekin isme poori duniya ka ilm, hikmat aur tarbiyat maangi gayi hai; ye Hazrat Musa alaihissalam ki dua hai.",
    "chunks": [
     {
-     "text": "Sir Syed Ahmad Khan.",
-     "start": 3.733,
-     "end": 5.096,
+     "text": "Rabbi zidni ilma,",
+     "start": 3.206,
+     "end": 4.078,
      "words": [
       {
-       "w": "Sir",
-       "start": 3.733,
-       "end": 3.976
+       "w": "Rabbi",
+       "start": 3.206,
+       "end": 3.46
       },
       {
-       "w": "Syed",
-       "start": 3.976,
-       "end": 4.268
+       "w": "zidni",
+       "start": 3.46,
+       "end": 3.715
       },
       {
-       "w": "Ahmad",
-       "start": 4.268,
-       "end": 4.609
-      },
-      {
-       "w": "Khan.",
-       "start": 4.609,
-       "end": 5.096
+       "w": "ilma,",
+       "start": 3.715,
+       "end": 4.078
       }
      ]
     },
     {
-     "text": "Dilli mein paida hue",
-     "start": 5.096,
-     "end": 6.314,
+     "text": "sirf do shabd hain,",
+     "start": 4.078,
+     "end": 5.06,
      "words": [
       {
-       "w": "Dilli",
-       "start": 5.096,
-       "end": 5.437
+       "w": "sirf",
+       "start": 4.078,
+       "end": 4.297
       },
       {
-       "w": "mein",
-       "start": 5.437,
-       "end": 5.73
+       "w": "do",
+       "start": 4.297,
+       "end": 4.442
       },
       {
-       "w": "paida",
-       "start": 5.73,
-       "end": 6.071
+       "w": "shabd",
+       "start": 4.442,
+       "end": 4.696
       },
       {
-       "w": "hue",
-       "start": 6.071,
-       "end": 6.314
+       "w": "hain,",
+       "start": 4.696,
+       "end": 5.06
       }
      ]
     },
     {
-     "text": "aur taleem ko apni",
-     "start": 6.314,
-     "end": 7.434,
+     "text": "lekin isme poori duniya",
+     "start": 5.06,
+     "end": 6.078,
      "words": [
       {
-       "w": "aur",
-       "start": 6.314,
-       "end": 6.558
+       "w": "lekin",
+       "start": 5.06,
+       "end": 5.314
       },
       {
-       "w": "taleem",
-       "start": 6.558,
-       "end": 6.947
+       "w": "isme",
+       "start": 5.314,
+       "end": 5.532
       },
       {
-       "w": "ko",
-       "start": 6.947,
-       "end": 7.142
+       "w": "poori",
+       "start": 5.532,
+       "end": 5.787
       },
       {
-       "w": "apni",
-       "start": 7.142,
-       "end": 7.434
+       "w": "duniya",
+       "start": 5.787,
+       "end": 6.078
       }
      ]
     },
     {
-     "text": "zindagi ka maqsad bana liya.",
-     "start": 7.434,
-     "end": 9.237,
+     "text": "ka ilm,",
+     "start": 6.078,
+     "end": 6.55,
      "words": [
-      {
-       "w": "zindagi",
-       "start": 7.434,
-       "end": 7.873
-      },
       {
        "w": "ka",
-       "start": 7.873,
-       "end": 8.068
+       "start": 6.078,
+       "end": 6.223
       },
       {
-       "w": "maqsad",
-       "start": 8.068,
-       "end": 8.457
+       "w": "ilm,",
+       "start": 6.223,
+       "end": 6.55
+      }
+     ]
+    },
+    {
+     "text": "hikmat aur tarbiyat",
+     "start": 6.55,
+     "end": 7.386,
+     "words": [
+      {
+       "w": "hikmat",
+       "start": 6.55,
+       "end": 6.841
       },
       {
-       "w": "bana",
-       "start": 8.457,
-       "end": 8.749
+       "w": "aur",
+       "start": 6.841,
+       "end": 7.023
       },
       {
-       "w": "liya.",
-       "start": 8.749,
-       "end": 9.237
+       "w": "tarbiyat",
+       "start": 7.023,
+       "end": 7.386
+      }
+     ]
+    },
+    {
+     "text": "maangi gayi hai;",
+     "start": 7.386,
+     "end": 8.222,
+     "words": [
+      {
+       "w": "maangi",
+       "start": 7.386,
+       "end": 7.677
+      },
+      {
+       "w": "gayi",
+       "start": 7.677,
+       "end": 7.895
+      },
+      {
+       "w": "hai;",
+       "start": 7.895,
+       "end": 8.222
+      }
+     ]
+    },
+    {
+     "text": "ye Hazrat Musa alaihissalam",
+     "start": 8.222,
+     "end": 9.386,
+     "words": [
+      {
+       "w": "ye",
+       "start": 8.222,
+       "end": 8.368
+      },
+      {
+       "w": "Hazrat",
+       "start": 8.368,
+       "end": 8.659
+      },
+      {
+       "w": "Musa",
+       "start": 8.659,
+       "end": 8.877
+      },
+      {
+       "w": "alaihissalam",
+       "start": 8.877,
+       "end": 9.386
+      }
+     ]
+    },
+    {
+     "text": "ki dua hai.",
+     "start": 9.386,
+     "end": 10.04,
+     "words": [
+      {
+       "w": "ki",
+       "start": 9.386,
+       "end": 9.531
+      },
+      {
+       "w": "dua",
+       "start": 9.531,
+       "end": 9.713
+      },
+      {
+       "w": "hai.",
+       "start": 9.713,
+       "end": 10.04
       }
      ]
     }
@@ -223,103 +298,208 @@
   {
    "id": "s3",
    "chapter": 3,
-   "title": "Sab Se Badi Soch",
+   "title": "Asli dua",
    "alt": false,
-   "start": 9.569,
-   "end": 14.443,
+   "start": 9.97,
+   "end": 17.164,
+   "scene_type": "SpotlightRevealCard",
    "ui": {
-    "type": "list",
-    "items": [
-     "Jadeed ilm",
-     "Science aur zubaanein",
-     "Qaum ki taraqqi"
-    ]
+    "type": "arabic",
+    "arabic": "رَبِّ زِدْنِي عِلْمًا",
+    "translit": "Rabbi zidni ilma",
+    "meaning": "Aye mere Rab, mere ilm mein izafa farma.",
+    "source": "Quran 20:114"
    },
-   "say": "Unka maanna tha ke jadeed ilm aur deeni samajh saath chal sakte hain.",
+   "say": "Is dua ka seedha matlab hai: Aye mere Rab, mere ilm mein izafa farma; na sirf kitabi ilm, balki samajh, adab aur sahi amal bhi shaamil hai.",
    "chunks": [
     {
-     "text": "Unka maanna tha ke",
-     "start": 9.902,
-     "end": 11.027,
+     "text": "Is dua ka seedha",
+     "start": 10.04,
+     "end": 10.841,
      "words": [
       {
-       "w": "Unka",
-       "start": 9.902,
-       "end": 10.195
+       "w": "Is",
+       "start": 10.04,
+       "end": 10.193
       },
       {
-       "w": "maanna",
-       "start": 10.195,
-       "end": 10.587
+       "w": "dua",
+       "start": 10.193,
+       "end": 10.383
       },
       {
-       "w": "tha",
-       "start": 10.587,
-       "end": 10.831
+       "w": "ka",
+       "start": 10.383,
+       "end": 10.536
       },
       {
-       "w": "ke",
-       "start": 10.831,
-       "end": 11.027
+       "w": "seedha",
+       "start": 10.536,
+       "end": 10.841
       }
      ]
     },
     {
-     "text": "jadeed ilm aur deeni",
-     "start": 11.027,
-     "end": 12.251,
+     "text": "matlab hai:",
+     "start": 10.841,
+     "end": 11.489,
      "words": [
       {
-       "w": "jadeed",
-       "start": 11.027,
-       "end": 11.419
+       "w": "matlab",
+       "start": 10.841,
+       "end": 11.146
       },
       {
-       "w": "ilm",
-       "start": 11.419,
-       "end": 11.663
+       "w": "hai:",
+       "start": 11.146,
+       "end": 11.489
+      }
+     ]
+    },
+    {
+     "text": "Aye mere Rab,",
+     "start": 11.489,
+     "end": 12.252,
+     "words": [
+      {
+       "w": "Aye",
+       "start": 11.489,
+       "end": 11.68
       },
       {
-       "w": "aur",
-       "start": 11.663,
+       "w": "mere",
+       "start": 11.68,
        "end": 11.908
       },
       {
-       "w": "deeni",
+       "w": "Rab,",
        "start": 11.908,
-       "end": 12.251
+       "end": 12.252
       }
      ]
     },
     {
-     "text": "samajh saath chal sakte hain.",
-     "start": 12.251,
-     "end": 14.111,
+     "text": "mere ilm mein izafa",
+     "start": 12.252,
+     "end": 13.167,
      "words": [
       {
-       "w": "samajh",
-       "start": 12.251,
-       "end": 12.642
+       "w": "mere",
+       "start": 12.252,
+       "end": 12.48
       },
       {
-       "w": "saath",
-       "start": 12.642,
-       "end": 12.985
+       "w": "ilm",
+       "start": 12.48,
+       "end": 12.671
       },
       {
-       "w": "chal",
-       "start": 12.985,
-       "end": 13.279
+       "w": "mein",
+       "start": 12.671,
+       "end": 12.9
       },
       {
-       "w": "sakte",
-       "start": 13.279,
-       "end": 13.621
+       "w": "izafa",
+       "start": 12.9,
+       "end": 13.167
+      }
+     ]
+    },
+    {
+     "text": "farma; na sirf kitabi",
+     "start": 13.167,
+     "end": 14.272,
+     "words": [
+      {
+       "w": "farma;",
+       "start": 13.167,
+       "end": 13.586
       },
       {
-       "w": "hain.",
-       "start": 13.621,
-       "end": 14.111
+       "w": "na",
+       "start": 13.586,
+       "end": 13.739
+      },
+      {
+       "w": "sirf",
+       "start": 13.739,
+       "end": 13.967
+      },
+      {
+       "w": "kitabi",
+       "start": 13.967,
+       "end": 14.272
+      }
+     ]
+    },
+    {
+     "text": "ilm, balki samajh,",
+     "start": 14.272,
+     "end": 15.34,
+     "words": [
+      {
+       "w": "ilm,",
+       "start": 14.272,
+       "end": 14.616
+      },
+      {
+       "w": "balki",
+       "start": 14.616,
+       "end": 14.882
+      },
+      {
+       "w": "samajh,",
+       "start": 14.882,
+       "end": 15.34
+      }
+     ]
+    },
+    {
+     "text": "adab aur sahi amal",
+     "start": 15.34,
+     "end": 16.217,
+     "words": [
+      {
+       "w": "adab",
+       "start": 15.34,
+       "end": 15.569
+      },
+      {
+       "w": "aur",
+       "start": 15.569,
+       "end": 15.759
+      },
+      {
+       "w": "sahi",
+       "start": 15.759,
+       "end": 15.988
+      },
+      {
+       "w": "amal",
+       "start": 15.988,
+       "end": 16.217
+      }
+     ]
+    },
+    {
+     "text": "bhi shaamil hai.",
+     "start": 16.217,
+     "end": 17.094,
+     "words": [
+      {
+       "w": "bhi",
+       "start": 16.217,
+       "end": 16.408
+      },
+      {
+       "w": "shaamil",
+       "start": 16.408,
+       "end": 16.751
+      },
+      {
+       "w": "hai.",
+       "start": 16.751,
+       "end": 17.094
       }
      ]
     }
@@ -328,97 +508,197 @@
   {
    "id": "s4",
    "chapter": 4,
-   "title": "Aligarh",
+   "title": "Ilm ki izzat",
    "alt": true,
-   "start": 14.443,
-   "end": 18.995,
+   "start": 17.024,
+   "end": 22.457,
+   "scene_type": "BentoUnlockGrid",
    "ui": {
-    "type": "number",
-    "value": "1875",
-    "suffix": "",
-    "label": "Aligarh mein college shuru",
-    "sub": "Aage chal kar AMU bana"
+    "type": "list",
+    "items": [
+     "Ilm se pehchaan",
+     "Ilm se amal",
+     "Ilm se adab"
+    ]
    },
-   "say": "Unhone aath sau pachattar mein Aligarh mein Muhammadan Anglo-Oriental College shuru kiya.",
+   "say": "Allah ne pehi wahi mein 'Rabbil a'lamin' ke baad ilm ki baat kahi, aur sahabiyon ko farmaya ke ilm ke bina amal ka rasta nahi milta.",
    "chunks": [
     {
-     "text": "Unhone aath sau pachattar",
-     "start": 14.775,
-     "end": 15.897,
+     "text": "Allah ne pehi wahi",
+     "start": 17.094,
+     "end": 17.845,
      "words": [
       {
-       "w": "Unhone",
-       "start": 14.775,
-       "end": 15.075
+       "w": "Allah",
+       "start": 17.094,
+       "end": 17.323
       },
       {
-       "w": "aath",
-       "start": 15.075,
-       "end": 15.299
+       "w": "ne",
+       "start": 17.323,
+       "end": 17.453
       },
       {
-       "w": "sau",
-       "start": 15.299,
-       "end": 15.486
+       "w": "pehi",
+       "start": 17.453,
+       "end": 17.649
       },
       {
-       "w": "pachattar",
-       "start": 15.486,
-       "end": 15.897
+       "w": "wahi",
+       "start": 17.649,
+       "end": 17.845
       }
      ]
     },
     {
-     "text": "mein Aligarh mein Muhammadan",
-     "start": 15.897,
-     "end": 17.13,
+     "text": "mein 'Rabbil a'lamin'",
+     "start": 17.845,
+     "end": 18.564,
      "words": [
       {
        "w": "mein",
-       "start": 15.897,
-       "end": 16.121
+       "start": 17.845,
+       "end": 18.042
       },
       {
-       "w": "Aligarh",
-       "start": 16.121,
-       "end": 16.457
+       "w": "'Rabbil",
+       "start": 18.042,
+       "end": 18.303
       },
       {
-       "w": "mein",
-       "start": 16.457,
-       "end": 16.682
-      },
-      {
-       "w": "Muhammadan",
-       "start": 16.682,
-       "end": 17.13
+       "w": "a'lamin'",
+       "start": 18.303,
+       "end": 18.564
       }
      ]
     },
     {
-     "text": "Anglo-Oriental College shuru kiya.",
-     "start": 17.13,
-     "end": 18.663,
+     "text": "ke baad ilm ki",
+     "start": 18.564,
+     "end": 19.185,
      "words": [
       {
-       "w": "Anglo-Oriental",
-       "start": 17.13,
-       "end": 17.691
+       "w": "ke",
+       "start": 18.564,
+       "end": 18.695
       },
       {
-       "w": "College",
-       "start": 17.691,
-       "end": 18.027
+       "w": "baad",
+       "start": 18.695,
+       "end": 18.891
       },
       {
-       "w": "shuru",
-       "start": 18.027,
-       "end": 18.289
+       "w": "ilm",
+       "start": 18.891,
+       "end": 19.054
       },
       {
-       "w": "kiya.",
-       "start": 18.289,
-       "end": 18.663
+       "w": "ki",
+       "start": 19.054,
+       "end": 19.185
+      }
+     ]
+    },
+    {
+     "text": "baat kahi,",
+     "start": 19.185,
+     "end": 19.708,
+     "words": [
+      {
+       "w": "baat",
+       "start": 19.185,
+       "end": 19.381
+      },
+      {
+       "w": "kahi,",
+       "start": 19.381,
+       "end": 19.708
+      }
+     ]
+    },
+    {
+     "text": "aur sahabiyon ko farmaya",
+     "start": 19.708,
+     "end": 20.655,
+     "words": [
+      {
+       "w": "aur",
+       "start": 19.708,
+       "end": 19.871
+      },
+      {
+       "w": "sahabiyon",
+       "start": 19.871,
+       "end": 20.231
+      },
+      {
+       "w": "ko",
+       "start": 20.231,
+       "end": 20.361
+      },
+      {
+       "w": "farmaya",
+       "start": 20.361,
+       "end": 20.655
+      }
+     ]
+    },
+    {
+     "text": "ke ilm ke bina",
+     "start": 20.655,
+     "end": 21.276,
+     "words": [
+      {
+       "w": "ke",
+       "start": 20.655,
+       "end": 20.786
+      },
+      {
+       "w": "ilm",
+       "start": 20.786,
+       "end": 20.949
+      },
+      {
+       "w": "ke",
+       "start": 20.949,
+       "end": 21.08
+      },
+      {
+       "w": "bina",
+       "start": 21.08,
+       "end": 21.276
+      }
+     ]
+    },
+    {
+     "text": "amal ka rasta nahi milta.",
+     "start": 21.276,
+     "end": 22.387,
+     "words": [
+      {
+       "w": "amal",
+       "start": 21.276,
+       "end": 21.472
+      },
+      {
+       "w": "ka",
+       "start": 21.472,
+       "end": 21.603
+      },
+      {
+       "w": "rasta",
+       "start": 21.603,
+       "end": 21.832
+      },
+      {
+       "w": "nahi",
+       "start": 21.832,
+       "end": 22.028
+      },
+      {
+       "w": "milta.",
+       "start": 22.028,
+       "end": 22.387
       }
      ]
     }
@@ -427,146 +707,184 @@
   {
    "id": "s5",
    "chapter": 5,
-   "title": "Aaj",
+   "title": "Kya faida",
    "alt": false,
-   "start": 18.995,
-   "end": 25.164,
+   "start": 22.317,
+   "end": 30.391,
+   "scene_type": "SpotlightRevealCard",
    "ui": {
-    "type": "timeline",
-    "items": [
-     [
-      "1875",
-      "College ki buniyaad"
-     ],
-     [
-      "1920",
-      "University ban gayi"
-     ],
-     [
-      "Aaj",
-      "Hazaron students"
-     ]
-    ]
+    "type": "quote",
+    "text": "Ilm badhe to amal bhi badhta hai",
+    "by": "Faida: Rabbi zidni ilma"
    },
-   "say": "Wahi college aage chal kar Aligarh Muslim University bani, jo aaj bhi hazaron talebilmon ko padhati hai.",
+   "say": "Faida ye: rozana ye dua padhne se insaan fitna, jahilat aur ghalat-fahmi se bachta hai; sawal poochna aur seekhna kabhi sharm ki baat nahi.",
    "chunks": [
     {
-     "text": "Wahi college aage chal",
-     "start": 19.328,
-     "end": 20.489,
+     "text": "Faida ye:",
+     "start": 22.387,
+     "end": 23.067,
      "words": [
       {
-       "w": "Wahi",
-       "start": 19.328,
-       "end": 19.586
+       "w": "Faida",
+       "start": 22.387,
+       "end": 22.704
       },
       {
-       "w": "college",
-       "start": 19.586,
-       "end": 19.973
-      },
-      {
-       "w": "aage",
-       "start": 19.973,
-       "end": 20.231
-      },
-      {
-       "w": "chal",
-       "start": 20.231,
-       "end": 20.489
+       "w": "ye:",
+       "start": 22.704,
+       "end": 23.067
       }
      ]
     },
     {
-     "text": "kar Aligarh Muslim",
-     "start": 20.489,
-     "end": 21.435,
+     "text": "rozana ye dua padhne",
+     "start": 23.067,
+     "end": 24.2,
      "words": [
       {
-       "w": "kar",
-       "start": 20.489,
-       "end": 20.704
+       "w": "rozana",
+       "start": 23.067,
+       "end": 23.43
       },
       {
-       "w": "Aligarh",
-       "start": 20.704,
-       "end": 21.091
+       "w": "ye",
+       "start": 23.43,
+       "end": 23.611
       },
       {
-       "w": "Muslim",
-       "start": 21.091,
-       "end": 21.435
+       "w": "dua",
+       "start": 23.611,
+       "end": 23.838
+      },
+      {
+       "w": "padhne",
+       "start": 23.838,
+       "end": 24.2
       }
      ]
     },
     {
-     "text": "University bani,",
-     "start": 21.435,
-     "end": 22.381,
+     "text": "se insaan fitna,",
+     "start": 24.2,
+     "end": 25.243,
      "words": [
       {
-       "w": "University",
-       "start": 21.435,
-       "end": 21.951
+       "w": "se",
+       "start": 24.2,
+       "end": 24.382
       },
       {
-       "w": "bani,",
-       "start": 21.951,
-       "end": 22.381
+       "w": "insaan",
+       "start": 24.382,
+       "end": 24.745
+      },
+      {
+       "w": "fitna,",
+       "start": 24.745,
+       "end": 25.243
       }
      ]
     },
     {
-     "text": "jo aaj bhi hazaron",
-     "start": 22.381,
-     "end": 23.37,
+     "text": "jahilat aur ghalat-fahmi",
+     "start": 25.243,
+     "end": 26.467,
      "words": [
       {
-       "w": "jo",
-       "start": 22.381,
-       "end": 22.553
+       "w": "jahilat",
+       "start": 25.243,
+       "end": 25.651
       },
       {
-       "w": "aaj",
-       "start": 22.553,
-       "end": 22.768
+       "w": "aur",
+       "start": 25.651,
+       "end": 25.878
       },
       {
-       "w": "bhi",
-       "start": 22.768,
-       "end": 22.983
-      },
-      {
-       "w": "hazaron",
-       "start": 22.983,
-       "end": 23.37
+       "w": "ghalat-fahmi",
+       "start": 25.878,
+       "end": 26.467
       }
      ]
     },
     {
-     "text": "talebilmon ko padhati hai.",
-     "start": 23.37,
-     "end": 24.832,
+     "text": "se bachta hai;",
+     "start": 26.467,
+     "end": 27.419,
      "words": [
       {
-       "w": "talebilmon",
-       "start": 23.37,
-       "end": 23.886
+       "w": "se",
+       "start": 26.467,
+       "end": 26.649
       },
       {
-       "w": "ko",
-       "start": 23.886,
-       "end": 24.058
+       "w": "bachta",
+       "start": 26.649,
+       "end": 27.011
       },
       {
-       "w": "padhati",
-       "start": 24.058,
-       "end": 24.445
+       "w": "hai;",
+       "start": 27.011,
+       "end": 27.419
+      }
+     ]
+    },
+    {
+     "text": "sawal poochna aur seekhna",
+     "start": 27.419,
+     "end": 28.78,
+     "words": [
+      {
+       "w": "sawal",
+       "start": 27.419,
+       "end": 27.737
       },
       {
-       "w": "hai.",
-       "start": 24.445,
-       "end": 24.832
+       "w": "poochna",
+       "start": 27.737,
+       "end": 28.145
+      },
+      {
+       "w": "aur",
+       "start": 28.145,
+       "end": 28.372
+      },
+      {
+       "w": "seekhna",
+       "start": 28.372,
+       "end": 28.78
+      }
+     ]
+    },
+    {
+     "text": "kabhi sharm ki baat nahi.",
+     "start": 28.78,
+     "end": 30.321,
+     "words": [
+      {
+       "w": "kabhi",
+       "start": 28.78,
+       "end": 29.097
+      },
+      {
+       "w": "sharm",
+       "start": 29.097,
+       "end": 29.414
+      },
+      {
+       "w": "ki",
+       "start": 29.414,
+       "end": 29.596
+      },
+      {
+       "w": "baat",
+       "start": 29.596,
+       "end": 29.868
+      },
+      {
+       "w": "nahi.",
+       "start": 29.868,
+       "end": 30.321
       }
      ]
     }
@@ -575,80 +893,228 @@
   {
    "id": "s6",
    "chapter": 6,
-   "title": "Seekh",
+   "title": "Aaj ka amal",
    "alt": true,
-   "start": 25.164,
-   "end": 28.747,
+   "start": 30.251,
+   "end": 38.327,
+   "scene_type": "AnimatedCounterMetric",
    "ui": {
-    "type": "quote",
-    "text": "Ek sahi idara poori nasl badal deta hai",
-    "by": "Sir Syed ki kahani"
+    "type": "number",
+    "value": "20:114",
+    "suffix": "SURAH",
+    "label": "Surah Ta-Ha",
+    "sub": "Hazrat Musa (as) ki dua"
    },
-   "say": "Ek sahi idara, ek poori nasl badal sakta hai.",
+   "say": "Aaj ek naye ilm, ek achhi kitab ya ek naiki seekho aur us par amal karo; Allah se ilm maangne ka matlab hai khud ko bhi seekhne ke liye tayyar rakhna.",
    "chunks": [
     {
-     "text": "Ek sahi idara,",
-     "start": 25.497,
-     "end": 26.501,
+     "text": "Aaj ek naye ilm,",
+     "start": 30.321,
+     "end": 31.318,
      "words": [
       {
-       "w": "Ek",
-       "start": 25.497,
-       "end": 25.688
+       "w": "Aaj",
+       "start": 30.321,
+       "end": 30.529
       },
       {
-       "w": "sahi",
-       "start": 25.688,
-       "end": 25.975
+       "w": "ek",
+       "start": 30.529,
+       "end": 30.695
       },
       {
-       "w": "idara,",
-       "start": 25.975,
-       "end": 26.501
+       "w": "naye",
+       "start": 30.695,
+       "end": 30.944
+      },
+      {
+       "w": "ilm,",
+       "start": 30.944,
+       "end": 31.318
       }
      ]
     },
     {
-     "text": "ek poori nasl badal",
-     "start": 26.501,
-     "end": 27.649,
+     "text": "ek achhi kitab ya",
+     "start": 31.318,
+     "end": 32.232,
      "words": [
       {
        "w": "ek",
-       "start": 26.501,
-       "end": 26.692
+       "start": 31.318,
+       "end": 31.484
       },
       {
-       "w": "poori",
-       "start": 26.692,
-       "end": 27.027
+       "w": "achhi",
+       "start": 31.484,
+       "end": 31.775
       },
       {
-       "w": "nasl",
-       "start": 27.027,
-       "end": 27.314
+       "w": "kitab",
+       "start": 31.775,
+       "end": 32.066
       },
       {
-       "w": "badal",
-       "start": 27.314,
-       "end": 27.649
+       "w": "ya",
+       "start": 32.066,
+       "end": 32.232
       }
      ]
     },
     {
-     "text": "sakta hai.",
-     "start": 27.649,
-     "end": 28.414,
+     "text": "ek naiki seekho aur",
+     "start": 32.232,
+     "end": 33.229,
      "words": [
       {
-       "w": "sakta",
-       "start": 27.649,
-       "end": 27.984
+       "w": "ek",
+       "start": 32.232,
+       "end": 32.398
       },
       {
-       "w": "hai.",
-       "start": 27.984,
-       "end": 28.414
+       "w": "naiki",
+       "start": 32.398,
+       "end": 32.689
+      },
+      {
+       "w": "seekho",
+       "start": 32.689,
+       "end": 33.022
+      },
+      {
+       "w": "aur",
+       "start": 33.022,
+       "end": 33.229
+      }
+     ]
+    },
+    {
+     "text": "us par amal karo;",
+     "start": 33.229,
+     "end": 34.268,
+     "words": [
+      {
+       "w": "us",
+       "start": 33.229,
+       "end": 33.396
+      },
+      {
+       "w": "par",
+       "start": 33.396,
+       "end": 33.603
+      },
+      {
+       "w": "amal",
+       "start": 33.603,
+       "end": 33.853
+      },
+      {
+       "w": "karo;",
+       "start": 33.853,
+       "end": 34.268
+      }
+     ]
+    },
+    {
+     "text": "Allah se ilm maangne",
+     "start": 34.268,
+     "end": 35.307,
+     "words": [
+      {
+       "w": "Allah",
+       "start": 34.268,
+       "end": 34.559
+      },
+      {
+       "w": "se",
+       "start": 34.559,
+       "end": 34.725
+      },
+      {
+       "w": "ilm",
+       "start": 34.725,
+       "end": 34.933
+      },
+      {
+       "w": "maangne",
+       "start": 34.933,
+       "end": 35.307
+      }
+     ]
+    },
+    {
+     "text": "ka matlab hai khud",
+     "start": 35.307,
+     "end": 36.263,
+     "words": [
+      {
+       "w": "ka",
+       "start": 35.307,
+       "end": 35.473
+      },
+      {
+       "w": "matlab",
+       "start": 35.473,
+       "end": 35.806
+      },
+      {
+       "w": "hai",
+       "start": 35.806,
+       "end": 36.013
+      },
+      {
+       "w": "khud",
+       "start": 36.013,
+       "end": 36.263
+      }
+     ]
+    },
+    {
+     "text": "ko bhi seekhne ke",
+     "start": 36.263,
+     "end": 37.177,
+     "words": [
+      {
+       "w": "ko",
+       "start": 36.263,
+       "end": 36.429
+      },
+      {
+       "w": "bhi",
+       "start": 36.429,
+       "end": 36.637
+      },
+      {
+       "w": "seekhne",
+       "start": 36.637,
+       "end": 37.011
+      },
+      {
+       "w": "ke",
+       "start": 37.011,
+       "end": 37.177
+      }
+     ]
+    },
+    {
+     "text": "liye tayyar rakhna.",
+     "start": 37.177,
+     "end": 38.257,
+     "words": [
+      {
+       "w": "liye",
+       "start": 37.177,
+       "end": 37.426
+      },
+      {
+       "w": "tayyar",
+       "start": 37.426,
+       "end": 37.758
+      },
+      {
+       "w": "rakhna.",
+       "start": 37.758,
+       "end": 38.257
       }
      ]
     }
@@ -659,109 +1125,66 @@
    "chapter": 7,
    "title": "Aapka Jawab",
    "alt": false,
-   "start": 28.747,
-   "end": 33.947,
+   "start": 38.187,
+   "end": 41.193,
+   "scene_type": "InteractiveCtaPrompt",
    "ui": {
     "type": "question",
-    "text": "Aapke shehar mein kaunsa idara taleem ke liye sabse achha kaam kar raha hai?"
+    "text": "Aaj aapne kya naya seekha? Comment mein likho!"
    },
-   "say": "Aapke shehar mein kaunsa idara taleem ke liye sabse achha kaam kar raha hai?",
+   "say": "Aaj aapne kya naya seekha? Comment mein likho!",
    "chunks": [
     {
-     "text": "Aapke shehar mein kaunsa",
-     "start": 29.079,
-     "end": 30.478,
+     "text": "Aaj aapne kya naya",
+     "start": 38.257,
+     "end": 39.338,
      "words": [
       {
-       "w": "Aapke",
-       "start": 29.079,
-       "end": 29.417
+       "w": "Aaj",
+       "start": 38.257,
+       "end": 38.492
       },
       {
-       "w": "shehar",
-       "start": 29.417,
-       "end": 29.803
+       "w": "aapne",
+       "start": 38.492,
+       "end": 38.821
+      },
+      {
+       "w": "kya",
+       "start": 38.821,
+       "end": 39.056
+      },
+      {
+       "w": "naya",
+       "start": 39.056,
+       "end": 39.338
+      }
+     ]
+    },
+    {
+     "text": "seekha? Comment mein likho!",
+     "start": 39.338,
+     "end": 41.123,
+     "words": [
+      {
+       "w": "seekha?",
+       "start": 39.338,
+       "end": 39.901
+      },
+      {
+       "w": "Comment",
+       "start": 39.901,
+       "end": 40.324
       },
       {
        "w": "mein",
-       "start": 29.803,
-       "end": 30.092
+       "start": 40.324,
+       "end": 40.606
       },
       {
-       "w": "kaunsa",
-       "start": 30.092,
-       "end": 30.478
-      }
-     ]
-    },
-    {
-     "text": "idara taleem ke liye",
-     "start": 30.478,
-     "end": 31.685,
-     "words": [
-      {
-       "w": "idara",
-       "start": 30.478,
-       "end": 30.816
-      },
-      {
-       "w": "taleem",
-       "start": 30.816,
-       "end": 31.202
-      },
-      {
-       "w": "ke",
-       "start": 31.202,
-       "end": 31.395
-      },
-      {
-       "w": "liye",
-       "start": 31.395,
-       "end": 31.685
-      }
-     ]
-    },
-    {
-     "text": "sabse achha kaam kar",
-     "start": 31.685,
-     "end": 32.891,
-     "words": [
-      {
-       "w": "sabse",
-       "start": 31.685,
-       "end": 32.022
-      },
-      {
-       "w": "achha",
-       "start": 32.022,
-       "end": 32.36
-      },
-      {
-       "w": "kaam",
-       "start": 32.36,
-       "end": 32.65
-      },
-      {
-       "w": "kar",
-       "start": 32.65,
-       "end": 32.891
-      }
-     ]
-    },
-    {
-     "text": "raha hai?",
-     "start": 32.891,
-     "end": 33.615,
-     "words": [
-      {
-       "w": "raha",
-       "start": 32.891,
-       "end": 33.18
-      },
-      {
-       "w": "hai?",
-       "start": 33.18,
-       "end": 33.615
+       "w": "likho!",
+       "start": 40.606,
+       "end": 41.123
       }
      ]
     }
@@ -772,8 +1195,9 @@
    "chapter": 8,
    "title": "Follow Karo",
    "alt": true,
-   "start": 33.947,
-   "end": 40.0,
+   "start": 41.053,
+   "end": 45.0,
+   "scene_type": "HeroStampHook",
    "ui": {
     "type": "cta",
     "title": "Aisi aur baatein?",
@@ -783,84 +1207,84 @@
    "chunks": [
     {
      "text": "Agar pasand aaya,",
-     "start": 34.28,
-     "end": 35.298,
+     "start": 41.123,
+     "end": 42.131,
      "words": [
       {
        "w": "Agar",
-       "start": 34.28,
-       "end": 34.534
+       "start": 41.123,
+       "end": 41.375
       },
       {
        "w": "pasand",
-       "start": 34.534,
-       "end": 34.874
+       "start": 41.375,
+       "end": 41.711
       },
       {
        "w": "aaya,",
-       "start": 34.874,
-       "end": 35.298
+       "start": 41.711,
+       "end": 42.131
       }
      ]
     },
     {
      "text": "to save karo,",
-     "start": 35.298,
-     "end": 36.147,
+     "start": 42.131,
+     "end": 42.97,
      "words": [
       {
        "w": "to",
-       "start": 35.298,
-       "end": 35.468
+       "start": 42.131,
+       "end": 42.299
       },
       {
        "w": "save",
-       "start": 35.468,
-       "end": 35.723
+       "start": 42.299,
+       "end": 42.551
       },
       {
        "w": "karo,",
-       "start": 35.723,
-       "end": 36.147
+       "start": 42.551,
+       "end": 42.97
       }
      ]
     },
     {
      "text": "share karo,",
-     "start": 36.147,
-     "end": 36.869,
+     "start": 42.97,
+     "end": 43.684,
      "words": [
       {
        "w": "share",
-       "start": 36.147,
-       "end": 36.444
+       "start": 42.97,
+       "end": 43.264
       },
       {
        "w": "karo,",
-       "start": 36.444,
-       "end": 36.869
+       "start": 43.264,
+       "end": 43.684
       }
      ]
     },
     {
      "text": "aur follow karo.",
-     "start": 36.869,
-     "end": 37.845,
+     "start": 43.684,
+     "end": 44.65,
      "words": [
       {
        "w": "aur",
-       "start": 36.869,
-       "end": 37.081
+       "start": 43.684,
+       "end": 43.894
       },
       {
        "w": "follow",
-       "start": 37.081,
-       "end": 37.421
+       "start": 43.894,
+       "end": 44.23
       },
       {
        "w": "karo.",
-       "start": 37.421,
-       "end": 37.845
+       "start": 44.23,
+       "end": 44.65
       }
      ]
     }
