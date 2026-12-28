@@ -390,6 +390,21 @@ def process(raw, out, speed):
 def silence(path, d):
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{d:.3f}", "-c:a", "pcm_s16le", str(path)])
 
+def make_ui_sfx():
+    """Short, soft UI click + swipe sounds generated locally; no external assets/API."""
+    click = AUDIO / "ui_click.wav"
+    swipe = AUDIO / "ui_swipe.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+         "sine=frequency=1450:duration=0.055:sample_rate=44100",
+         "-af", "afade=t=out:st=0.008:d=0.047,volume=0.22",
+         "-ac", "2", str(click)])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+         "anoisesrc=color=white:duration=0.18:sample_rate=44100",
+         "-af", "highpass=f=1200,lowpass=f=7000,afade=t=in:st=0:d=0.025,afade=t=out:st=0.07:d=0.11,volume=0.08",
+         "-ac", "2", str(swipe)])
+    return {"click": "audio/ui_click.wav", "swipe": "audio/ui_swipe.wav"}
+
+
 
 def snap_words(words, sils, st, en):
     """Har word ko uske aas-paas ki asli TTS silence par snap karo (50fps par sync ke liye)."""
@@ -569,6 +584,7 @@ def main():
     TIMELINE.parent.mkdir(parents=True, exist_ok=True)
     work = AUDIO / "_work"
     work.mkdir(exist_ok=True)
+    sfx = make_ui_sfx()
 
     transcript = "\n".join(s["say"] for s in scenes)
     raw = work / "raw_full.wav"
@@ -641,6 +657,7 @@ def main():
         "accentPalette": random.choice(["emerald-gold", "teal-sand", "sunrise-coral", "violet-sand", "rose-gold"]),
         "sceneOrder": [SCENE_TYPES[k] for k in scene_kinds],
         "voice": "audio/islamic_voice.wav", "music": music, "musicVolume": cfg["music_volume"],
+        "sfx": sfx,
         "ticker": [h.upper() for h in it["hashtags"][:4]] or ["DUA", "ILM"],
         "occasion": occasion or "",
         "scenes": out_scenes,
