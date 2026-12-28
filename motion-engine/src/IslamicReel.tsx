@@ -76,8 +76,6 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
     const layoutIds = ["HeroStampHook", "BentoUnlockGrid", "SpotlightRevealCard", "AnimatedCounterMetric", "SplitComparisonTimeline", "InteractiveCtaPrompt"];
     let kind = layoutIds.indexOf(scene.scene_type);
     if (kind < 0) kind = baseKind(ui.type);
-    if (kind === prevKind && ui.type !== "arabic") kind = altKind(ui.type);
-    prevKind = kind;
     const stamp = stampFor(ui.type);
     const dur = scene.end - scene.start;
     const n = Math.max(1, Math.round(dur / PAGE_SEC));
