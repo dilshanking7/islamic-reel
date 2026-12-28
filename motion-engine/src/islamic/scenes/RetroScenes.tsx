@@ -2,7 +2,7 @@ import React from 'react';
 import { interpolate } from 'remotion';
 import { ARABIC, JAKARTA, SERIF, Stage, Stamp, Star8, bouncy, neoCard, GOLD, EMERALD, INK, PAPER } from '../retro';
 import type { SceneProps } from '../retro';
-import { GeometricDivider, LanternSvg, MosqueSvg } from './Ornaments';
+import { GeometricDivider } from './Ornaments';
 import { TopicArt } from '../TopicArt';
 
 // 1) HeroStampHook: tilted manuscript/browser card + angled retro stamp badge.
