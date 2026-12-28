@@ -73,25 +73,32 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
   scenes.forEach((scene, si) => {
     const dark = false;
     const ui = scene.ui;
-    const layoutIds = ["HeroStampHook", "BentoUnlockGrid", "SpotlightRevealCard", "AnimatedCounterMetric", "SplitComparisonTimeline", "InteractiveCtaPrompt"];
-    let kind = layoutIds.indexOf(scene.scene_type);
-    if (kind < 0) kind = baseKind(ui.type);
+    // UI data ka shape hi layout decide karega. Random scene_type se mismatch hone
+    // par blank cards render ho rahe the (e.g. hook UI ko BentoUnlockGrid milna).
     const stamp = stampFor(ui.type);
     const dur = scene.end - scene.start;
     const n = Math.max(1, Math.round(dur / PAGE_SEC));
     const step = dur / n;
     for (let p = 0; p < n; p++) {
       let pageUi: any;
+      // Har component ko wahi data shape do jo woh consume karta hai.
+      // Hook/monogram -> Hero, list/steps -> Bento, quote/Arabic -> Spotlight,
+      // number -> Counter, timeline -> Split, question/CTA -> CTA prompt.
+      let kind = p === 0 ? baseKind(ui.type) : 0;
       if (p === 0) {
-        if (ui.type === 'hook') pageUi = { type: 'topic', title: scene.title, sub: shortTag(scene.say, 3), text: ui.text };
-        else if (ui.type === 'quote') pageUi = { type: 'topic', title: scene.title, sub: shortTag(ui.text || '', 3), text: ui.text, by: ui.by };
-        else pageUi = ui;
+        if (ui.type === 'hook') {
+          pageUi = { ...ui, title: scene.title, sub: shortTag(scene.say, 3) };
+        } else if (ui.type === 'monogram') {
+          pageUi = { ...ui, title: scene.title, text: ui.name || scene.title };
+        } else {
+          pageUi = ui;
+        }
       } else {
         const pageStart = scene.start + p * step;
         const pageEnd = scene.start + (p + 1) * step;
         const spokenChunk = (scene.chunks || []).find((chunk: any) => chunk.start < pageEnd && chunk.end > pageStart);
         const sub = shortTag(spokenChunk?.text || scene.say, 6);
-        pageUi = { type: 'topic', title: scene.title, sub };
+        pageUi = { type: 'topic', title: scene.title, sub, text: scene.title };
       }
       pages.push({
         key: `${scene.id}-${p}`,
