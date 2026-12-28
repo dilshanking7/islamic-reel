@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Easing, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import timeline from './data/timeline.islamic.generated.json';
 import { getTheme } from './islamic/themes';
 import type { Palette } from './islamic/themes';
@@ -10,7 +10,7 @@ import { INK } from './islamic/retro';
 import { RetroScene } from './islamic/scenes';
 
 const T: any = timeline;
-const PAGE_SEC = 2.0;
+const PAGE_SEC = 1.55;
 const TR = 0.14;
 
 type Page = {
@@ -24,6 +24,7 @@ type Page = {
   stamp?: string;
   ui: any;
   say: string;
+  transition: string;
 };
 
 const FONT_FILES: { family: string; file: string; weight: string; style?: string }[] = [
@@ -82,26 +83,26 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
     const step = dur / n;
     for (let p = 0; p < n; p++) {
       let pageUi: any;
-      // Har component ko wahi data shape do jo woh consume karta hai.
-      // Hook/monogram -> Hero, list/steps -> Bento, quote/Arabic -> Spotlight,
-      // number -> Counter, timeline -> Split, question/CTA -> CTA prompt.
-      let kind = p === 0 ? baseKind(ui.type) : 0;
+      let kind: number;
       if (p === 0) {
-        if (ui.type === 'hook') {
-          pageUi = { ...ui, title: scene.title, sub: shortTag(scene.say, 3) };
-        } else if (ui.type === 'monogram') {
-          pageUi = { ...ui, title: scene.title, text: ui.name || scene.title };
-        } else {
-          pageUi = ui;
-        }
+        kind = baseKind(ui.type);
+        if (ui.type === 'hook') pageUi = { ...ui, title: scene.title, sub: shortTag(scene.say, 3) };
+        else if (ui.type === 'monogram') pageUi = { ...ui, title: scene.title, text: ui.name || scene.title };
+        else pageUi = ui;
       } else {
         const pageStart = scene.start + p * step;
         const pageEnd = scene.start + (p + 1) * step;
         const spokenChunk = (scene.chunks || []).find((chunk: any) => chunk.start < pageEnd && chunk.end > pageStart);
-        const sub = spokenChunk?.text || scene.say;
-        // Beat pages must show the spoken fact, not repeat the same chapter heading.
-        pageUi = { type: 'hook', title: scene.title, text: sub };
+        const spoken = spokenChunk?.text || scene.say;
+        const variant = p % 4;
+        if (variant === 1) pageUi = { type: 'quote', text: spoken, by: scene.title };
+        else if (variant === 2) pageUi = { type: 'number', value: String(p + 1).padStart(2, '0'), suffix: 'BEAT', label: scene.title, sub: spoken };
+        else if (variant === 3) pageUi = { type: 'list', items: [scene.title, spoken] };
+        else pageUi = { type: 'timeline', items: [[String(p).padStart(2, '0'), scene.title], ['FACT', spoken]] };
+        kind = baseKind(pageUi.type);
       }
+      const transitionSet = ['zoom', 'slideLeft', 'slideUp', 'wipe', 'blur', 'spinZoom'];
+      const transition = transitionSet[(seed + si * 3 + p * 5) % transitionSet.length];
       pages.push({
         key: `${scene.id}-${p}`,
         start: scene.start + p * step,
@@ -113,6 +114,7 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
         stamp,
         ui: pageUi,
         say: scene.say || '',
+        transition,
       });
     }
   });
@@ -136,10 +138,15 @@ const retroPal = (dark: boolean, paletteKey: string): Palette => {
 
 const PageLayer: React.FC<{ page: Page; frame: number; fps: number; seed: number; localT: number; accentPalette: string }> = ({ page, frame, fps, seed, localT, accentPalette }) => {
   const art: ArtKind = artFor({ title: page.title, ui: page.ui, say: page.say });
+  const pulse = 1 + 0.018 * Math.sin(localT * 4.2);
+  const tap = interpolate(localT, [0.16, 0.32, 0.62], [0, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const tapX = 18 + ((seed + page.chapter * 13) % 64);
+  const tapY = 28 + ((seed + page.chapter * 29) % 48);
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ transform: 'scale(' + pulse + ')', filter: 'saturate(' + (1.08 + 0.12 * Math.sin(localT * 2.5)) + ') contrast(1.025)' }}>
       <RetroBackground dark={false} frame={frame} fps={fps} seed={seed} art={art} paletteKey={accentPalette} />
       <RetroScene kind={page.kind} ui={page.ui} pal={retroPal(page.dark, accentPalette)} theme={getTheme(T.theme || 'noir-calligraphy')} t={localT} fps={fps} dark={page.dark} stage={0} art={art} stamp={page.stamp} sceneIndex={page.chapter - 1} />
+      {localT < 0.72 ? <div style={{ position: 'absolute', left: tapX + '%', top: tapY + '%', width: 64, height: 64, borderRadius: 40, border: '3px solid rgba(245,196,81,0.9)', boxShadow: '0 0 0 8px rgba(245,196,81,0.14)', opacity: tap, transform: 'translate(-50%,-50%) scale(' + (0.55 + tap * 0.75) + ')', pointerEvents: 'none' }} /> : null}
     </AbsoluteFill>
   );
 };
@@ -160,11 +167,13 @@ export const IslamicReel: React.FC = () => {
   const t = prev ? interpolate(localT, [0, TR], [0, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) }) : 1;
   let style: React.CSSProperties = {};
   if (t < 1) {
-    switch (theme.transition) {
-      case 'slide': style = { transform: `translateY(${(1 - t) * 100}%)` }; break;
-      case 'zoom': style = { opacity: t }; break;
-      case 'blur': style = { opacity: t, filter: `blur(${(1 - t) * 12}px)` }; break;
-      case 'wipe': style = { clipPath: `inset(0 ${(1 - t) * 100}% 0 0)` }; break;
+    switch (page.transition || theme.transition) {
+      case 'slide': case 'slideUp': style = { transform: 'translateY(' + ((1 - t) * 100) + '%)', opacity: t }; break;
+      case 'slideLeft': style = { transform: 'translateX(' + ((1 - t) * 100) + '%)', opacity: t }; break;
+      case 'zoom': style = { opacity: t, transform: 'scale(' + (0.82 + 0.18 * t) + ')' }; break;
+      case 'spinZoom': style = { opacity: t, transform: 'scale(' + (0.78 + 0.22 * t) + ') rotate(' + ((1 - t) * 2) + 'deg)' }; break;
+      case 'blur': style = { opacity: t, filter: 'blur(' + ((1 - t) * 12) + 'px)' }; break;
+      case 'wipe': style = { clipPath: 'inset(0 ' + ((1 - t) * 100) + '% 0 0)' }; break;
     }
   }
 
@@ -181,6 +190,8 @@ export const IslamicReel: React.FC = () => {
 
       {T.voice ? <Audio src={staticFile(T.voice)} /> : null}
       {T.music ? <Audio src={staticFile(T.music)} volume={T.musicVolume ?? 0.08} /> : null}
+      {T.sfx?.click ? pages.slice(1).map((p) => <Sequence key={'click-' + p.key} from={Math.max(0, Math.round(p.start * fps))}><Audio src={staticFile(T.sfx.click)} volume={0.13} /></Sequence>) : null}
+      {T.sfx?.swipe ? pages.filter((p, i) => i > 0 && i % 2 === 0).map((p) => <Sequence key={'swipe-' + p.key} from={Math.max(0, Math.round(p.start * fps))}><Audio src={staticFile(T.sfx.swipe)} volume={0.11} /></Sequence>) : null}
     </AbsoluteFill>
   );
 };
