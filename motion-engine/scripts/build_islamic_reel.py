@@ -284,7 +284,14 @@ def gemini_make_item(day, occasion, hist, cfg):
             it.setdefault("topic_title", it.get("title") or it.get("hook", ""))
             it.setdefault("slug", re.sub(r"[^a-z0-9]+", "-", str(it["topic_title"]).lower()).strip("-"))
             it["lane"] = lane
-            expected_kind = {"dua_fazilat":"dua", "islamic_historical_fact":"fact", "prophetic_sunnah":"sunnah", "islamic_calendar_occasion":"fact"}[lane]
+            expected_kind = {
+                "dua_fazilat": "dua", "islamic_historical_fact": "fact",
+                "prophetic_sunnah": "sunnah", "islamic_calendar_occasion": "fact",
+                "science_nature": "fact", "muslim_inventions_world": "fact",
+                "women_in_knowledge": "personality", "world_history": "fact",
+                "language_culture": "fact", "quran_reflection": "fact",
+                "daily_ethics": "sunnah",
+            }[lane]
             it["kind"] = expected_kind
             it.setdefault("hashtags", ["ISLAMICFACTS", "DILSHAN"])
             it.setdefault("hook", it.get("question", ""))
