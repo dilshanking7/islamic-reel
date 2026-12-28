@@ -1,10 +1,18 @@
 import React from 'react';
 
-export type ArtKind = 'dua' | 'dargah' | 'taj' | 'minar' | 'gateway' | 'book' | 'music' | 'shield' | 'crescent' | 'lantern' | 'mosque' | 'cta';
+export type ArtKind = 'dua' | 'dargah' | 'taj' | 'minar' | 'gateway' | 'book' | 'music' | 'shield' | 'crescent' | 'lantern' | 'mosque' | 'cta' | 'science' | 'globe' | 'woman' | 'manuscript' | 'nature' | 'language' | 'medicine';
 
 export const artFor = (scene: any): ArtKind => {
   const src = `${scene.title || ''} ${scene.ui?.type || ''} ${scene.ui?.name || ''} ${scene.ui?.tag || ''} ${scene.ui?.label || ''} ${scene.ui?.text || ''} ${scene.ui?.title || ''} ${scene.say || ''}`.toLowerCase();
   if (scene.ui?.type === 'cta') return 'cta';
+  if (/microscope|medicine|doctor|hospital|surgery|anatomy|ibn sina|avicenna/.test(src)) return 'medicine';
+  if (/astronomy|planet|star|observatory|al biruni|al-biruni|telescope|orbit/.test(src)) return 'science';
+  if (/mathematics|algebra|algorithm|number|calculation|geometry|al khwarizmi/.test(src)) return 'science';
+  if (/woman|women|female|fatima al fihri|scholar|scientist|teacher/.test(src)) return 'woman';
+  if (/manuscript|library|paper|book|translation|house of wisdom|bayt al hikma/.test(src)) return 'manuscript';
+  if (/language|word|alphabet|linguistic|calligraphy|script|poetry/.test(src)) return 'language';
+  if (/ocean|earth|nature|animal|plant|water|environment|climate|forest/.test(src)) return 'nature';
+  if (/world|map|trade|travel|route|civilization|empire|country|continent/.test(src)) return 'globe';
   if (scene.ui?.type === 'arabic' || /dua|quran|ayat|rabbana|rabbi|hasbunallah|istighfar|tawbah/.test(src)) return 'dua';
   if (/taj|agra|mumtaz|shah jahan|marble|marmar/.test(src)) return 'taj';
   if (/qutb|minar|mehrauli|aibak|iltutmish/.test(src)) return 'minar';
@@ -137,6 +145,57 @@ export const TopicArt: React.FC<{ kind: ArtKind; color: string; accent: string; 
           <circle cx="120" cy="120" r="86" />
           <path d="M120 76 V156 M92 112 L120 84 L148 112" {...S(a, 3.5)} />
           <path d="M74 184 H166" {...S(a, 2.5)} />
+        </g>
+      )}
+      {kind === 'science' && (
+        <g {...S(c, 3.5)}>
+          <ellipse cx="120" cy="120" rx="86" ry="34" transform="rotate(32 120 120)" />
+          <ellipse cx="120" cy="120" rx="86" ry="34" transform="rotate(-32 120 120)" {...S(a, 3)} />
+          <circle cx="120" cy="120" r="13" fill={a} stroke={a} />
+          <circle cx="52" cy="78" r="8" fill={a} /><circle cx="190" cy="92" r="7" fill={a} />
+        </g>
+      )}
+      {kind === 'globe' && (
+        <g {...S(c, 3.5)}>
+          <circle cx="120" cy="120" r="86" />
+          <path d="M34 120 H206 M120 34 C76 72 76 168 120 206 M120 34 C164 72 164 168 120 206 M48 78 Q120 108 192 78 M48 162 Q120 132 192 162" {...S(a, 2.8)} />
+        </g>
+      )}
+      {kind === 'woman' && (
+        <g {...S(c, 3.5)}>
+          <circle cx="120" cy="76" r="34" />
+          <path d="M64 198 Q68 124 120 124 Q172 124 176 198 Z" />
+          <path d="M86 76 Q86 24 120 24 Q154 24 154 76 M86 76 Q78 130 58 148 M154 76 Q162 130 182 148" {...S(a, 3)} />
+          <path d="M92 178 H148" {...S(a, 3)} />
+        </g>
+      )}
+      {kind === 'manuscript' && (
+        <g {...S(c, 3.5)}>
+          <path d="M120 70 Q76 46 34 64 V184 Q78 166 120 192 Q162 166 206 184 V64 Q164 46 120 70 Z" />
+          <path d="M120 70 V192 M52 94 Q82 84 102 98 M52 122 Q82 112 102 126 M138 98 Q158 84 188 94 M138 126 Q158 112 188 122" {...S(a, 2.8)} />
+          <path d="M76 42 H164 M88 30 H152" {...S(a, 3)} />
+        </g>
+      )}
+      {kind === 'nature' && (
+        <g {...S(c, 3.5)}>
+          <path d="M120 204 V110 M120 150 Q64 152 54 90 Q112 86 120 150 M120 132 Q128 62 190 50 Q194 116 120 132" />
+          <path d="M120 204 Q88 184 66 188 M120 204 Q152 184 174 188" {...S(a, 3)} />
+          <circle cx="120" cy="42" r="16" {...S(a, 3)} />
+        </g>
+      )}
+      {kind === 'language' && (
+        <g {...S(c, 3.5)}>
+          <path d="M34 54 Q34 38 52 38 H188 Q206 38 206 56 V150 Q206 168 188 168 H104 L64 202 V168 H52 Q34 168 34 150 Z" />
+          <path d="M66 86 H174 M66 116 H150 M66 144 H130" {...S(a, 3.5)} />
+        </g>
+      )}
+      {kind === 'medicine' && (
+        <g {...S(c, 3.5)}>
+          <path d="M82 42 V94 Q82 120 108 120 H132 Q158 120 158 94 V42" />
+          <path d="M70 42 H94 M146 42 H170" {...S(a, 3.5)} />
+          <path d="M120 120 V166 Q120 194 148 194 Q176 194 176 166 V152" />
+          <circle cx="176" cy="138" r="12" {...S(a, 3)} />
+          <path d="M110 74 H130 M120 64 V84" {...S(a, 3)} />
         </g>
       )}
     </svg>
