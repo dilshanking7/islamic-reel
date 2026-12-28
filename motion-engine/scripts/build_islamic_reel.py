@@ -228,7 +228,7 @@ def gemini_make_item(day, occasion, hist, cfg):
     """Generate a fresh, source-backed topic on every normal run."""
     import ig_bot as bot
     lanes = ["dua_fazilat", "islamic_historical_fact", "prophetic_sunnah", "islamic_calendar_occasion"]
-    lane = "islamic_calendar_occasion" if occasion else random.choice(lanes[:3])
+    lane = random.choice(lanes)
     recent = load_generated_topics()[-30:]
     recent_titles = [str(x.get("title") or x.get("slug") or "") for x in recent]
     previous = "\n".join("- " + x for x in recent_titles if x) or "- None yet"
@@ -279,13 +279,9 @@ def pick_item(items, hist, cfg, day, forced):
         raise SystemExit(f"Item nahi mila: {forced}")
     cutoff = (day - datetime.timedelta(days=int(cfg["dedupe_days"]))).isoformat()
     recent = {p["item"] for p in hist["posts"] if p.get("date", "") >= cutoff}
-    pool = [i for i in items if i["id"] not in recent] or items
-    rnd = random.Random(day.toordinal())
-    kinds = [k for k in cfg["mix"] if any(i["kind"] == k for i in pool)]
-    last_kind = hist["posts"][-1].get("kind") if hist["posts"] else None
-    weights = [cfg["mix"][k] * (0.3 if k == last_kind else 1.0) for k in kinds]
-    kind = rnd.choices(kinds, weights=weights)[0]
-    return rnd.choice([i for i in pool if i["kind"] == kind])
+    pool = [i for i in items if i["id"] not in recent] or list(items)
+    random.shuffle(pool)
+    return pool[0]
 
 
 def build_scenes(it, cfg):
