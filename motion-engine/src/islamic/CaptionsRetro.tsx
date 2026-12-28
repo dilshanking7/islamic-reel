@@ -19,7 +19,7 @@ export const CaptionsRetro: React.FC<{ chunks: Chunk[]; time: number; fps: numbe
   return (
     <div style={{ position: 'absolute', left: 76, right: 76, bottom: 190, opacity: enter, transform: `translateY(${(1 - enter) * 24}px)`, textAlign: 'center' }}>
       <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', maxWidth: '100%', padding: '22px 30px 26px', borderRadius: 30, background: 'rgba(255,253,248,0.78)', border: '1px solid rgba(66,91,73,0.10)', boxShadow: '0 18px 55px rgba(53,68,55,0.10)', backdropFilter: 'blur(20px)' }}>
-        <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 20, letterSpacing: 3, color: accent, textTransform: 'uppercase', marginBottom: 12 }}>{label}</div>
+        {label ? <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 20, letterSpacing: 3, color: accent, textTransform: 'uppercase', marginBottom: 12 }}>{label}</div> : null}
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 12px', fontFamily: JAKARTA, fontWeight: 750, fontSize: 47, lineHeight: 1.24, color: '#26372D' }}>
           {words.map((wd, i) => {
             const now = time >= wd.start - 0.02 && time < wd.end + 0.02;
