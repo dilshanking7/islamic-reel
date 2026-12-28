@@ -89,10 +89,10 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
         else if (ui.type === 'quote') pageUi = { type: 'topic', title: scene.title, sub: shortTag(ui.text || '', 3), text: ui.text, by: ui.by };
         else pageUi = ui;
       } else {
-        let sub = shortTag(scene.say.split(/[.,!?]/)[p] || scene.say, 3);
-        if (ui.type === 'arabic') sub = ui.source || '';
-        else if (ui.type === 'list' || ui.type === 'steps') sub = shortTag((ui.items || [])[(p - 1) % Math.max(1, (ui.items || []).length)] || '', 3);
-        else if (ui.type === 'timeline') sub = (ui.items || [])[(p - 1) % Math.max(1, (ui.items || []).length)]?.[0] || '';
+        const pageStart = scene.start + p * step;
+        const pageEnd = scene.start + (p + 1) * step;
+        const spokenChunk = (scene.chunks || []).find((chunk: any) => chunk.start < pageEnd && chunk.end > pageStart);
+        const sub = shortTag(spokenChunk?.text || scene.say, 6);
         pageUi = { type: 'topic', title: scene.title, sub };
       }
       pages.push({
