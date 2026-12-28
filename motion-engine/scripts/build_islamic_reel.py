@@ -238,19 +238,38 @@ def log_generated_topic(item, day, lane, template=None):
 def gemini_make_item(day, occasion, hist, cfg):
     """Generate a fresh, source-backed topic on every normal run."""
     import ig_bot as bot
-    lanes = ["dua_fazilat", "islamic_historical_fact", "prophetic_sunnah", "islamic_calendar_occasion"]
-    lane = random.choice(lanes)
+    lanes = ["science_nature", "muslim_inventions_world", "women_in_knowledge", "world_history", "language_culture", "quran_reflection", "daily_ethics", "prophetic_sunnah", "islamic_historical_fact", "dua_fazilat", "islamic_calendar_occasion"]
+    lane_rows = load_generated_topics()[-18:]
+    lane_counts = {name: sum(1 for row in lane_rows if row.get("lane") == name) for name in lanes}
+    least_used = min(lane_counts.values())
+    lane = random.choice([name for name in lanes if lane_counts[name] == least_used])
     hijri = hijri_today(day)
     hijri_label = (str(hijri[1]) + " / " + str(hijri[0]) + " Hijri month (approximate library date)") if hijri else "Hijri date unavailable; use Gregorian date and avoid asserting a Hijri date"
-    recent = load_generated_topics()[-30:]
+    recent = load_generated_topics()
     recent_titles = [str(x.get("title") or x.get("slug") or "") for x in recent]
-    previous = "\n".join("- " + x for x in recent_titles if x) or "- None yet"
-    briefs = {"dua_fazilat": "A verified Quranic/authentic dua, its meaning and exact source.", "islamic_historical_fact": "A specific, documented Islamic historical fact; avoid folklore.", "prophetic_sunnah": "A practical Sunnah established by an authentic hadith with exact collection and number.", "islamic_calendar_occasion": "A date-relevant Hijri calendar fact. Do not invent a special day or virtue."}
+    posted_ids = sorted({str(p.get("item", "")) for p in hist.get("posts", []) if p.get("item")})
+    previous = "\\n".join("- " + x for x in recent_titles if x) or "- None yet"
+    posted_list = ", ".join(posted_ids) or "None"
+    briefs = {
+        "science_nature": "A surprising, verifiable science or nature fact explained simply, with a reputable scientific source; not a religious claim.",
+        "muslim_inventions_world": "One documented contribution by a Muslim scholar/inventor to mathematics, medicine, astronomy, optics or engineering; not an Indian monument or shrine.",
+        "women_in_knowledge": "A documented woman scholar, scientist, educator or historical figure; prioritize lesser-known people and cite reliable sources.",
+        "world_history": "A specific, documented world-history event, discovery, manuscript, library or exchange; not a shrine, saint or Indian monument.",
+        "language_culture": "A surprising fact about language, words, calendars, food history, calligraphy or cultural exchange, backed by a reliable reference.",
+        "quran_reflection": "One short Quranic concept/word/theme with exact surah:ayah and careful meaning; do not repeat a published dua.",
+        "daily_ethics": "A practical, non-controversial Islamic manners/ethics lesson backed by an exact Quran verse or authentic hadith.",
+        "prophetic_sunnah": "A practical Sunnah established by an authentic hadith with exact collection and number; choose a subject not previously covered.",
+        "islamic_historical_fact": "A documented fact about global Islamic scholarship/science/manuscripts; avoid Indian monuments, dargahs and Sufi biographies.",
+        "dua_fazilat": "A verified Quranic/authentic dua not previously published, with exact Arabic, meaning and source.",
+        "islamic_calendar_occasion": "A date-relevant Hijri calendar fact only when genuinely relevant; no invented special day."
+    }
     prompt = (
         "You are a careful Islamic researcher and Hinglish reel writer. Gregorian date: " + day.isoformat() + ". Hijri date: " + hijri_label + ". Occasion: " + str(occasion or "none") + ".\n"
         + "MANDATORY LANE: " + lane + ". " + briefs[lane] + "\n"
-        + "Previous 30 generated topics (including test drafts):\n" + previous + "\n"
-        + "STRICT: NEVER repeat or closely resemble any previous topic. Change subject, central fact, person/dua/Sunnah, and hook angle.\n"
+        + "ALL previously generated topics (including test drafts):\\n" + previous + "\\n"
+        + "Previously published item IDs that must NEVER be reused: " + posted_list + "\\n"
+        + "STRICT CONTENT BLACKLIST: never make Qutb/Qutub Minar, Taj Mahal, Fatehpur Sikri, Indian Muslim-built monuments, Ajmer Sharif, Nizamuddin Dargah, Kichhauchha Sharif, any dargah/shrine/urs, or biographies of Khwaja Moinuddin Chishti, Nizamuddin Auliya, Makhdum Ashraf, Amir Khusrau or Maulana Azad the main topic. These have already been covered repeatedly. Do not rename or re-angle them.\\n"
+        + "NEVER repeat a published or drafted subject, central person, place, event, dua, invention or fact. A new title about the same entity is still a duplicate. Choose a different lane and different central entity.\\n"
         + "Only reliable primary Islamic sources or reputable historical references. Include a non-empty sources array with precise Quran:ayah, hadith collection:number, or reputable book/reference. Never invent references, dates, quotes or virtues. If uncertain choose another topic.\n"
         + "Roman Hinglish only in spoken say, <=34 words per beat. Exactly 5 beats. Hook is curious but not misleading. For dua include one arabic UI beat with exact Arabic, transliteration, meaning and source; spoken text stays Roman.\n"
         + "VISUAL MATCH IS MANDATORY: every beat UI must depict the exact same person, place, event, date or fact being spoken in that beat. Put real named entities and dates into UI text/items; never use unrelated generic filler. Cross-check historical claims and monument names against cited sources; do not confuse Delhi's Iron Pillar with an Ashokan Pillar.\n"
@@ -271,6 +290,11 @@ def gemini_make_item(day, occasion, hist, cfg):
             it.setdefault("hook", it.get("question", ""))
             it.setdefault("question", "Aapko ye fact kaisa laga? Comment karein.")
             if not isinstance(it.get("sources"), list) or not any(str(x).strip() for x in it["sources"]): raise ValueError("source references missing")
+            full_topic = " ".join([str(it.get("topic_title", "")), str(it.get("hook", "")), str(it.get("question", ""))] + [str(b.get("say", "")) + " " + json.dumps(b.get("ui", {}), ensure_ascii=False) for b in it.get("beats", [])]).lower()
+            blocked_terms = ("qutb", "qutub", "taj mahal", "fatehpur sikri", "ajmer sharif", "nizamuddin auliya", "nizamuddin dargah", "khwaja moinuddin", "garib nawaz", "makhdum ashraf", "khichaucha", "kichhauchha", "amir khusrau", "maulana azad", "dargah", "urs", "sufi shrine")
+            if any(term in full_topic for term in blocked_terms): raise ValueError("already-covered Indian monument/Sufi shrine/person blacklist")
+            published_ids = {str(p.get("item", "")) for p in hist.get("posts", [])}
+            if str(it.get("id", "")) in published_ids: raise ValueError("this item ID was already published")
             title_norm = re.sub(r"[^a-z0-9 ]", " ", str(it["topic_title"]).lower()).strip()
             title_words = set(title_norm.split())
             for previous_title in recent_titles:
@@ -528,7 +552,11 @@ def main():
             it = pick_item(items, hist, cfg, day, a.item)
         else:
             if not items: raise SystemExit("Gemini generation failed and bank.json fallback is unavailable.")
-            pool = ([x for x in items if x["kind"] == OCCASION_KIND.get(occasion)] or items) if occasion else items
+            posted_ids = {str(p.get("item", "")) for p in hist.get("posts", [])}
+            blocked_lanes = {"india-places", "india-sufi"}
+            blocked_terms = ("qutb", "qutub", "taj mahal", "fatehpur sikri", "ajmer sharif", "nizamuddin", "khwaja", "garib nawaz", "makhdum", "amir khusrau", "dargah", "urs", "sufi")
+            pool = [x for x in items if str(x.get("id", "")) not in posted_ids and x.get("lane") not in blocked_lanes and not any(term in json.dumps(x, ensure_ascii=False).lower() for term in blocked_terms)]
+            if not pool: raise SystemExit("No fresh, eligible bank topic remains. Refusing to repost old topics; a new verified Gemini topic is required.")
             it = pick_item(pool, hist, cfg, day, "")
     tpl = pick_template(hist, cfg, day, a.template, ids)
     log_generated_topic(it, day, it.get("lane", it.get("kind", "fact")), tpl)
