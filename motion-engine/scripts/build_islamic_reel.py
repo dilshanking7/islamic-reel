@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT))
 BANK = ENGINE / "content" / "bank.json"
 HISTORY = ROOT / "data" / "islamic_history.json"
 COACH = ROOT / "data" / "coach.json"
+GENERATED_LOG = ROOT / "data" / "generated_topics_log.json"
 AUDIO = ENGINE / "public" / "audio"
 TIMELINE = ENGINE / "src" / "data" / "timeline.islamic.generated.json"
 META = ENGINE / "out" / "islamic_meta.json"
@@ -151,13 +152,9 @@ def pick_item(items, hist, cfg, day, forced):
         raise SystemExit(f"Item nahi mila: {forced}")
     cutoff = (day - datetime.timedelta(days=int(cfg["dedupe_days"]))).isoformat()
     recent = {p["item"] for p in hist["posts"] if p.get("date", "") >= cutoff}
-    pool = [i for i in items if i["id"] not in recent] or items
-    rnd = random.Random(day.toordinal())
-    kinds = [k for k in cfg["mix"] if any(i["kind"] == k for i in pool)]
-    last_kind = hist["posts"][-1].get("kind") if hist["posts"] else None
-    weights = [cfg["mix"][k] * (0.3 if k == last_kind else 1.0) for k in kinds]
-    kind = rnd.choices(kinds, weights=weights)[0]
-    return rnd.choice([i for i in pool if i["kind"] == kind])
+    pool = [i for i in items if i["id"] not in recent] or list(items)
+    random.shuffle(pool)
+    return pool[0]
 
 
 def pick_template(hist, cfg, day, forced, all_ids):
@@ -168,7 +165,7 @@ def pick_template(hist, cfg, day, forced, all_ids):
     n = int(cfg["template_no_repeat"])
     recent = [p.get("template") for p in hist["posts"][-n:]]
     pool = [t for t in all_ids if t not in recent] or all_ids
-    return random.Random(day.toordinal() * 7 + 3).choice(pool)
+    return random.SystemRandom().choice(pool)
 
 
 def hijri_today(day):
@@ -211,55 +208,63 @@ def recent_from_coach(days=30):
         return []
 
 
+def load_generated_topics():
+    try:
+        if not GENERATED_LOG.exists(): return []
+        data = json.loads(GENERATED_LOG.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else data.get("topics", [])
+    except (OSError, ValueError, TypeError): return []
+
+def log_generated_topic(item, day, lane):
+    GENERATED_LOG.parent.mkdir(parents=True, exist_ok=True)
+    rows = load_generated_topics()
+    title = str(item.get("topic_title") or item.get("title") or item.get("hook") or "").strip()
+    slug = str(item.get("slug") or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"))
+    row = {"title": title, "slug": slug, "id": str(item.get("id", "")), "lane": lane, "kind": item.get("kind", "fact"), "date": day.isoformat(), "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    if not any(x.get("slug") == slug and x.get("id") == row["id"] and x.get("date") == row["date"] for x in rows): rows.append(row)
+    GENERATED_LOG.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+
 def gemini_make_item(day, occasion, hist, cfg):
-    """Gemini se aaj ka fresh item (dua/fact/personality/sunnah) generate karo. Fallback: bank.json."""
+    """Generate a fresh, source-backed topic on every normal run."""
     import ig_bot as bot
-    used = {p.get("item") for p in hist["posts"][-60:]}
-    recent_ids = ", ".join(sorted(u for u in used if u)) or "(koi nahi)"
-    kind_hint = {"jumma": "dua ya sunnah", "ramadan": "dua", "eid-ul-fitr": "dua", "eid-ul-adha": "dua",
-                 "muharram": "fact", "shab-e-barat": "dua", "rabi-ul-awwal": "personality"}
-    boost = recent_from_coach()
-    if boost:
-        kind_hint_arr = [f"{k} (coach recommendation)" for k in boost[:2]]
-    else:
-        kind_hint_arr = []
-    prompt = f"""Aap ek Islamic Instagram reel writer hain (handle {cfg['handle']}, Hinglish/roman-urdu style).
-Aaj: {day.isoformat()}. {f"Aaj ka mauqa: {occasion} - content {kind_hint.get(occasion, 'kisi bhi')} type ho sakti hai." if occasion else ""}
-Pichhle 60 posts mein ye items use ho chuke hain (inhe dobara mat chhoona): {recent_ids}
-{f"Coach ke hisaab se in topics par zor do: {', '.join(kind_hint_arr)}" if kind_hint_arr else ""}
-Rotate karo: Dua, Islamic Fact, Personality, ya Sunnah.
-Rules:
-- 'say' sirf Roman script Hinglish (koi Arabic script nahi, TTS padhega).
-- Agar dua item ho to kisi ek beat ka ui.type 'arabic' hoga: us mein 'arabic' (Quranic Arabic script), 'translit', 'meaning', 'source' bharo. 'say' mein sirf translation.
-- har beat ke 'say' mein 34 se kam shabd.
-- hook ek sawal ho jo curiosity khole.
-Sirf ye JSON do (koi extra text nahi):
-{{"id":"g-{day.strftime('%m%d')}","kind":"dua|fact|personality|sunnah","title_beats":true,"monogram":"AB","hashtags":["ISLAMICFACTS","DUA"],"hook":"...","question":"...",
-"beats":[{{"title":"...","say":"...","ui":{{...}}}}, ... exactly 5 beats ...]}}"""
-    for attempt in range(2):
+    lanes = ["dua_fazilat", "islamic_historical_fact", "prophetic_sunnah", "islamic_calendar_occasion"]
+    lane = "islamic_calendar_occasion" if occasion else random.choice(lanes[:3])
+    recent = load_generated_topics()[-30:]
+    recent_titles = [str(x.get("title") or x.get("slug") or "") for x in recent]
+    previous = "\n".join("- " + x for x in recent_titles if x) or "- None yet"
+    briefs = {"dua_fazilat": "A verified Quranic/authentic dua, its meaning and exact source.", "islamic_historical_fact": "A specific, documented Islamic historical fact; avoid folklore.", "prophetic_sunnah": "A practical Sunnah established by an authentic hadith with exact collection and number.", "islamic_calendar_occasion": "A date-relevant Hijri calendar fact. Do not invent a special day or virtue."}
+    prompt = (
+        "You are a careful Islamic researcher and Hinglish reel writer. Date: " + day.isoformat() + ". Occasion: " + str(occasion or "none") + ".\n"
+        + "MANDATORY LANE: " + lane + ". " + briefs[lane] + "\n"
+        + "Previous 30 generated topics (including test drafts):\n" + previous + "\n"
+        + "STRICT: NEVER repeat or closely resemble any previous topic. Change subject, central fact, person/dua/Sunnah, and hook angle.\n"
+        + "Only reliable primary Islamic sources or reputable historical references. Include a non-empty sources array with precise Quran:ayah, hadith collection:number, or reputable book/reference. Never invent references, dates, quotes or virtues. If uncertain choose another topic.\n"
+        + "Roman Hinglish only in spoken say, <=34 words per beat. Exactly 5 beats. Hook is curious but not misleading. For dua include one arabic UI beat with exact Arabic, transliteration, meaning and source; spoken text stays Roman.\n"
+        + "Return JSON only: {\"id\":\"g-unique\",\"slug\":\"unique-slug\",\"topic_title\":\"title\",\"lane\":\"" + lane + "\",\"kind\":\"dua|fact|sunnah|personality\",\"hashtags\":[\"ISLAMICFACTS\"],\"sources\":[\"precise reference\"],\"hook\":\"...\",\"question\":\"...\",\"beats\":[{\"title\":\"...\",\"say\":\"...\",\"ui\":{\"type\":\"list\",\"items\":[\"...\"]}}]}"
+    )
+    for attempt in range(3):
         try:
-            out = bot.gemini(prompt, temperature=0.9)
-            it = out if isinstance(out, dict) else (out.get("item") if isinstance(out, dict) else None)
-            if not it or "beats" not in it:
-                raise ValueError("shape galat")
-            it.setdefault("id", f"g-{day.strftime('%Y%m%d')}")
-            it.setdefault("kind", "fact")
+            out = bot.gemini(prompt, temperature=0.95)
+            it = out.get("item", out) if isinstance(out, dict) else None
+            if not isinstance(it, dict) or len(it.get("beats", [])) != 5: raise ValueError("exactly five beats required")
+            it.setdefault("id", "g-" + day.strftime("%Y%m%d") + "-" + str(random.randrange(100000, 999999)))
+            it.setdefault("topic_title", it.get("title") or it.get("hook", ""))
+            it.setdefault("slug", re.sub(r"[^a-z0-9]+", "-", str(it["topic_title"]).lower()).strip("-"))
+            it["lane"] = lane
+            it.setdefault("kind", {"dua_fazilat":"dua", "islamic_historical_fact":"fact", "prophetic_sunnah":"sunnah", "islamic_calendar_occasion":"fact"}[lane])
             it.setdefault("hashtags", ["ISLAMICFACTS", "DILSHAN"])
             it.setdefault("hook", it.get("question", ""))
-            it.setdefault("question", "Aapka kya jawab hai? Comment karo.")
+            it.setdefault("question", "Aapko ye fact kaisa laga? Comment karein.")
+            if not isinstance(it.get("sources"), list) or not any(str(x).strip() for x in it["sources"]): raise ValueError("source references missing")
             errs = validate_item(it)
-            if errs:
-                print("Gemini item validate nahi hua:", "; ".join(errs))
-                if attempt == 0:
-                    continue
-                return None
-            print(f"Gemini item ready: {it['id']} ({it['kind']})")
+            if errs: raise ValueError("; ".join(errs))
+            log_generated_topic(it, day, lane)
+            print("Gemini fresh topic ready: " + it["topic_title"] + " [" + lane + "]")
             return it
         except Exception as e:
-            print(f"Gemini generation fail (attempt {attempt + 1}):", str(e)[:160])
-            time.sleep(6)
+            print("Gemini generation/verification failed (attempt " + str(attempt + 1) + "): " + str(e)[:180])
+            time.sleep(3)
     return None
-
 
 def theme_ids():
     src = (ENGINE / "src" / "islamic" / "themes.ts").read_text(encoding="utf-8")
@@ -499,7 +504,11 @@ def main():
         return
     day = datetime.date.fromisoformat(a.date) if a.date else datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date()
     hist = load_history()
-    items = load_bank(os.environ.get("REQUIRE_REVIEWED") == "1")
+    try:
+        items = load_bank(os.environ.get("REQUIRE_REVIEWED") == "1")
+    except Exception as e:
+        print("Bank fallback unavailable:", str(e)[:160])
+        items = []
     occasion = upcoming_occasion(day)
     it = None
     if not a.item and os.environ.get("NO_GEMINI", "") != "1":
@@ -509,11 +518,13 @@ def main():
             print("Gemini key nahi mili, bank.json se item uthaya jayega.")
             it = None
     if it is None:
-        if occasion:
-            pool = [x for x in items if x["kind"] == OCCASION_KIND.get(occasion)] or items
-            it = pick_item(pool, hist, cfg, day, "")
+        if a.item:
+            if not items: raise SystemExit("--item requested but bank.json has no valid items")
+            it = pick_item(items, hist, cfg, day, a.item)
         else:
-            it = pick_item(items, hist, cfg, day, "")
+            if not items: raise SystemExit("Gemini generation failed and bank.json fallback is unavailable.")
+            pool = ([x for x in items if x["kind"] == OCCASION_KIND.get(occasion)] or items) if occasion else items
+            it = pick_item(pool, hist, cfg, day, "")
     tpl = pick_template(hist, cfg, day, a.template, ids)
     occasion = occasion or ("jumma" if day.weekday() == 4 else None)
     print(f"Item: {it['id']} ({it['kind']}) | Template: {tpl} | Occasion: {occasion or '-'} | Date: {day}")
@@ -554,7 +565,12 @@ def main():
     print(f"Total duration: {total:.1f}s")
 
     cuts = split_scene_bounds(p_full, speech, scenes)
-    scene_kinds = assign_scene_types(scenes, int(hashlib.md5(str(day).encode()).hexdigest()[:6], 16) % 100)
+    visual_seed = random.SystemRandom().randrange(1, 2**31 - 1)
+    scene_kinds = list(range(len(SCENE_TYPES)))
+    random.Random(visual_seed).shuffle(scene_kinds)
+    scene_kinds = [scene_kinds[i % len(scene_kinds)] for i in range(len(scenes))]
+    for i, scene in enumerate(scenes):
+        if scene["ui"]["type"] == "arabic": scene_kinds[i] = SCENE_TYPES.index("SpotlightRevealCard")
     out_scenes = []
     for i, s in enumerate(scenes):
         st = head + cuts[i]
@@ -588,7 +604,10 @@ def main():
 
     timeline = {
         "fps": FPS, "width": W, "height": H, "duration": round(total, 3), "durationFrames": int(math.ceil(total * FPS)),
-        "theme": tpl, "seed": int(hashlib.md5(f"{it['id']}{day}".encode()).hexdigest()[:6], 16) % 100,
+        "theme": tpl, "seed": visual_seed,
+        "canvasMode": random.choice(["dark", "light"]),
+        "accentPalette": random.choice(["emerald-gold", "teal-sand", "sunrise-coral", "violet-sand", "rose-gold"]),
+        "sceneOrder": [SCENE_TYPES[k] for k in scene_kinds],
         "voice": "audio/islamic_voice.wav", "music": music, "musicVolume": cfg["music_volume"],
         "ticker": [h.upper() for h in it["hashtags"][:4]] or ["DUA", "ILM"],
         "occasion": occasion or "",
