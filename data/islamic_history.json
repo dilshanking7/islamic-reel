@@ -118,6 +118,14 @@
    "kind": "personality",
    "template": "sage-ivory",
    "media_id": "18347623333302809"
+  },
+  {
+   "date": "2026-12-28",
+   "item": "f-qutb",
+   "kind": "fact",
+   "template": "teal-sand",
+   "media_id": "18108068633645309",
+   "media_type": "STORIES"
   }
  ]
 }
