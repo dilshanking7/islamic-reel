@@ -58,13 +58,7 @@ const useFonts = () => {
 
 const shortTag = (s: string, max = 3) => s.replace(/[.,!?:"'’]/g, '').split(/\s+/).filter(Boolean).slice(0, max).join(' ');
 
-const stampFor = (type: string): string | undefined => {
-  if (type === 'hook') return 'JAANTE HAIN?';
-  if (type === 'arabic') return 'KHAS DUA';
-  if (type === 'monogram') return 'TAARUF';
-  if (type === 'cta') return 'FOLLOW KARO';
-  return undefined;
-};
+const stampFor = (_type: string): string | undefined => undefined;
 
 // Layout kind per scene: ui.type ke hisaab se, lekin consecutive repeat kabhi nahi.
 const baseKind = (type: string): number =>
