@@ -317,31 +317,16 @@ def build_scenes(it, cfg):
 
 
 def assign_scene_types(scenes, seed):
-    """Har scene ko 6 layouts mein se ek do, consecutive repeat kabhi nahi.
-    'arabic' beat hamesha SpotlightRevealCard (2) par pin rahega - wahi Quranic text dikhata hai."""
-    kinds = []
-    prev = -1
-    for i, s in enumerate(scenes):
-        t = s["ui"]["type"]
-        pref = {"hook": 0, "monogram": 0, "list": 1, "steps": 1, "quote": 2, "arabic": 2, "number": 3,
-                "timeline": 4, "question": 5, "cta": 5}[t]
-        if t == "arabic":
-            k = 2
-            if prev == 2 and kinds:
-                # pichhla scene spotlight nahi ho sakta: usko non-spotlight layout par shift karo
-                # (uske aage wala bhi na ho)
-                before = kinds[-2] if len(kinds) >= 2 else -1
-                opts = [x for x in [0, 1, 3, 4, 5] if x != before] or [0, 1, 3, 4, 5]
-                kinds[-1] = opts[(seed + i) % len(opts)]
-        else:
-            k = pref
-            if k == prev:
-                k = (k + 1 + (seed + i) % 5) % 6
-                if k == prev:
-                    k = (k + 1) % 6
-        kinds.append(k)
-        prev = k
-    return kinds
+    """UI data shape ke compatible Remotion layout assign karo.
+    Blank/empty layouts se bachne ke liye consecutive-repeat se zyada compatibility zaroori hai."""
+    preferred = {
+        "hook": 0, "monogram": 0,
+        "list": 1, "steps": 1,
+        "quote": 2, "arabic": 2,
+        "number": 3, "timeline": 4,
+        "question": 5, "cta": 5,
+    }
+    return [preferred.get(scene.get("ui", {}).get("type"), 0) for scene in scenes]
 
 
 # ---------------------------------------------------------------- voice
@@ -583,18 +568,9 @@ def main():
 
     cuts = split_scene_bounds(p_full, speech, scenes)
     visual_seed = random.SystemRandom().randrange(1, 2**31 - 1)
-    available_layouts = list(range(len(SCENE_TYPES)))
-    random.Random(visual_seed).shuffle(available_layouts)
-    scene_kinds = [None] * len(scenes)
-    arabic_indices = [i for i, scene in enumerate(scenes) if scene["ui"]["type"] == "arabic"]
-    spotlight = SCENE_TYPES.index("SpotlightRevealCard")
-    for i in arabic_indices:
-        scene_kinds[i] = spotlight
-    if arabic_indices and spotlight in available_layouts:
-        available_layouts.remove(spotlight)
-    for i in range(len(scenes)):
-        if scene_kinds[i] is None:
-            scene_kinds[i] = available_layouts.pop(0) if available_layouts else random.SystemRandom().randrange(len(SCENE_TYPES))
+    # Layout ko random mat karo: har UI type ka matching component hota hai.
+    # Random mismatch (hook -> BentoUnlockGrid) blank opening frames create karta tha.
+    scene_kinds = assign_scene_types(scenes, visual_seed)
     out_scenes = []
     for i, s in enumerate(scenes):
         st = head + cuts[i]
