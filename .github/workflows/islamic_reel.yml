@@ -165,7 +165,7 @@ jobs:
                       positions[key] = len(merged)
                       merged.append(dict(row))
               data_dir.joinpath(name).write_text(
-                  json.dumps(merged, ensure_ascii=False, indent=2) + "\\n",
+                  json.dumps(merged, ensure_ascii=False, indent=2) + "\n",
                   encoding="utf-8",
               )
 
@@ -191,7 +191,7 @@ jobs:
                           positions[key] = len(posts)
                           posts.append(dict(post))
               data_dir.joinpath(name).write_text(
-                  json.dumps({"posts": posts[-400:]}, ensure_ascii=False, indent=1) + "\\n",
+                  json.dumps({"posts": posts[-400:]}, ensure_ascii=False, indent=1) + "\n",
                   encoding="utf-8",
               )
           PY
