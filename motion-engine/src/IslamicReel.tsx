@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig,
-} from 'remotion';
+import { AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import timeline from './data/timeline.islamic.generated.json';
-import { getTheme, Palette, TEMPLATE_IDS, Theme } from './islamic/themes';
-import { Background } from './islamic/Background';
-import { Visual, SANS } from './islamic/Visuals';
-import { Captions } from './islamic/Captions';
-import { ArtKind, artFor, topicThemeFor } from './islamic/TopicArt';
+import { getTheme, TEMPLATE_IDS, Theme } from './islamic/themes';
+import type { Palette } from './islamic/themes';
+import { artFor, ArtKind, topicThemeFor } from './islamic/TopicArt';
+import { RetroBackground } from './islamic/BackgroundRetro';
+import { CaptionsRetro, StatusPill } from './islamic/CaptionsRetro';
+import { JAKARTA, GOLD, EMERALD, INK } from './islamic/retro';
+import { RetroScene } from './islamic/scenes';
 
 const T: any = timeline;
 const PAGE_SEC = 2.0;
@@ -17,29 +17,32 @@ type Page = {
   key: string;
   start: number;
   end: number;
-  themeId: string;
-  alt: boolean;
-  art: ArtKind;
   chapter: number;
   title: string;
+  dark: boolean;
+  kind: number;
+  stamp?: string;
   ui: any;
 };
 
-const FONT_FILES: [string, string, string][] = [
-  ['PoppinsLocal', 'fonts/poppins-latin-500-normal.woff2', '500'],
-  ['PoppinsLocal', 'fonts/poppins-latin-600-normal.woff2', '600'],
-  ['PoppinsLocal', 'fonts/poppins-latin-700-normal.woff2', '700'],
-  ['PoppinsLocal', 'fonts/poppins-latin-800-normal.woff2', '800'],
-  ['AmiriLocal', 'fonts/amiri-arabic-400-normal.woff2', '400'],
-  ['AmiriLocal', 'fonts/amiri-arabic-700-normal.woff2', '700'],
+const FONT_FILES: { family: string; file: string; weight: string; style?: string }[] = [
+  { family: 'PoppinsLocal', file: 'fonts/poppins-latin-500-normal.woff2', weight: '500' },
+  { family: 'PoppinsLocal', file: 'fonts/poppins-latin-600-normal.woff2', weight: '600' },
+  { family: 'PoppinsLocal', file: 'fonts/poppins-latin-700-normal.woff2', weight: '700' },
+  { family: 'PoppinsLocal', file: 'fonts/poppins-latin-800-normal.woff2', weight: '800' },
+  { family: 'AmiriLocal', file: 'fonts/amiri-arabic-400-normal.woff2', weight: '400' },
+  { family: 'AmiriLocal', file: 'fonts/amiri-arabic-700-normal.woff2', weight: '700' },
+  { family: 'JakartaLocal', file: 'fonts/pjs-jakarta-latin-variable.woff2', weight: '400 800' },
+  { family: 'InstrumentLocal', file: 'fonts/instrument-serif-latin-normal.woff2', weight: '400' },
+  { family: 'InstrumentLocal', file: 'fonts/instrument-serif-latin-italic.woff2', weight: '400', style: 'italic' },
 ];
 
 const useFonts = () => {
   const [handle] = useState(() => delayRender('fonts'));
   useEffect(() => {
     Promise.all(
-      FONT_FILES.map(async ([family, file, weight]) => {
-        const f = new FontFace(family, `url(${staticFile(file)})`, { weight });
+      FONT_FILES.map(async ({ family, file, weight, style }) => {
+        const f = new FontFace(family, `url(${staticFile(file)})`, { weight, style: style || 'normal' });
         await f.load();
         (document as any).fonts.add(f);
       })
@@ -56,23 +59,41 @@ const useFonts = () => {
 const palOf = (theme: Theme, alt: boolean): Palette => (alt ? theme.light : theme.dark);
 const shortTag = (s: string, max = 3) => s.replace(/[.,!?:"'’]/g, '').split(/\s+/).filter(Boolean).slice(0, max).join(' ');
 
-// Har beat (boli gayi line) ka apna topic, apna template, apna background-emblem aur apni caption.
-// Beat ke andar ~2s par clean topic-focus page badalta hai, lekin topic/theme/art wahi rehta hai.
+const stampFor = (type: string): string | undefined => {
+  if (type === 'hook') return 'JAANTE HAIN?';
+  if (type === 'arabic') return 'KHAS DUA';
+  if (type === 'monogram') return 'TAARUF';
+  if (type === 'cta') return 'FOLLOW KARO';
+  return undefined;
+};
+
+// Layout kind per scene: ui.type ke hisaab se, lekin consecutive repeat kabhi nahi.
+const baseKind = (type: string): number =>
+  ({ hook: 0, monogram: 0, list: 1, steps: 1, quote: 2, arabic: 2, number: 3, timeline: 4, question: 5, cta: 5, topic: 0 } as Record<string, number>)[type] ?? 0;
+const altKind = (type: string): number =>
+  ({ hook: 2, monogram: 0, list: 4, steps: 1, quote: 2, arabic: 2, number: 3, timeline: 4, question: 5, cta: 0, topic: 2 } as Record<string, number>)[type] ?? 0;
+
+// Har beat (boli gayi line) ka apna layout, apna stamp aur apna caption.
+// Beat ke andar ~2s par clean topic-focus page badalta hai, lekin layout/kind wahi rehta hai.
 const buildPages = (scenes: any[], seed: number): Page[] => {
   const pages: Page[] = [];
+  let prevKind = -1;
   scenes.forEach((scene, si) => {
-    const art = artFor(scene);
     const themeId = topicThemeFor(scene, si, seed, TEMPLATE_IDS);
-    const alt = pages.length % 2 === 1;
+    const dark = si % 2 === 0;
     const ui = scene.ui;
+    let kind = baseKind(ui.type);
+    if (kind === prevKind) kind = altKind(ui.type);
+    prevKind = kind;
+    const stamp = stampFor(ui.type);
     const dur = scene.end - scene.start;
     const n = Math.max(1, Math.round(dur / PAGE_SEC));
     const step = dur / n;
     for (let p = 0; p < n; p++) {
       let pageUi: any;
       if (p === 0) {
-        if (ui.type === 'hook') pageUi = { type: 'topic', title: scene.title, sub: shortTag(scene.say, 3) };
-        else if (ui.type === 'quote') pageUi = { type: 'topic', title: scene.title, sub: shortTag(ui.text || '', 3) };
+        if (ui.type === 'hook') pageUi = { type: 'topic', title: scene.title, sub: shortTag(scene.say, 3), text: ui.text };
+        else if (ui.type === 'quote') pageUi = { type: 'topic', title: scene.title, sub: shortTag(ui.text || '', 3), text: ui.text, by: ui.by };
         else pageUi = ui;
       } else {
         let sub = shortTag(scene.say.split(/[.,!?]/)[p] || scene.say, 3);
@@ -85,11 +106,11 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
         key: `${scene.id}-${p}`,
         start: scene.start + p * step,
         end: scene.start + (p + 1) * step,
-        themeId,
-        alt,
-        art,
         chapter: scene.chapter,
         title: scene.title,
+        dark,
+        kind,
+        stamp,
         ui: pageUi,
       });
     }
@@ -97,60 +118,56 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
   return pages;
 };
 
-const Badge: React.FC<{ page: Page; total: number; pal: Palette; local: number; fps: number }> = ({ page, total, pal, local, fps }) => {
-  const p = Math.min(1, (local * fps) / 7);
-  return (
-    <div style={{ position: 'absolute', top: 262, left: 60, right: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between', opacity: p }}>
-      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 16, padding: '12px 26px 12px 12px', borderRadius: 999, background: pal.card, border: `1.5px solid ${pal.line}`, backdropFilter: 'blur(12px)' }}>
-        <div style={{ width: 48, height: 48, borderRadius: 16, background: pal.accent, color: pal.bg, fontFamily: SANS, fontWeight: 800, fontSize: 28, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{page.chapter}</div>
-        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 30, color: pal.fg, letterSpacing: 0.4 }}>{page.title}</div>
-      </div>
-      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 26, color: pal.muted }}>{String(page.chapter).padStart(2, '0')} / {String(total).padStart(2, '0')}</div>
-    </div>
-  );
-};
+const retroPal = (dark: boolean): Palette => ({
+  bg: dark ? '#0B0B0F' : '#F5F5F7',
+  bg2: dark ? '#111118' : '#FFFFFF',
+  fg: dark ? '#F9FAFB' : '#111827',
+  muted: dark ? '#9CA3AF' : '#4B5563',
+  accent: GOLD,
+  accent2: EMERALD,
+  card: dark ? 'rgba(255,255,255,0.06)' : '#FFFFFF',
+  line: dark ? 'rgba(255,255,255,0.25)' : INK,
+});
 
-const PageLayer: React.FC<{ page: Page; total: number; frame: number; fps: number; localT: number; seed: number }> = ({ page, total, frame, fps, localT, seed }) => {
-  const theme = getTheme(page.themeId);
-  const pal = palOf(theme, page.alt);
+const PageLayer: React.FC<{ page: Page; frame: number; fps: number; seed: number; localT: number }> = ({ page, frame, fps, seed, localT }) => {
+  const art: ArtKind = artFor({ title: page.title, ui: page.ui, say: '' });
   return (
     <AbsoluteFill>
-      <Background theme={theme} pal={pal} frame={frame} fps={fps} seed={seed} art={page.art} />
-      <Badge page={page} total={total} pal={pal} local={localT} fps={fps} />
-      <Visual ui={page.ui} pal={pal} theme={theme} t={localT} fps={fps} art={page.art} />
+      <RetroBackground dark={page.dark} frame={frame} fps={fps} seed={seed} art={art} />
+      <RetroScene kind={page.kind} ui={page.ui} pal={retroPal(page.dark)} theme={getTheme('noir-calligraphy')} t={localT} fps={fps} dark={page.dark} stage={0} art={art} stamp={page.stamp} sceneIndex={page.chapter - 1} />
     </AbsoluteFill>
   );
 };
 
-const Ticker: React.FC<{ words: string[]; frame: number; pal: Palette }> = ({ words, frame, pal }) => {
+const Ticker: React.FC<{ words: string[]; frame: number; dark: boolean }> = ({ words, frame, dark }) => {
   const CELL = 380;
-  const unit = words.length * CELL;
+  const unit = Math.max(1, words.length) * CELL;
   const x = -((frame * 2.6) % unit);
   const reps = Math.ceil(1080 / unit) + 2;
   const cells: React.ReactNode[] = [];
   for (let r = 0; r < reps; r++) {
     words.forEach((w, i) => cells.push(
       <div key={`${r}-${i}`} style={{ width: CELL, flex: 'none', textAlign: 'center' }}>
-        {w}<span style={{ color: pal.accent2, margin: '0 0 0 34px' }}>{'\u2726'}</span>
+        {w}<span style={{ color: dark ? GOLD : INK, margin: '0 0 0 34px' }}>{'\u2726'}</span>
       </div>
     ));
   }
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 395, height: 62, overflow: 'hidden', background: pal.card, borderTop: `1.5px solid ${pal.line}`, borderBottom: `1.5px solid ${pal.line}` }}>
-      <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, display: 'flex', alignItems: 'center', transform: `translateX(${x}px)`, fontFamily: SANS, fontWeight: 700, fontSize: 26, letterSpacing: 3, color: pal.fg }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 395, height: 62, overflow: 'hidden', background: dark ? 'rgba(255,255,255,0.05)' : '#FFFFFF', borderTop: `2.5px solid ${dark ? 'rgba(255,255,255,0.25)' : INK}`, borderBottom: `2.5px solid ${dark ? 'rgba(255,255,255,0.25)' : INK}` }}>
+      <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, display: 'flex', alignItems: 'center', transform: `translateX(${x}px)`, fontFamily: JAKARTA, fontWeight: 800, fontSize: 26, letterSpacing: 3, color: dark ? '#F9FAFB' : INK }}>
         {cells}
       </div>
     </div>
   );
 };
 
-const Progress: React.FC<{ scenes: any[]; time: number; pal: Palette }> = ({ scenes, time, pal }) => (
+const Progress: React.FC<{ scenes: any[]; time: number; dark: boolean }> = ({ scenes, time, dark }) => (
   <div style={{ position: 'absolute', top: 214, left: 60, right: 60, display: 'flex', gap: 8 }}>
     {scenes.map((s) => {
       const pct = time >= s.end ? 100 : time <= s.start ? 0 : ((time - s.start) / (s.end - s.start)) * 100;
       return (
-        <div key={s.id} style={{ flex: 1, height: 8, borderRadius: 4, background: pal.line, overflow: 'hidden' }}>
-          <div style={{ width: `${pct}%`, height: '100%', background: pal.accent }} />
+        <div key={s.id} style={{ flex: 1, height: 8, borderRadius: 4, background: dark ? 'rgba(255,255,255,0.14)' : 'rgba(17,24,39,0.14)', overflow: 'hidden' }}>
+          <div style={{ width: `${pct}%`, height: '100%', background: dark ? GOLD : INK }} />
         </div>
       );
     })}
@@ -168,8 +185,7 @@ export const IslamicReel: React.FC = () => {
   const page = pages[idx];
   const prev = pages[idx - 1];
   const localT = time - page.start;
-  const theme = getTheme(page.themeId);
-  const pal = palOf(theme, page.alt);
+  const theme = getTheme(T.theme || 'noir-calligraphy');
 
   const t = prev ? interpolate(localT, [0, TR], [0, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) }) : 1;
   let style: React.CSSProperties = {};
@@ -184,16 +200,18 @@ export const IslamicReel: React.FC = () => {
 
   const scene = scenes[page.chapter - 1];
   const sceneChunks: any[] = scene?.chunks || [];
+  const occasion = String(T.occasion || (T.ticker && T.ticker[0]) || 'Islamic Facts').slice(0, 16);
   return (
-    <AbsoluteFill style={{ backgroundColor: pal.bg }}>
-      {prev && t < 1 && <PageLayer page={prev} total={scenes.length} frame={frame} fps={fps} localT={prev.end - prev.start} seed={T.seed} />}
+    <AbsoluteFill style={{ backgroundColor: page.dark ? '#0B0B0F' : '#F5F5F7' }}>
+      {prev && t < 1 && <PageLayer page={prev} frame={frame} fps={fps} seed={T.seed} localT={prev.end - prev.start} />}
       <AbsoluteFill style={style}>
-        <PageLayer page={page} total={scenes.length} frame={frame} fps={fps} localT={localT} seed={T.seed} />
+        <PageLayer page={page} frame={frame} fps={fps} seed={T.seed} localT={localT} />
       </AbsoluteFill>
 
-      <Progress scenes={scenes} time={time} pal={pal} />
-      <Captions key={scene?.id} chunks={sceneChunks} time={time} fps={fps} pal={pal} theme={theme} art={page.art} label={scene?.title || ''} />
-      <Ticker words={T.ticker} frame={frame} pal={pal} />
+      <Progress scenes={scenes} time={time} dark={page.dark} />
+      <CaptionsRetro key={scene?.id} chunks={sceneChunks} time={time} fps={fps} dark={page.dark} label={scene?.title || ''} />
+      <StatusPill index={page.chapter} total={scenes.length} occasion={occasion} dark={page.dark} t={localT} fps={fps} />
+      <Ticker words={T.ticker || []} frame={frame} dark={page.dark} />
 
       {T.voice ? <Audio src={staticFile(T.voice)} /> : null}
       {T.music ? <Audio src={staticFile(T.music)} volume={T.musicVolume ?? 0.08} /> : null}
