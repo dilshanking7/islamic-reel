@@ -80,10 +80,12 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
   let prevKind = -1;
   scenes.forEach((scene, si) => {
     const themeId = topicThemeFor(scene, si, seed, TEMPLATE_IDS);
-    const dark = si % 2 === 0;
+    const dark = (T.canvasMode || "dark") === "dark" ? si % 2 === 0 : si % 2 !== 0;
     const ui = scene.ui;
-    let kind = baseKind(ui.type);
-    if (kind === prevKind) kind = altKind(ui.type);
+    const layoutIds = ["HeroStampHook", "BentoUnlockGrid", "SpotlightRevealCard", "AnimatedCounterMetric", "SplitComparisonTimeline", "InteractiveCtaPrompt"];
+    let kind = layoutIds.indexOf(scene.scene_type);
+    if (kind < 0) kind = baseKind(ui.type);
+    if (kind === prevKind && ui.type !== "arabic") kind = altKind(ui.type);
     prevKind = kind;
     const stamp = stampFor(ui.type);
     const dur = scene.end - scene.start;
@@ -118,23 +120,27 @@ const buildPages = (scenes: any[], seed: number): Page[] => {
   return pages;
 };
 
-const retroPal = (dark: boolean): Palette => ({
-  bg: dark ? '#0B0B0F' : '#F5F5F7',
-  bg2: dark ? '#111118' : '#FFFFFF',
-  fg: dark ? '#F9FAFB' : '#111827',
-  muted: dark ? '#9CA3AF' : '#4B5563',
-  accent: GOLD,
-  accent2: EMERALD,
-  card: dark ? 'rgba(255,255,255,0.06)' : '#FFFFFF',
-  line: dark ? 'rgba(255,255,255,0.25)' : INK,
-});
+const retroPal = (dark: boolean, paletteKey: string): Palette => {
+  const palettes: Record<string, [string, string]> = {
+    "emerald-gold": ["#34D399", "#F5C451"], "teal-sand": ["#2DD4BF", "#F2C879"],
+    "sunrise-coral": ["#FB7185", "#FDBA74"], "violet-sand": ["#A78BFA", "#F5D0A9"],
+    "rose-gold": ["#F472B6", "#E9B872"],
+  };
+  const [accent, accent2] = palettes[paletteKey] || palettes["emerald-gold"];
+  return {
+    bg: dark ? "#0B0B0F" : "#F5F5F7", bg2: dark ? "#111118" : "#FFFFFF",
+    fg: dark ? "#F9FAFB" : "#111827", muted: dark ? "#9CA3AF" : "#4B5563",
+    accent, accent2, card: dark ? "rgba(255,255,255,0.06)" : "#FFFFFF",
+    line: dark ? "rgba(255,255,255,0.25)" : INK,
+  };
+};
 
-const PageLayer: React.FC<{ page: Page; frame: number; fps: number; seed: number; localT: number }> = ({ page, frame, fps, seed, localT }) => {
+const PageLayer: React.FC<{ page: Page; frame: number; fps: number; seed: number; localT: number; accentPalette: string }> = ({ page, frame, fps, seed, localT, accentPalette }) => {
   const art: ArtKind = artFor({ title: page.title, ui: page.ui, say: '' });
   return (
     <AbsoluteFill>
       <RetroBackground dark={page.dark} frame={frame} fps={fps} seed={seed} art={art} />
-      <RetroScene kind={page.kind} ui={page.ui} pal={retroPal(page.dark)} theme={getTheme('noir-calligraphy')} t={localT} fps={fps} dark={page.dark} stage={0} art={art} stamp={page.stamp} sceneIndex={page.chapter - 1} />
+      <RetroScene kind={page.kind} ui={page.ui} pal={retroPal(page.dark, accentPalette)} theme={getTheme(T.theme || 'noir-calligraphy')} t={localT} fps={fps} dark={page.dark} stage={0} art={art} stamp={page.stamp} sceneIndex={page.chapter - 1} />
     </AbsoluteFill>
   );
 };
@@ -203,9 +209,9 @@ export const IslamicReel: React.FC = () => {
   const occasion = String(T.occasion || (T.ticker && T.ticker[0]) || 'Islamic Facts').slice(0, 16);
   return (
     <AbsoluteFill style={{ backgroundColor: page.dark ? '#0B0B0F' : '#F5F5F7' }}>
-      {prev && t < 1 && <PageLayer page={prev} frame={frame} fps={fps} seed={T.seed} localT={prev.end - prev.start} />}
+      {prev && t < 1 && <PageLayer page={prev} frame={frame} fps={fps} seed={T.seed} localT={prev.end - prev.start} accentPalette={T.accentPalette || "emerald-gold"} />}
       <AbsoluteFill style={style}>
-        <PageLayer page={page} frame={frame} fps={fps} seed={T.seed} localT={localT} />
+        <PageLayer page={page} frame={frame} fps={fps} seed={T.seed} localT={localT} accentPalette={T.accentPalette || "emerald-gold"} />
       </AbsoluteFill>
 
       <Progress scenes={scenes} time={time} dark={page.dark} />
