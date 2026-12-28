@@ -515,7 +515,7 @@ def main():
     hist = load_history()
     try:
         items = load_bank(os.environ.get("REQUIRE_REVIEWED") == "1")
-    except Exception as e:
+    except (Exception, SystemExit) as e:
         print("Bank fallback unavailable:", str(e)[:160])
         items = []
     occasion = upcoming_occasion(day)
