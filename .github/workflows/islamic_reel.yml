@@ -108,25 +108,111 @@ jobs:
       - name: Persist generated topics and posting history
         if: always()
         run: |
+          set -e
           git config user.name "reel-bot"
           git config user.email "bot@users.noreply.github.com"
-          [ ! -f data/generated_topics_log.json ] || git add data/generated_topics_log.json
-          [ ! -f data/islamic_history.json ] || git add data/islamic_history.json
-          if ! git diff --cached --quiet; then
-            git commit -m "persist Islamic Story generation history"
-            PUSHED=0
-            for i in 1 2 3 4 5; do
-              if git pull --rebase --autostash && git push; then
-                PUSHED=1
-                break
-              fi
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 5))
-            done
-            if [ "$PUSHED" -ne 1 ]; then
-              echo "::error::Could not persist generated topic history"
-              exit 1
+
+          # Keep this run's generated JSON outside the checkout. Other scheduled
+          # runs may have added the same files since this run started.
+          STATE_DIR="$(mktemp -d)"
+          for file in generated_topics_log.json islamic_history.json; do
+            if [ -f "data/$file" ]; then cp "data/$file" "$STATE_DIR/$file"; fi
+          done
+
+          PUSHED=0
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            # Start from the latest remote commit; never rebase two newly-created
+            # JSON files (the previous add/add conflict looped forever).
+            git reset --hard origin/main
+
+            python - "$STATE_DIR" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          state = pathlib.Path(sys.argv[1])
+          data_dir = pathlib.Path("data")
+          data_dir.mkdir(exist_ok=True)
+
+          def read_json(path):
+              try:
+                  return json.loads(path.read_text(encoding="utf-8"))
+              except (OSError, ValueError):
+                  return None
+
+          # Merge topic rows by stable topic identity, retaining topics from both
+          # this run and any other run that reached main first.
+          name = "generated_topics_log.json"
+          local = read_json(state / name)
+          remote = read_json(data_dir / name)
+          if local is not None or remote is not None:
+              def rows(value):
+                  if isinstance(value, list):
+                      return value
+                  if isinstance(value, dict):
+                      return value.get("topics", [])
+                  return []
+              merged = []
+              positions = {}
+              for row in rows(remote) + rows(local):
+                  if not isinstance(row, dict):
+                      continue
+                  key = (str(row.get("id", "")), str(row.get("slug", "")))
+                  if key in positions:
+                      merged[positions[key]].update(row)
+                  else:
+                      positions[key] = len(merged)
+                      merged.append(dict(row))
+              data_dir.joinpath(name).write_text(
+                  json.dumps(merged, ensure_ascii=False, indent=2) + "\\n",
+                  encoding="utf-8",
+              )
+
+          # Merge posted Story history by media ID (fallback: date/item/template),
+          # so simultaneous runs cannot overwrite one another's records.
+          name = "islamic_history.json"
+          local = read_json(state / name)
+          remote = read_json(data_dir / name)
+          if local is not None or remote is not None:
+              posts = []
+              positions = {}
+              for value in (remote, local):
+                  entries = value.get("posts", []) if isinstance(value, dict) else []
+                  for post in entries:
+                      if not isinstance(post, dict):
+                          continue
+                      key = str(post.get("media_id") or "|".join(
+                          str(post.get(k, "")) for k in ("date", "item", "template", "media_type")
+                      ))
+                      if key in positions:
+                          posts[positions[key]].update(post)
+                      else:
+                          positions[key] = len(posts)
+                          posts.append(dict(post))
+              data_dir.joinpath(name).write_text(
+                  json.dumps({"posts": posts[-400:]}, ensure_ascii=False, indent=1) + "\\n",
+                  encoding="utf-8",
+              )
+          PY
+
+            git add data/generated_topics_log.json data/islamic_history.json
+            if git diff --cached --quiet; then
+              echo "No generated history changes to save"
+              PUSHED=1
+              break
             fi
-          else
-            echo "No generated history changes to save"
+
+            git commit -m "persist Islamic Story generation history"
+            if git push origin HEAD:main; then
+              PUSHED=1
+              break
+            fi
+            echo "Push race on attempt $i; refreshing main and merging again..."
+            sleep $((i * 5))
+          done
+
+          if [ "$PUSHED" -ne 1 ]; then
+            echo "::error::Could not persist generated topic history after 5 merge attempts"
+            exit 1
           fi
