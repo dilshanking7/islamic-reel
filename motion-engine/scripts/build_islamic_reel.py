@@ -253,13 +253,14 @@ def gemini_make_item(day, occasion, hist, cfg):
     recent = load_generated_topics()
     recent_titles = [str(x.get("title") or x.get("slug") or "") for x in recent]
     posted_ids = sorted({str(p.get("item", "")) for p in hist.get("posts", []) if p.get("item")})
-    previous = "\\n".join("- " + x for x in recent_titles if x) or "- None yet"
+    previous = "\n".join("- " + x for x in recent_titles if x) or "- None yet"
     try:
         bank_items = json.loads(BANK.read_text(encoding="utf-8")).get("items", [])
     except Exception:
         bank_items = []
     bank_titles = {str(x.get("id", "")): str(x.get("topic_title") or x.get("hook") or x.get("title") or "") for x in bank_items}
     posted_list = ", ".join((pid + ": " + bank_titles.get(pid, "previously published")) for pid in posted_ids) or "None"
+    recent_titles.extend(title for pid, title in bank_titles.items() if pid in posted_ids and title)
     briefs = {
         "science_nature": "A surprising, verifiable science or nature fact explained simply, with a reputable scientific source; not a religious claim.",
         "muslim_inventions_world": "One documented contribution by a Muslim scholar/inventor to mathematics, medicine, astronomy, optics or engineering; not an Indian monument or shrine.",
@@ -276,10 +277,10 @@ def gemini_make_item(day, occasion, hist, cfg):
     prompt = (
         "You are a careful Islamic researcher and Hinglish reel writer. Gregorian date: " + day.isoformat() + ". Hijri date: " + hijri_label + ". Occasion: " + str(occasion or "none") + ".\n"
         + "MANDATORY LANE: " + lane + ". " + briefs[lane] + "\n"
-        + "ALL previously generated topics (including test drafts):\\n" + previous + "\\n"
-        + "Previously published item IDs that must NEVER be reused: " + posted_list + "\\n"
-        + "STRICT CONTENT BLACKLIST: never make Qutb/Qutub Minar, Taj Mahal, Fatehpur Sikri, Indian Muslim-built monuments, Ajmer Sharif, Nizamuddin Dargah, Kichhauchha Sharif, any dargah/shrine/urs, or biographies of Khwaja Moinuddin Chishti, Nizamuddin Auliya, Makhdum Ashraf, Amir Khusrau or Maulana Azad the main topic. These have already been covered repeatedly. Do not rename or re-angle them.\\n"
-        + "NEVER repeat a published or drafted subject, central person, place, event, dua, invention or fact. A new title about the same entity is still a duplicate. Choose a different lane and different central entity.\\n"
+        + "ALL previously generated topics (including test drafts):\n" + previous + "\n"
+        + "Previously published item IDs that must NEVER be reused: " + posted_list + "\n"
+        + "STRICT CONTENT BLACKLIST: never make Qutb/Qutub Minar, Taj Mahal, Fatehpur Sikri, Indian Muslim-built monuments, Ajmer Sharif, Nizamuddin Dargah, Kichhauchha Sharif, any dargah/shrine/urs, or biographies of Khwaja Moinuddin Chishti, Nizamuddin Auliya, Makhdum Ashraf, Amir Khusrau or Maulana Azad the main topic. These have already been covered repeatedly. Do not rename or re-angle them.\n"
+        + "NEVER repeat a published or drafted subject, central person, place, event, dua, invention or fact. A new title about the same entity is still a duplicate. Choose a different lane and different central entity.\n"
         + "Only reliable primary Islamic sources or reputable historical references. Include a non-empty sources array with precise Quran:ayah, hadith collection:number, or reputable book/reference. Never invent references, dates, quotes or virtues. If uncertain choose another topic.\n"
         + "Roman Hinglish only in spoken say, <=34 words per beat. Exactly 5 beats. Hook is curious but not misleading. For dua include one arabic UI beat with exact Arabic, transliteration, meaning and source; spoken text stays Roman.\n"
         + "VISUAL MATCH IS MANDATORY: every beat UI must depict the exact same person, place, event, date or fact being spoken in that beat. Put real named entities and dates into UI text/items; never use unrelated generic filler. Cross-check historical claims and monument names against cited sources; do not confuse Delhi's Iron Pillar with an Ashokan Pillar.\n"
