@@ -6,9 +6,9 @@ export const artFor = (scene: any): ArtKind => {
   const src = `${scene.title || ''} ${scene.ui?.type || ''} ${scene.ui?.name || ''} ${scene.ui?.tag || ''} ${scene.ui?.label || ''} ${scene.ui?.text || ''} ${scene.ui?.title || ''} ${scene.say || ''}`.toLowerCase();
   if (scene.ui?.type === 'cta') return 'cta';
   if (/microscope|medicine|doctor|hospital|surgery|anatomy|ibn sina|avicenna/.test(src)) return 'medicine';
-  if (/astronomy|planet|star|observatory|al biruni|al-biruni|telescope|orbit/.test(src)) return 'science';
+  if (/astronomy|planet|star|observatory|al biruni|al-biruni|telescope|orbit|al-jazari|engineering|mechanical|automata|water clock|optics|camera obscura|ibn al-haytham|mathematics|algebra|algorithm|geometry/.test(src)) return 'science';
   if (/mathematics|algebra|algorithm|number|calculation|geometry|al khwarizmi/.test(src)) return 'science';
-  if (/woman|women|female|fatima al fihri|scholar|scientist|teacher/.test(src)) return 'woman';
+  if (/woman|women|female|fatima al fihri|female scholar|muslim woman/.test(src)) return 'woman';
   if (/manuscript|library|paper|book|translation|house of wisdom|bayt al hikma/.test(src)) return 'manuscript';
   if (/language|word|alphabet|linguistic|calligraphy|script|poetry/.test(src)) return 'language';
   if (/ocean|earth|nature|animal|plant|water|environment|climate|forest/.test(src)) return 'nature';
@@ -24,7 +24,7 @@ export const artFor = (scene: any): ArtKind => {
   if (/masjid|namaz|kaaba|ibadat|sunnat/.test(src)) return 'mosque';
   if (/seena|sukoon|dil|tang|raat|neend/.test(src)) return 'crescent';
   if (/seva|noor|roshni|diya/.test(src)) return 'lantern';
-  return 'dua';
+  return 'book';
 };
 
 export const topicThemeFor = (scene: any, si: number, seed: number, ids: string[]): string => {
