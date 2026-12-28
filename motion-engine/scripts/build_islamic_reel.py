@@ -14,6 +14,7 @@ Env: ITEM_ID, TEMPLATE, REQUIRE_REVIEWED=1, MUSIC=none|ambient, FAKE_TTS=1
 """
 import argparse
 import datetime
+import difflib
 import hashlib
 import json
 import math
@@ -253,11 +254,21 @@ def gemini_make_item(day, occasion, hist, cfg):
             it.setdefault("topic_title", it.get("title") or it.get("hook", ""))
             it.setdefault("slug", re.sub(r"[^a-z0-9]+", "-", str(it["topic_title"]).lower()).strip("-"))
             it["lane"] = lane
-            it.setdefault("kind", {"dua_fazilat":"dua", "islamic_historical_fact":"fact", "prophetic_sunnah":"sunnah", "islamic_calendar_occasion":"fact"}[lane])
+            expected_kind = {"dua_fazilat":"dua", "islamic_historical_fact":"fact", "prophetic_sunnah":"sunnah", "islamic_calendar_occasion":"fact"}[lane]
+            it["kind"] = expected_kind
             it.setdefault("hashtags", ["ISLAMICFACTS", "DILSHAN"])
             it.setdefault("hook", it.get("question", ""))
             it.setdefault("question", "Aapko ye fact kaisa laga? Comment karein.")
             if not isinstance(it.get("sources"), list) or not any(str(x).strip() for x in it["sources"]): raise ValueError("source references missing")
+            title_norm = re.sub(r"[^a-z0-9 ]", " ", str(it["topic_title"]).lower()).strip()
+            title_words = set(title_norm.split())
+            for previous_title in recent_titles:
+                prev_norm = re.sub(r"[^a-z0-9 ]", " ", previous_title.lower()).strip()
+                prev_words = set(prev_norm.split())
+                overlap = len(title_words & prev_words) / max(1, len(title_words | prev_words))
+                similarity = difflib.SequenceMatcher(None, title_norm, prev_norm).ratio()
+                if title_norm == prev_norm or similarity >= 0.76 or overlap >= 0.55:
+                    raise ValueError("topic title duplicates or closely resembles a recent draft")
             errs = validate_item(it)
             if errs: raise ValueError("; ".join(errs))
             log_generated_topic(it, day, lane)
