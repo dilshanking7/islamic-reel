@@ -109,7 +109,7 @@ export const SpotlightRevealCard: React.FC<SceneProps> = ({ ui, t, fps, dark, st
 };
 
 // 4) AnimatedCounterMetric: slot-machine rolling counter in a glowing frame.
-export const AnimatedCounterMetric: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp }) => {
+export const AnimatedCounterMetric: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, pal }) => {
   const frame = bouncy(t, fps, 0);
   const raw = parseInt(String(ui.value ?? '').replace(/[^0-9]/g, ''), 10) || 0;
   const shown = raw < 1000 ? Math.round(interpolate(t, [0.08, 0.95], [0, raw], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })) : raw;
@@ -172,7 +172,7 @@ export const SplitComparisonTimeline: React.FC<SceneProps> = ({ ui, t, fps, dark
 };
 
 // 6) InteractiveCtaPrompt: social comment/save mockup typing "AMEEN" / "DUA" + cursor click.
-export const InteractiveCtaPrompt: React.FC<SceneProps> = ({ ui, t, fps, dark, sceneIndex }) => {
+export const InteractiveCtaPrompt: React.FC<SceneProps> = ({ ui, t, fps, dark, sceneIndex, pal }) => {
   const mode = sceneIndex % 2 === 0 ? 'AMEEN' : 'DUA';
   const p = bouncy(t, fps, 0);
   const typed = mode.slice(0, Math.max(0, Math.floor(interpolate(t, [0.3, 1.2], [0, mode.length], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }))));
