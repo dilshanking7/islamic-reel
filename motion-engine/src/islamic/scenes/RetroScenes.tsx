@@ -5,7 +5,7 @@ import type { SceneProps } from '../retro';
 import { GeometricDivider, LanternSvg, MosqueSvg } from './Ornaments';
 
 // 1) HeroStampHook: tilted manuscript/browser card + angled retro stamp badge.
-export const HeroStampHook: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, art }) => {
+export const HeroStampHook: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, art, pal }) => {
   const card = bouncy(t, fps, 0);
   const words: string[] = String(ui.text || ui.title || '').split(' ').filter(Boolean);
   return (
@@ -18,8 +18,8 @@ export const HeroStampHook: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, a
               <div key={i} style={{ width: 22, height: 22, borderRadius: 11, border: '2.5px solid rgba(128,128,128,0.6)', background: i === 0 ? GOLD : 'transparent' }} />
             ))}
             <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Star8 size={34} color={dark ? GOLD : INK} />
-              <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: dark ? '#E5E7EB' : INK }}>{String(art || 'ilm').toUpperCase()}</div>
+              <Star8 size={34} color={pal.accent} />
+              <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: pal.fg }}>{String(art || 'ilm').toUpperCase()}</div>
             </div>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px' }}>
@@ -27,14 +27,14 @@ export const HeroStampHook: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, a
               const p = bouncy(t, fps, 0.1 + i * 0.055);
               const hot = /\?$/.test(w) || i === words.length - 1;
               return (
-                <span key={i} style={{ display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 40}px)`, fontFamily: i % 3 === 2 ? SERIF : JAKARTA, fontStyle: i % 3 === 2 ? 'italic' : 'normal', fontWeight: i % 3 === 2 ? 400 : 800, fontSize: 64, lineHeight: 1.18, color: hot ? (dark ? GOLD : INK) : dark ? '#F9FAFB' : INK, background: hot && !dark ? GOLD : undefined, padding: hot && !dark ? '0 12px' : 0, borderRadius: 10, boxShadow: hot && !dark ? '0 4px 0 rgba(0,0,0,0.35)' : undefined }}>
+                <span key={i} style={{ display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 40}px)`, fontFamily: i % 3 === 2 ? SERIF : JAKARTA, fontStyle: i % 3 === 2 ? 'italic' : 'normal', fontWeight: i % 3 === 2 ? 400 : 800, fontSize: 64, lineHeight: 1.18, color: hot ? (pal.accent) : pal.fg, background: hot && !dark ? GOLD : undefined, padding: hot && !dark ? '0 12px' : 0, borderRadius: 10, boxShadow: hot && !dark ? '0 4px 0 rgba(0,0,0,0.35)' : undefined }}>
                   {w}
                 </span>
               );
             })}
           </div>
           <div style={{ marginTop: 40, display: 'flex', justifyContent: 'center' }}>
-            <GeometricDivider width={620} color={dark ? 'rgba(255,255,255,0.35)' : INK} accent={dark ? GOLD : INK} />
+            <GeometricDivider width={620} color={pal.line} accent={pal.accent} />
           </div>
         </div>
       </div>
@@ -43,7 +43,7 @@ export const HeroStampHook: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, a
 };
 
 // 2) BentoUnlockGrid: 2x2 bento grid, items ek-ek karke unlock, green checkmark.
-export const BentoUnlockGrid: React.FC<SceneProps> = ({ ui, t, fps, dark, stage = 0 }) => {
+export const BentoUnlockGrid: React.FC<SceneProps> = ({ ui, t, fps, dark, stage = 0, pal }) => {
   const items: string[] = ui.items || [];
   const focus = stage % Math.max(1, items.length);
   return (
@@ -53,17 +53,17 @@ export const BentoUnlockGrid: React.FC<SceneProps> = ({ ui, t, fps, dark, stage 
           const p = bouncy(t, fps, 0.08 + i * 0.18);
           const on = i === focus;
           return (
-            <div key={i} style={neoCard(dark, { gridRow: i === 0 ? 'span 2' : undefined, padding: 34, minHeight: i === 0 ? 300 : 137, display: 'flex', flexDirection: i === 0 ? 'column' : 'row', alignItems: i === 0 ? 'flex-start' : 'center', gap: 22, justifyContent: 'center', opacity: p, transform: `scale(${0.85 + 0.15 * p})`, borderColor: on ? GOLD : undefined, background: on && !dark ? '#FFFBEB' : undefined })}>
+            <div key={i} style={neoCard(dark, { gridRow: i === 0 ? 'span 2' : undefined, padding: 34, minHeight: i === 0 ? 300 : 137, display: 'flex', flexDirection: i === 0 ? 'column' : 'row', alignItems: i === 0 ? 'flex-start' : 'center', gap: 22, justifyContent: 'center', opacity: p, transform: `scale(${0.85 + 0.15 * p})`, borderColor: on ? pal.accent : undefined, background: on && !dark ? '#FFFBEB' : undefined })}>
               <div style={{ transform: on ? 'rotate(-6deg)' : 'rotate(0deg)' }}>
                 {on ? (
-                  <div style={{ width: 60, height: 60, borderRadius: 16, background: EMERALD, border: `2.5px solid ${INK}`, boxShadow: `0 5px 0 ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 60, height: 60, borderRadius: 16, background: pal.accent2, border: `2.5px solid ${INK}`, boxShadow: `0 5px 0 ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <svg width={34} height={34} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
                   </div>
                 ) : (
-                  <Star8 size={60} color={dark ? GOLD : INK} fill={dark ? 'rgba(251,191,36,0.14)' : '#FFFBEB'} />
+                  <Star8 size={60} color={pal.accent} fill={dark ? 'rgba(251,191,36,0.14)' : '#FFFBEB'} />
                 )}
               </div>
-              <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: i === 0 ? 46 : 36, lineHeight: 1.2, color: on ? (dark ? GOLD : '#92400E') : dark ? '#F9FAFB' : INK }}>{it}</div>
+              <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: i === 0 ? 46 : 36, lineHeight: 1.2, color: on ? (pal.accent) : pal.fg }}>{it}</div>
             </div>
           );
         })}
@@ -73,7 +73,7 @@ export const BentoUnlockGrid: React.FC<SceneProps> = ({ ui, t, fps, dark, stage 
 };
 
 // 3) SpotlightRevealCard: animated curtains + spotlight revealing arabic/quote card.
-export const SpotlightRevealCard: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp }) => {
+export const SpotlightRevealCard: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, pal }) => {
   const p = bouncy(t, fps, 0.15);
   const left = interpolate(t, [0, 0.55], [-105, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const right = interpolate(t, [0, 0.55], [105, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -85,21 +85,21 @@ export const SpotlightRevealCard: React.FC<SceneProps> = ({ ui, t, fps, dark, st
         <div style={{ position: 'absolute', top: -6, bottom: -6, left: 0, width: '54%', transform: `translateX(${left}%)`, background: dark ? '#111827' : INK, borderRight: '1px solid rgba(255,255,255,0.36)', zIndex: 2 }} />
         <div style={{ position: 'absolute', top: -6, bottom: -6, right: 0, width: '54%', transform: `translateX(${right}%)`, background: dark ? '#111827' : INK, borderLeft: '1px solid rgba(255,255,255,0.36)', zIndex: 2 }} />
         <div style={{ position: 'absolute', left: 40, right: 40, top: 70, bottom: 60, opacity: p, transform: `scale(${0.86 + 0.14 * p})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 44px' }}>
-          {stamp ? <div style={{ position: 'absolute', top: 8, right: 8, transform: 'rotate(8deg)', padding: '8px 18px', border: `3px double ${dark ? GOLD : INK}`, borderRadius: 12, fontFamily: JAKARTA, fontWeight: 800, fontSize: 22, letterSpacing: 2, color: dark ? GOLD : INK, background: dark ? 'rgba(11,11,15,0.8)' : PAPER }}>{stamp}</div> : null}
+          {stamp ? <div style={{ position: 'absolute', top: 8, right: 8, transform: 'rotate(8deg)', padding: '8px 18px', border: `3px double ${pal.accent}`, borderRadius: 12, fontFamily: JAKARTA, fontWeight: 800, fontSize: 22, letterSpacing: 2, color: pal.accent, background: dark ? 'rgba(11,11,15,0.8)' : PAPER }}>{stamp}</div> : null}
           {isArabic ? (
             <>
-              <div dir="rtl" lang="ar" style={{ fontFamily: ARABIC, fontWeight: 700, fontSize: String(ui.arabic).length > 55 ? 56 : 70, lineHeight: 1.85, color: dark ? '#F9FAFB' : INK, unicodeBidi: 'isolate' }}>{ui.arabic}</div>
-              <div style={{ width: 120, height: 4, background: dark ? GOLD : INK, margin: '26px 0', borderRadius: 2 }} />
-              <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 38, lineHeight: 1.3, color: dark ? GOLD : '#92400E' }}>{ui.translit}</div>
-              <div style={{ fontFamily: JAKARTA, fontWeight: 600, fontSize: 32, lineHeight: 1.35, color: dark ? '#D1D5DB' : '#374151', marginTop: 18 }}>{ui.meaning}</div>
-              <div style={{ marginTop: 26, padding: '10px 26px', borderRadius: 999, background: dark ? GOLD : INK, color: dark ? '#1F2937' : '#F9FAFB', fontFamily: JAKARTA, fontWeight: 800, fontSize: 26, letterSpacing: 1.5 }}>{ui.source}</div>
+              <div dir="rtl" lang="ar" style={{ fontFamily: ARABIC, fontWeight: 700, fontSize: String(ui.arabic).length > 55 ? 56 : 70, lineHeight: 1.85, color: pal.fg, unicodeBidi: 'isolate' }}>{ui.arabic}</div>
+              <div style={{ width: 120, height: 4, background: pal.accent, margin: '26px 0', borderRadius: 2 }} />
+              <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 38, lineHeight: 1.3, color: pal.accent }}>{ui.translit}</div>
+              <div style={{ fontFamily: JAKARTA, fontWeight: 600, fontSize: 32, lineHeight: 1.35, color: pal.muted, marginTop: 18 }}>{ui.meaning}</div>
+              <div style={{ marginTop: 26, padding: '10px 26px', borderRadius: 999, background: pal.accent, color: dark ? '#1F2937' : '#F9FAFB', fontFamily: JAKARTA, fontWeight: 800, fontSize: 26, letterSpacing: 1.5 }}>{ui.source}</div>
             </>
           ) : (
             <>
-              <Star8 size={56} color={dark ? GOLD : INK} />
-              <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 56, lineHeight: 1.25, color: dark ? '#F9FAFB' : INK, marginTop: 30 }}>“{ui.text || ui.title || ''}”</div>
-              <div style={{ width: 120, height: 4, background: dark ? GOLD : INK, margin: '30px 0 16px', borderRadius: 2 }} />
-              <div style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 30, letterSpacing: 2, color: dark ? GOLD : '#92400E' }}>{ui.by || ''}</div>
+              <Star8 size={56} color={pal.accent} />
+              <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 56, lineHeight: 1.25, color: pal.fg, marginTop: 30 }}>“{ui.text || ui.title || ''}”</div>
+              <div style={{ width: 120, height: 4, background: pal.accent, margin: '30px 0 16px', borderRadius: 2 }} />
+              <div style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 30, letterSpacing: 2, color: pal.accent }}>{ui.by || ''}</div>
             </>
           )}
         </div>
@@ -118,25 +118,25 @@ export const AnimatedCounterMetric: React.FC<SceneProps> = ({ ui, t, fps, dark, 
     <Stage>
       <div style={{ position: 'relative', opacity: frame, transform: `scale(${0.9 + 0.1 * frame})` }}>
         {stamp ? <Stamp text={stamp} t={t} fps={fps} dark={dark} /> : null}
-        <div style={{ padding: 22, borderRadius: 34, background: dark ? 'rgba(251,191,36,0.08)' : 'rgba(251,191,36,0.16)', border: `2.5px solid ${dark ? GOLD : INK}`, boxShadow: dark ? '0 0 70px rgba(251,191,36,0.35), 0 6px 0 rgba(0,0,0,0.5)' : `0 0 70px rgba(251,191,36,0.45), 0 6px 0 ${INK}` }}>
+        <div style={{ padding: 22, borderRadius: 34, background: dark ? 'rgba(251,191,36,0.08)' : 'rgba(251,191,36,0.16)', border: `2.5px solid ${pal.accent}`, boxShadow: dark ? '0 0 70px rgba(251,191,36,0.35), 0 6px 0 rgba(0,0,0,0.5)' : `0 0 70px rgba(251,191,36,0.45), 0 6px 0 ${INK}` }}>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center' }}>
             {val.split('').map((d, i) => (
               <div key={i} style={{ width: 118, height: 164, borderRadius: 20, background: dark ? '#0B0B0F' : INK, border: `2.5px solid rgba(251,191,36,0.5)`, boxShadow: 'inset 0 10px 30px rgba(0,0,0,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: JAKARTA, fontWeight: 800, fontSize: 104, color: GOLD, overflow: 'hidden' }}>
                 {d}
               </div>
             ))}
-            {ui.suffix ? <div style={{ alignSelf: 'flex-end', paddingBottom: 12, fontFamily: JAKARTA, fontWeight: 800, fontSize: 62, color: dark ? GOLD : '#92400E' }}>{ui.suffix}</div> : null}
+            {ui.suffix ? <div style={{ alignSelf: 'flex-end', paddingBottom: 12, fontFamily: JAKARTA, fontWeight: 800, fontSize: 62, color: pal.accent }}>{ui.suffix}</div> : null}
           </div>
         </div>
       </div>
-      <div style={{ marginTop: 48, fontFamily: JAKARTA, fontWeight: 800, fontSize: 54, color: dark ? '#F9FAFB' : INK, textAlign: 'center', opacity: bouncy(t, fps, 0.5) }}>{ui.label}</div>
-      <div style={{ marginTop: 14, fontFamily: SERIF, fontStyle: 'italic', fontSize: 36, color: dark ? '#D1D5DB' : '#374151', textAlign: 'center', opacity: bouncy(t, fps, 0.65) }}>{ui.sub}</div>
+      <div style={{ marginTop: 48, fontFamily: JAKARTA, fontWeight: 800, fontSize: 54, color: pal.fg, textAlign: 'center', opacity: bouncy(t, fps, 0.5) }}>{ui.label}</div>
+      <div style={{ marginTop: 14, fontFamily: SERIF, fontStyle: 'italic', fontSize: 36, color: pal.muted, textAlign: 'center', opacity: bouncy(t, fps, 0.65) }}>{ui.sub}</div>
     </Stage>
   );
 };
 
 // 5) SplitComparisonTimeline: before/after ya era/location card, Islamic SVG ornaments.
-export const SplitComparisonTimeline: React.FC<SceneProps> = ({ ui, t, fps, dark, sceneIndex }) => {
+export const SplitComparisonTimeline: React.FC<SceneProps> = ({ ui, t, fps, dark, sceneIndex, pal }) => {
   const items = (ui.items || []) as [string, string][];
   const a = items[0] || ['', ''];
   const b = items[1] || items[0] || ['', ''];
@@ -151,17 +151,17 @@ export const SplitComparisonTimeline: React.FC<SceneProps> = ({ ui, t, fps, dark
           return (
             <div key={idx} style={neoCard(dark, { width: '100%', padding: '36px 40px', display: 'flex', alignItems: 'center', gap: 32, opacity: p, transform: `translateX(${(1 - p) * dx}px)`, background: idx === 0 && !dark ? '#FFFBEB' : undefined })}>
               <div style={{ flex: 'none', width: 132, height: 132, borderRadius: 28, border: `2.5px solid ${dark ? 'rgba(255,255,255,0.25)' : INK}`, background: dark ? 'rgba(251,191,36,0.07)' : '#FFFBEB', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 5px 0 rgba(0,0,0,0.35)' }}>
-                {idx === 0 ? <MosqueSvg size={96} color={dark ? GOLD : INK} accent={dark ? '#F9FAFB' : '#B45309'} /> : <LanternSvg size={96} color={dark ? GOLD : INK} accent={dark ? '#F9FAFB' : '#B45309'} />}
+                {idx === 0 ? <MosqueSvg size={96} color={pal.accent} accent={dark ? '#F9FAFB' : '#B45309'} /> : <LanternSvg size={96} color={pal.accent} accent={dark ? '#F9FAFB' : '#B45309'} />}
               </div>
               <div>
-                <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 62, lineHeight: 1, color: dark ? GOLD : '#92400E' }}>{x[0]}</div>
-                <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 38, lineHeight: 1.25, color: dark ? '#E5E7EB' : '#1F2937', marginTop: 12 }}>{x[1]}</div>
+                <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 62, lineHeight: 1, color: pal.accent }}>{x[0]}</div>
+                <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 38, lineHeight: 1.25, color: pal.fg, marginTop: 12 }}>{x[1]}</div>
               </div>
             </div>
           );
         })}
         <div style={{ display: 'flex', justifyContent: 'center', opacity: pb }}>
-          <GeometricDivider width={560} color={dark ? 'rgba(255,255,255,0.35)' : INK} accent={dark ? GOLD : INK} />
+          <GeometricDivider width={560} color={pal.line} accent={pal.accent} />
         </div>
         <div style={{ textAlign: 'center', fontFamily: JAKARTA, fontWeight: 700, fontSize: 28, letterSpacing: 4, color: dark ? 'rgba(255,255,255,0.6)' : '#4B5563', opacity: bouncy(t, fps, 0.55) }}>
           {isEra ? 'TAREEKH' : 'MUKAALMA'} — {String(sceneIndex + 1).padStart(2, '0')}
@@ -180,30 +180,30 @@ export const InteractiveCtaPrompt: React.FC<SceneProps> = ({ ui, t, fps, dark, s
   return (
     <Stage>
       <div style={{ width: '100%', opacity: p, transform: `translateY(${(1 - p) * 60}px)` }}>
-        <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 74, textAlign: 'center', color: dark ? '#F9FAFB' : INK, marginBottom: 44, lineHeight: 1.12 }}>{ui.title || ui.text || 'Kya aap jaante hain?'}</div>
+        <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 74, textAlign: 'center', color: pal.fg, marginBottom: 44, lineHeight: 1.12 }}>{ui.title || ui.text || 'Kya aap jaante hain?'}</div>
         <div style={neoCard(dark, { padding: '40px 38px' })}>
           <div style={{ display: 'flex', gap: 16, marginBottom: 34 }}>
-            <div style={{ width: 56, height: 56, borderRadius: 28, background: dark ? GOLD : INK, border: '1px solid rgba(77,102,83,0.14)' }} />
+            <div style={{ width: 56, height: 56, borderRadius: 28, background: pal.accent, border: '1px solid rgba(77,102,83,0.14)' }} />
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 12, padding: '18px 26px', borderRadius: 999, border: `2.5px solid ${dark ? 'rgba(255,255,255,0.3)' : INK}`, background: dark ? 'rgba(255,255,255,0.05)' : PAPER }}>
-              <span style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 36, color: dark ? '#F9FAFB' : INK, letterSpacing: 3 }}>{typed}</span>
-              <span style={{ width: 4, height: 40, background: dark ? GOLD : INK, opacity: Math.floor(t / 0.28) % 2 === 0 ? 1 : 0 }} />
-              <div style={{ marginLeft: 'auto', transform: `scale(${click})`, padding: '12px 30px', borderRadius: 999, background: dark ? GOLD : EMERALD, color: dark ? '#1F2937' : '#fff', fontFamily: JAKARTA, fontWeight: 800, fontSize: 30, boxShadow: `0 4px 0 ${dark ? '#B45309' : '#065F46'}` }}>Post</div>
+              <span style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 36, color: pal.fg, letterSpacing: 3 }}>{typed}</span>
+              <span style={{ width: 4, height: 40, background: pal.accent, opacity: Math.floor(t / 0.28) % 2 === 0 ? 1 : 0 }} />
+              <div style={{ marginLeft: 'auto', transform: `scale(${click})`, padding: '12px 30px', borderRadius: 999, background: pal.accent, color: dark ? '#1F2937' : '#fff', fontFamily: JAKARTA, fontWeight: 800, fontSize: 30, boxShadow: `0 4px 0 ${dark ? '#B45309' : '#065F46'}` }}>Post</div>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 40, borderTop: `2.5px solid ${dark ? 'rgba(255,255,255,0.15)' : 'rgba(17,24,39,0.15)'}`, paddingTop: 30, justifyContent: 'space-around' }}>
             {['Save karo', 'Share karo', 'Follow karo'].map((lbl, i) => (
               <div key={lbl} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, opacity: bouncy(t, fps, 0.5 + i * 0.14), transform: `scale(${bouncy(t, fps, 1.35 + i * 0.06)})` }}>
-                <svg width={52} height={52} viewBox="0 0 24 24" fill="none" stroke={dark ? GOLD : INK} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <svg width={52} height={52} viewBox="0 0 24 24" fill="none" stroke={pal.accent} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   {i === 0 && <path d="M6 3h12v18l-6-4-6 4z" />}
                   {i === 1 && <><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7" /><path d="M12 15V3" /><path d="M7.5 7.5L12 3l4.5 4.5" /></>}
                   {i === 2 && <><circle cx="9" cy="8" r="4" /><path d="M2.5 20a6.5 6.5 0 0113 0" /><path d="M19 8v6M16 11h6" /></>}
                 </svg>
-                <div style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 27, color: dark ? '#E5E7EB' : '#1F2937' }}>{lbl}</div>
+                <div style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 27, color: pal.fg }}>{lbl}</div>
               </div>
             ))}
           </div>
         </div>
-        <div style={{ marginTop: 36, textAlign: 'center', fontFamily: JAKARTA, fontWeight: 700, fontSize: 30, letterSpacing: 2, color: dark ? GOLD : '#92400E', opacity: bouncy(t, fps, 0.8) }}>{ui.handle || ''}</div>
+        <div style={{ marginTop: 36, textAlign: 'center', fontFamily: JAKARTA, fontWeight: 700, fontSize: 30, letterSpacing: 2, color: pal.accent, opacity: bouncy(t, fps, 0.8) }}>{ui.handle || ''}</div>
       </div>
     </Stage>
   );
