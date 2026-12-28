@@ -3,6 +3,7 @@ import { interpolate } from 'remotion';
 import { ARABIC, JAKARTA, SERIF, Stage, Stamp, Star8, bouncy, neoCard, GOLD, EMERALD, INK, PAPER } from '../retro';
 import type { SceneProps } from '../retro';
 import { GeometricDivider, LanternSvg, MosqueSvg } from './Ornaments';
+import { TopicArt } from '../TopicArt';
 
 // 1) HeroStampHook: tilted manuscript/browser card + angled retro stamp badge.
 export const HeroStampHook: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, art, pal }) => {
@@ -73,10 +74,12 @@ export const BentoUnlockGrid: React.FC<SceneProps> = ({ ui, t, fps, dark, stage 
 };
 
 // 3) SpotlightRevealCard: animated curtains + spotlight revealing arabic/quote card.
-export const SpotlightRevealCard: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, pal }) => {
+export const SpotlightRevealCard: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, pal, art }) => {
   const p = bouncy(t, fps, 0.15);
-  const left = interpolate(t, [0, 0.55], [-105, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const right = interpolate(t, [0, 0.55], [105, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // Curtains start closed for one frame, then move OUTWARD. The old direction
+  // moved both panels inward and left the central content hidden in the video.
+  const left = interpolate(t, [0, 0.55], [0, -105], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const right = interpolate(t, [0, 0.55], [0, 105], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const isArabic = !!ui.arabic;
   return (
     <Stage>
@@ -96,8 +99,8 @@ export const SpotlightRevealCard: React.FC<SceneProps> = ({ ui, t, fps, dark, st
             </>
           ) : (
             <>
-              <Star8 size={56} color={pal.accent} />
-              <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 56, lineHeight: 1.25, color: pal.fg, marginTop: 30 }}>“{ui.text || ui.title || ''}”</div>
+              <TopicArt kind={art || 'minar'} color={pal.fg} accent={pal.accent} size={190} />
+              <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 48, lineHeight: 1.25, color: pal.fg, marginTop: 18 }}>“{ui.text || ui.title || ''}”</div>
               <div style={{ width: 120, height: 4, background: pal.accent, margin: '30px 0 16px', borderRadius: 2 }} />
               <div style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 30, letterSpacing: 2, color: pal.accent }}>{ui.by || ''}</div>
             </>
@@ -136,7 +139,7 @@ export const AnimatedCounterMetric: React.FC<SceneProps> = ({ ui, t, fps, dark, 
 };
 
 // 5) SplitComparisonTimeline: before/after ya era/location card, Islamic SVG ornaments.
-export const SplitComparisonTimeline: React.FC<SceneProps> = ({ ui, t, fps, dark, sceneIndex, pal }) => {
+export const SplitComparisonTimeline: React.FC<SceneProps> = ({ ui, t, fps, dark, sceneIndex, pal, art }) => {
   const items = (ui.items || []) as [string, string][];
   const a = items[0] || ['', ''];
   const b = items[1] || items[0] || ['', ''];
@@ -151,7 +154,7 @@ export const SplitComparisonTimeline: React.FC<SceneProps> = ({ ui, t, fps, dark
           return (
             <div key={idx} style={neoCard(dark, { width: '100%', padding: '36px 40px', display: 'flex', alignItems: 'center', gap: 32, opacity: p, transform: `translateX(${(1 - p) * dx}px)`, background: idx === 0 && !dark ? '#FFFBEB' : undefined })}>
               <div style={{ flex: 'none', width: 132, height: 132, borderRadius: 28, border: `2.5px solid ${dark ? 'rgba(255,255,255,0.25)' : INK}`, background: dark ? 'rgba(251,191,36,0.07)' : '#FFFBEB', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 5px 0 rgba(0,0,0,0.35)' }}>
-                {idx === 0 ? <MosqueSvg size={96} color={pal.accent} accent={dark ? '#F9FAFB' : '#B45309'} /> : <LanternSvg size={96} color={pal.accent} accent={dark ? '#F9FAFB' : '#B45309'} />}
+                <TopicArt kind={art || 'minar'} color={pal.accent} accent={dark ? '#F9FAFB' : '#B45309'} size={96} />
               </div>
               <div>
                 <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 62, lineHeight: 1, color: pal.accent }}>{x[0]}</div>
