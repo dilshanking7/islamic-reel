@@ -176,7 +176,8 @@ export const SplitComparisonTimeline: React.FC<SceneProps> = ({ ui, t, fps, dark
 
 // 6) InteractiveCtaPrompt: social comment/save mockup typing "AMEEN" / "DUA" + cursor click.
 export const InteractiveCtaPrompt: React.FC<SceneProps> = ({ ui, t, fps, dark, sceneIndex, pal }) => {
-  const mode = sceneIndex % 2 === 0 ? 'AMEEN' : 'DUA';
+  const isQuestion = ui.type === 'question';
+  const mode = isQuestion ? 'YOUR ANSWER' : 'FOLLOW';
   const p = bouncy(t, fps, 0);
   const typed = mode.slice(0, Math.max(0, Math.floor(interpolate(t, [0.3, 1.2], [0, mode.length], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }))));
   const click = bouncy(t, fps, 1.4);
@@ -188,13 +189,13 @@ export const InteractiveCtaPrompt: React.FC<SceneProps> = ({ ui, t, fps, dark, s
           <div style={{ display: 'flex', gap: 16, marginBottom: 34 }}>
             <div style={{ width: 56, height: 56, borderRadius: 28, background: pal.accent, border: '1px solid rgba(77,102,83,0.14)' }} />
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 12, padding: '18px 26px', borderRadius: 999, border: `2.5px solid ${dark ? 'rgba(255,255,255,0.3)' : INK}`, background: dark ? 'rgba(255,255,255,0.05)' : PAPER }}>
-              <span style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 36, color: pal.fg, letterSpacing: 3 }}>{typed}</span>
+              <span style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 30, color: pal.fg, letterSpacing: 2 }}>{typed}</span>
               <span style={{ width: 4, height: 40, background: pal.accent, opacity: Math.floor(t / 0.28) % 2 === 0 ? 1 : 0 }} />
-              <div style={{ marginLeft: 'auto', transform: `scale(${click})`, padding: '12px 30px', borderRadius: 999, background: pal.accent, color: dark ? '#1F2937' : '#fff', fontFamily: JAKARTA, fontWeight: 800, fontSize: 30, boxShadow: `0 4px 0 ${dark ? '#B45309' : '#065F46'}` }}>Post</div>
+              <div style={{ marginLeft: 'auto', transform: `scale(${click})`, padding: '12px 30px', borderRadius: 999, background: pal.accent, color: dark ? '#1F2937' : '#fff', fontFamily: JAKARTA, fontWeight: 800, fontSize: 30, boxShadow: `0 4px 0 ${dark ? '#B45309' : '#065F46'}` }}>{isQuestion ? 'Comment' : 'Follow'}</div>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 40, borderTop: `2.5px solid ${dark ? 'rgba(255,255,255,0.15)' : 'rgba(17,24,39,0.15)'}`, paddingTop: 30, justifyContent: 'space-around' }}>
-            {['Save karo', 'Share karo', 'Follow karo'].map((lbl, i) => (
+            {(isQuestion ? ['Comment karo', 'Share karo', 'Save karo'] : ['Save karo', 'Share karo', 'Follow karo']).map((lbl, i) => (
               <div key={lbl} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, opacity: bouncy(t, fps, 0.5 + i * 0.14), transform: `scale(${bouncy(t, fps, 1.35 + i * 0.06)})` }}>
                 <svg width={52} height={52} viewBox="0 0 24 24" fill="none" stroke={pal.accent} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   {i === 0 && <path d="M6 3h12v18l-6-4-6 4z" />}
