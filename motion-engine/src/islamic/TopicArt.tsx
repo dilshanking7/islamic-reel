@@ -3,7 +3,7 @@ import React from 'react';
 export type ArtKind = 'dua' | 'dargah' | 'taj' | 'minar' | 'gateway' | 'book' | 'music' | 'shield' | 'crescent' | 'lantern' | 'mosque' | 'cta';
 
 export const artFor = (scene: any): ArtKind => {
-  const src = `${scene.title || ''} ${scene.ui?.type || ''} ${scene.ui?.name || ''} ${scene.ui?.tag || ''} ${scene.ui?.label || ''} ${scene.say || ''}`.toLowerCase();
+  const src = `${scene.title || ''} ${scene.ui?.type || ''} ${scene.ui?.name || ''} ${scene.ui?.tag || ''} ${scene.ui?.label || ''} ${scene.ui?.text || ''} ${scene.ui?.title || ''} ${scene.say || ''}`.toLowerCase();
   if (scene.ui?.type === 'cta') return 'cta';
   if (scene.ui?.type === 'arabic' || /dua|quran|ayat|rabbana|rabbi|hasbunallah|istighfar|tawbah/.test(src)) return 'dua';
   if (/taj|agra|mumtaz|shah jahan|marble|marmar/.test(src)) return 'taj';
