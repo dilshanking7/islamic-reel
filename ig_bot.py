@@ -1,4 +1,4 @@
-import os, json, random, subprocess, datetime, base64, time, glob, math, sys, re, io
+import os, json, random, subprocess, datetime, base64, time, glob, math, sys, re, io, difflib
 import requests
 import common as cm
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhance
@@ -31,6 +31,7 @@ PIXABAY_KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
 META_VERSION = os.environ.get("META_API_VERSION", "v25.0")
 META_BASE = f"https://graph.facebook.com/{META_VERSION}"
 DATA_FILE = "ig_data.json"
+GENERATED_TOPICS_FILE = os.path.join("data", "generated_topics_log.json")
 IMG_DIR = "images"
 IMG_INDEX = os.path.join(IMG_DIR, "index.json")
 
@@ -109,7 +110,7 @@ THEMES = {
     "sand": dict(canvas=(18, 13, 8), glow=(120, 88, 40), panel=(122, 90, 48), petal=(255, 235, 200), spark=(255, 240, 190)),
 }
 THEME = THEMES["emerald"]
-THEME_CYCLE = ["maroon", "emerald", "midnight", "charcoal"]
+THEME_CYCLE = list(THEMES.keys())
 PATTERNS = ["stars", "diamonds", "dots", "waves"]
 
 
@@ -128,22 +129,10 @@ def pick_theme(data):
 
 
 CATEGORIES = [
-    "hadees ka matlab: mashhoor hadees ka seedha matlab, kis kitaab mein hai, aur aaj ki zindagi ke liye seekh",
-    "sunnat ka tarika: roz ki zindagi ki sunnatein aur unka tarika (khana, sona, milna-julna, safar, safai)",
-    "akhlaq aur adab: sabr, shukr, maafi, sach, padosi aur walidain ke haqooq par seekh dene wali baatein",
-    "dua aur zikr: mashhoor duaon ka matlab, kab aur kyun padhi jaati hain",
-    "qissa aur sabaq: Bharat ke mashhoor Sufiyon aur aalimon (Khwaja Garib Nawaz, Makhdum Ashraf, Nizamuddin Auliya, Amir Khusrau, Maulana Azad) ki zindagi se seekh",
-    "itihaas: Bharat ke mashhoor Islamic waqiyat, dargahin, masjidein aur Mughal/Sultanat daur ke sach",
-    "dua aur faida: mashhoor Quranic duaon ka matlab, faida aur hindustani zindagi mein amal",
-    "jagah aur imarat: sirf Bharat ki masjid, dargah, qila, minar ya shehar (Taj Mahal, Qutb Minar, Fatehpur Sikri, Ajmer Sharif) ki kahani",
-    "ganit aur astronomy: algebra, tare, calendar, naksha aur ginti ki kahaniyan",
-    "sehat aur khana: sunnat aur purane daur mein kya kaha ya mana jaata tha (dawa ka claim nahi)",
-    "Islamic mahine aur mauqe: Ramadan, Muharram, Rabi ul Awwal, Hajj jaise mauqon ki jankari aur tarika",
-    "Arabic ke alfaaz: aam shabdon, Allah ke naamon aur Islamic terms ka matlab aur kahani",
-    "mahila scholars aur daanveer: ilm aur samaj ke liye kaam karne wali auratein",
-    "aam sawaal ka aasan jawab: logon ke aam sawal (jaise 'sabr kya hai', 'tauba kaise karein') par seedhi baat",
-    "safar aur explorers: Ibn Battuta jaise musafir, vyapar ke raaste",
-    "kala aur design: calligraphy, tiles, carpet, geometric pattern ke piche ki kahani",
+    "dua_fazilat: Quranic duas, authentic supplications, meanings, contexts and established virtues",
+    "islamic_historical_fact: documented Islamic history, people, places, discoveries and events across the world",
+    "prophetic_sunnah: practical Sunnah established by authentic hadith, with exact references",
+    "islamic_calendar_occasion: Hijri calendar, Islamic months and date-relevant occasions based on today's date",
 ]
 REGIONS = ["Ajmer Sharif, Rajasthan", "Kichhauchha Sharif, Uttar Pradesh", "Nizamuddin Dargah, Delhi",
            "Fatehpur Sikri, Uttar Pradesh", "Taj Mahal, Agra", "Qutb Minar, Delhi", "Jama Masjid, Delhi",
@@ -221,6 +210,47 @@ def load_data():
 def save_data(d):
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
+
+def load_generated_topic_log():
+    try:
+        with open(GENERATED_TOPICS_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, list) else data.get("topics", [])
+    except (OSError, ValueError, TypeError):
+        return []
+
+
+def record_generated_topic(script, lane):
+    """Save every accepted draft immediately, including no-post/test runs."""
+    os.makedirs(os.path.dirname(GENERATED_TOPICS_FILE), exist_ok=True)
+    rows = load_generated_topic_log()
+    topic = str(script.get("topic") or "").strip()
+    title = str(script.get("title") or topic).strip()
+    slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date().isoformat()
+    row = {"topic": topic, "title": title, "slug": slug, "lane": lane,
+           "date": today, "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    if not any(x.get("slug") == slug for x in rows):
+        rows.append(row)
+    with open(GENERATED_TOPICS_FILE, "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, indent=2)
+
+
+def topic_is_too_similar(topic, recent_topics):
+    def norm(value):
+        return re.sub(r"[^a-z0-9 ]", " ", str(value or "").lower()).strip()
+    candidate = norm(topic)
+    words = set(candidate.split())
+    for previous in recent_topics[-30:]:
+        other = norm(previous)
+        if not candidate or not other:
+            continue
+        other_words = set(other.split())
+        overlap = len(words & other_words) / max(1, len(words | other_words))
+        if candidate == other or difflib.SequenceMatcher(None, candidate, other).ratio() >= 0.76 or overlap >= 0.55:
+            return True
+    return False
+
 
 def posted_ids(v):
     """v['posted'] kabhi dict, kabhi True/False ho sakta hai. Hamesha dict deta hai."""
@@ -663,14 +693,15 @@ def make_script(category, recent, region, hint, recent_lanes="", custom_topic=""
                           "Dua ke faida, Nabi (SAW) ki seerat, rozmarra duas, psychology aur real-life examples shamil karo; "
                           "jahan topic se mel khe tuhadith/dua ka zikr karo, warna zaroor nahi. "
                           "Sach/benefit ke liye source ho to source_note mein likho; koi guaranteed material result nahi.\n")
-    prompt = f"""Tum ek Hinglish (Roman script) Islamic Instagram Reels creator ho. Audience: Hindi/Urdu bolne wale log.
-ZAROORI: Sirf BHARAT (India) ki tareekh, jagah aur mashhoor shakhsiyatein; bahar ke deshon (Baghdad, Andalus, Cairo, Persia, Turkey, Central Asia) ka zikr BILKUL NAHI.
-ZAROORI: Sirf woh naam lo jo aam log jaante hon — jaise Khwaja Garib Nawaz (Moinuddin Chishti), Makhdum Ashraf Jahangir Simnani, Hazrat Nizamuddin Auliya, Amir Khusrau, Maulana Abul Kalam Azad, Shah Jahan, Akbar. Koi anjaan/obscure shakhs ka naam mat lo.
-ZAROORI: Har reel mein dua ka zikr aur uska faida (benefit) ho, aur kam az kam ek thos historical fact ho.
-Is baar ka lane (sirf ishara hai, apna topic KHUD chuno, bilkul naya aur specific): {category}
-Jagah ka ishara (sirf Bharat ke andar, topic se mel khaye to): {region}
-Pichle topics (inhe ya inse milte-julte topic repeat mat karna): {recent}
-Pichle videos ke lane: {recent_lanes}. Is baar bilkul alag qism ka topic lo (har baar jagah/qila/itihaas mat chuno).
+    today_ist = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date()
+    prompt = f"""Tum ek careful Islamic facts researcher aur Hinglish (Roman script) Instagram Reels creator ho. Audience: Hindi/Urdu bolne wale log.
+Aaj ki Gregorian date: {today_ist.isoformat()}. Hijri date maloom ho to uske mutabiq Islamic calendar ka mauqa samjho; yaqeen na ho to Hijri date/occasion invent mat karo.
+Is baar ka mandatory lane: {category}. Isi lane mein ek bilkul naya, specific aur educational topic chuno.
+Lanes ka matlab: dua_fazilat = Quran/authentic dua ka meaning aur proven virtue; islamic_historical_fact = documented Islamic history; prophetic_sunnah = authentic hadith se established Sunnah; islamic_calendar_occasion = Hijri month/date aur relevant occasion.
+Global Islamic knowledge cover karo; India tak limited mat raho. Topic, person, event, dua ya Sunnah ko pichle topics se repeat ya closely resemble mat karna.
+Jagah ka hint (sirf agar topic se relevant ho): {region}
+Pichle topics aur generated test drafts (inhe ya inse milte-julte topics repeat mat karna): {recent}
+Pichle videos ke lanes: {recent_lanes}. Chaaron lanes mein variety rakho.
 {hint}
 {custom_block}
 
@@ -687,8 +718,8 @@ KAHANI POORI AUR TARK WALI HO (sabse zaroori):
 - Har scene pichle se judta ho (jaise "isliye", "kyunki", "phir", "is wajah se"). Bina wajah ke dawa mat karo, har baat ke peeche logic ho.
 - Har vaakya poora ho aur sahi punctuation (. ? !) par khatam ho. "..." par ya beech mein kaat kar khatam mat karna.
 Rules:
-- Topic Islamic + Bharat-centered ho: hadees/dua ka matlab aur faida, sunnat, akhlaq, Bharatiya Sufiya/mashhoor shakhsiyat, ya sirf India ke historical places/facts. "Hadees ka matlab", "dua aur faida", "qissa aur sabaq" lanes bhi zaroor chuno — sirf jagah/itihaas mat dohrao.
-- Historical jagah sirf India ki (Ajmer Sharif, Kichhauchha Sharif, Nizamuddin Dargah, Taj Mahal, Qutb Minar, Fatehpur Sikri, Delhi/Agra/UP/Rajasthan); koi foreign place ya obscure personality nahi.
+- Sirf selected lane ke mutabiq topic rakho; har reel ko zabardasti dua + history ka mix mat banao. Chaar lanes mein meaningful variety ho.
+- Islamic history ke liye documented facts; Sunnah/dua ke liye reliable primary reference. Kisi bhi region ya shakhsiyat ko sirf isliye exclude mat karo ke woh India se bahar hai.
 - Har reel me kahani ke saath ek chhoti hadith ya dua ka matlab bhi shamil karo (jab tak pakka/source wala ho). Hadith mashhoor ho, source_note mein kitaab ka naam ho.
 - Hadees ya aayat ka zikr karo toh sirf mashhoor, pakki baat. Kitaab ka naam (jaise Sahih Bukhari, Sahih Muslim, Tirmidhi) source_note aur notes mein likho.
   Hadees ka number ya darja pakka na ho toh mat likho. Khud se alfaaz ghadh kar "hadees" mat kaho. Pakka na ho toh topic badal do.
@@ -2350,7 +2381,7 @@ def valid(cand):
         hook_words = len(_speech_end_clean(cand["hook"]["speech"]).split())
         story_words = sum(len(_speech_end_clean(s["speech"]).split()) for s in cand["scenes"])
         n = len(cand["scenes"])
-        ok = 5 <= hook_words <= 14 and 70 <= story_words <= 120 and 5 <= n <= 10
+        ok = 5 <= hook_words <= 14 and 70 <= story_words <= 120 and 5 <= n <= 10 and bool(str(cand.get("source_note") or "").strip())
         last = _speech_end_clean(cand["scenes"][-1]["speech"])
         for sc in cand["scenes"]:
             sp = _speech_end_clean(sc["speech"])
@@ -2416,8 +2447,9 @@ def main():
     style = {"pattern": random.choice(PATTERNS), "glow_y": random.choice([-120, 0, 140]),
              "particles": random.choice(["both", "flowers", "sparkles", "both"]), "seed": random.randint(1, 10 ** 6)}
     category = choose_category(data)
-    region = random.choice(REGIONS)
-    recent = [v.get("topic", "") for v in data["videos"][-80:]]
+    region = "topic se relevant region; koi geographic restriction nahi"
+    generated_rows = load_generated_topic_log()
+    recent = [v.get("topic", "") for v in data["videos"][-80:]] + [str(x.get("topic") or x.get("title") or "") for x in generated_rows[-30:]]
     recent_lanes = [str(v.get("category", ""))[:30] for v in data["videos"][-3:]]
     hint = (performance_hint(data) + " " + playbook_hint(data) + " " + coach_hint()).strip()
     print(f"Day {day} | theme={theme} pattern={style['pattern']} | lane={category[:45]}")
@@ -2428,6 +2460,9 @@ def main():
         try:
             cand = make_script(category, recent, region, hint, recent_lanes, custom_topic)
             if not valid(cand):
+                continue
+            if topic_is_too_similar(cand.get("topic"), recent):
+                print("Topic recent draft se milta-julta hai; naya topic maang rahe hain.")
                 continue
             ok, complete, found = True, True, []
             if mode != "off":
@@ -2455,6 +2490,7 @@ def main():
     if issues:
         print("FACT-CHECK WARNING (video phir bhi ban raha hai, post ke baad khud check karna):", issues)
 
+    record_generated_topic(script, category.split(":", 1)[0])
     print("Topic:", script["topic"])
     scenes = assemble_scenes(script, day)
     image_names = attach_images(scenes, day, style["seed"])
