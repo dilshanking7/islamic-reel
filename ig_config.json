@@ -1,8 +1,8 @@
 {
   "handle": "@dilshan.islamicfacts",
   "display_name": "Dilshan",
-  "series": "Dua Ki Fajilat",
-  "tagline": "Dua, seerat aur rozmarra ka faida",
+  "series": "Islamic Facts",
+  "tagline": "Har reel mein ek naya, source-backed Islamic fact",
   "start_day": 1,
   "theme": "random",
   "animation": true,
@@ -18,7 +18,7 @@
   "post_story": true,
   "instagram_ai_label": true,
   "post_youtube": false,
-  "fact_check": "warn",
+  "fact_check": "block",
   "gate_keyword": "NOTES",
   "thumb_offset_ms": 1500,
   "ambient_fallback": false
