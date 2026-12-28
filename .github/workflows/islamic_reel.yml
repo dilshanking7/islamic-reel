@@ -20,7 +20,7 @@ on:
         type: boolean
         default: true
       approval:
-        description: "manual = post nahi hoga, video artifact mein review ke liye; auto = QA pass par post"
+        description: "manual = post nahi hoga; auto = QA pass par Instagram Story post"
         type: choice
         options: [auto, manual]
         default: manual
@@ -73,7 +73,7 @@ jobs:
         working-directory: motion-engine
         run: npm install --no-audit --no-fund
 
-      - name: Render reel (50fps, 1080x1920)
+      - name: Render vertical video (50fps, 1080x1920)
         working-directory: motion-engine
         run: >
           npx remotion render IslamicReel out/islamic_reel.mp4
@@ -86,7 +86,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: islamic-reel
+          name: islamic-story-video
           path: |
             motion-engine/out/islamic_reel.mp4
             motion-engine/out/islamic_reel.sheet.jpg
@@ -94,14 +94,15 @@ jobs:
             motion-engine/src/data/timeline.islamic.generated.json
           retention-days: 7
 
-      - name: Post to Instagram
+      - name: Auto-publish Instagram Story
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           NO_POST: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '' }}
-          APPROVAL: ${{ github.event_name == 'workflow_dispatch' && inputs.approval || (vars.APPROVAL_MODE || 'manual') }}
+          # Scheduled runs auto-publish. Manual dispatch stays manual by default.
+          APPROVAL: ${{ github.event_name == 'workflow_dispatch' && inputs.approval || (vars.APPROVAL_MODE || 'auto') }}
         run: python motion-engine/scripts/post_islamic.py motion-engine/out/islamic_reel.mp4
 
       - name: Persist generated topics and posting history
@@ -112,7 +113,7 @@ jobs:
           [ ! -f data/generated_topics_log.json ] || git add data/generated_topics_log.json
           [ ! -f data/islamic_history.json ] || git add data/islamic_history.json
           if ! git diff --cached --quiet; then
-            git commit -m "persist Islamic reel generation history"
+            git commit -m "persist Islamic Story generation history"
             PUSHED=0
             for i in 1 2 3 4 5; do
               if git pull --rebase --autostash && git push; then
