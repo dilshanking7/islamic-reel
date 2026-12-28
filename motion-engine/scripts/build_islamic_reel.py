@@ -229,12 +229,14 @@ def gemini_make_item(day, occasion, hist, cfg):
     import ig_bot as bot
     lanes = ["dua_fazilat", "islamic_historical_fact", "prophetic_sunnah", "islamic_calendar_occasion"]
     lane = random.choice(lanes)
+    hijri = hijri_today(day)
+    hijri_label = (str(hijri[1]) + " / " + str(hijri[0]) + " Hijri month (approximate library date)") if hijri else "Hijri date unavailable; use Gregorian date and avoid asserting a Hijri date"
     recent = load_generated_topics()[-30:]
     recent_titles = [str(x.get("title") or x.get("slug") or "") for x in recent]
     previous = "\n".join("- " + x for x in recent_titles if x) or "- None yet"
     briefs = {"dua_fazilat": "A verified Quranic/authentic dua, its meaning and exact source.", "islamic_historical_fact": "A specific, documented Islamic historical fact; avoid folklore.", "prophetic_sunnah": "A practical Sunnah established by an authentic hadith with exact collection and number.", "islamic_calendar_occasion": "A date-relevant Hijri calendar fact. Do not invent a special day or virtue."}
     prompt = (
-        "You are a careful Islamic researcher and Hinglish reel writer. Date: " + day.isoformat() + ". Occasion: " + str(occasion or "none") + ".\n"
+        "You are a careful Islamic researcher and Hinglish reel writer. Gregorian date: " + day.isoformat() + ". Hijri date: " + hijri_label + ". Occasion: " + str(occasion or "none") + ".\n"
         + "MANDATORY LANE: " + lane + ". " + briefs[lane] + "\n"
         + "Previous 30 generated topics (including test drafts):\n" + previous + "\n"
         + "STRICT: NEVER repeat or closely resemble any previous topic. Change subject, central fact, person/dua/Sunnah, and hook angle.\n"
