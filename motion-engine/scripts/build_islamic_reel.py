@@ -164,8 +164,11 @@ def pick_template(hist, cfg, day, forced, all_ids):
             raise SystemExit(f"Template nahi mila: {forced}. Options: {', '.join(all_ids)}")
         return forced
     n = int(cfg["template_no_repeat"])
-    recent = [p.get("template") for p in hist["posts"][-n:]]
-    pool = [t for t in all_ids if t not in recent] or all_ids
+    generated = load_generated_topics()
+    recent_drafts = [p.get("template") for p in generated[-n:] if p.get("template")]
+    recent_posts = [p.get("template") for p in hist["posts"][-n:] if p.get("template")]
+    recent = set(recent_drafts + recent_posts)
+    pool = [t for t in all_ids if t not in recent] or [t for t in all_ids if t not in recent_drafts] or all_ids
     return random.SystemRandom().choice(pool)
 
 
@@ -216,13 +219,17 @@ def load_generated_topics():
         return data if isinstance(data, list) else data.get("topics", [])
     except (OSError, ValueError, TypeError): return []
 
-def log_generated_topic(item, day, lane):
+def log_generated_topic(item, day, lane, template=None):
     GENERATED_LOG.parent.mkdir(parents=True, exist_ok=True)
     rows = load_generated_topics()
     title = str(item.get("topic_title") or item.get("title") or item.get("hook") or "").strip()
     slug = str(item.get("slug") or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"))
-    row = {"title": title, "slug": slug, "id": str(item.get("id", "")), "lane": lane, "kind": item.get("kind", "fact"), "date": day.isoformat(), "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
-    if not any(x.get("slug") == slug and x.get("id") == row["id"] and x.get("date") == row["date"] for x in rows): rows.append(row)
+    row = {"title": title, "slug": slug, "id": str(item.get("id", "")), "lane": lane, "kind": item.get("kind", "fact"), "template": template, "date": day.isoformat(), "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    existing = next((x for x in rows if x.get("slug") == slug and x.get("id") == row["id"]), None)
+    if existing:
+        if template: existing["template"] = template
+    else:
+        rows.append(row)
     GENERATED_LOG.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
 
 def gemini_make_item(day, occasion, hist, cfg):
@@ -535,6 +542,7 @@ def main():
             pool = ([x for x in items if x["kind"] == OCCASION_KIND.get(occasion)] or items) if occasion else items
             it = pick_item(pool, hist, cfg, day, "")
     tpl = pick_template(hist, cfg, day, a.template, ids)
+    log_generated_topic(it, day, it.get("lane", it.get("kind", "fact")), tpl)
     occasion = occasion or ("jumma" if day.weekday() == 4 else None)
     print(f"Item: {it['id']} ({it['kind']}) | Template: {tpl} | Occasion: {occasion or '-'} | Date: {day}")
 
