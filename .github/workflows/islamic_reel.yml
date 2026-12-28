@@ -5,6 +5,13 @@ on:
     - cron: "30 3 * * *"    # 9:00 AM IST
     - cron: "30 9 * * *"    # 3:00 PM IST
     - cron: "30 18 * * *"   # 12:00 AM IST (next day)
+  push:
+    branches: [main]
+    paths:
+      - "motion-engine/src/**"
+      - "motion-engine/scripts/**"
+      - "motion-engine/islamic_config.json"
+      - ".github/workflows/islamic_reel.yml"
   workflow_dispatch:
     inputs:
       item_id:
@@ -100,9 +107,10 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-          NO_POST: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '' }}
-          # Scheduled runs auto-publish. Manual dispatch stays manual by default.
-          APPROVAL: ${{ github.event_name == 'workflow_dispatch' && inputs.approval || (vars.APPROVAL_MODE || 'auto') }}
+          # Code pushes always render + QA only. Never publish from a code commit.
+          NO_POST: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) && '1' || '' }}
+          # Only scheduled runs may auto-publish; manual runs and code pushes stay manual.
+          APPROVAL: ${{ github.event_name == 'schedule' && (vars.APPROVAL_MODE || 'auto') || (github.event_name == 'workflow_dispatch' && inputs.approval || 'manual') }}
         run: python motion-engine/scripts/post_islamic.py motion-engine/out/islamic_reel.mp4
 
       - name: Persist generated topics and posting history
