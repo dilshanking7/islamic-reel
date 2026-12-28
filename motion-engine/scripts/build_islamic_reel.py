@@ -583,11 +583,18 @@ def main():
 
     cuts = split_scene_bounds(p_full, speech, scenes)
     visual_seed = random.SystemRandom().randrange(1, 2**31 - 1)
-    scene_kinds = list(range(len(SCENE_TYPES)))
-    random.Random(visual_seed).shuffle(scene_kinds)
-    scene_kinds = [scene_kinds[i % len(scene_kinds)] for i in range(len(scenes))]
-    for i, scene in enumerate(scenes):
-        if scene["ui"]["type"] == "arabic": scene_kinds[i] = SCENE_TYPES.index("SpotlightRevealCard")
+    available_layouts = list(range(len(SCENE_TYPES)))
+    random.Random(visual_seed).shuffle(available_layouts)
+    scene_kinds = [None] * len(scenes)
+    arabic_indices = [i for i, scene in enumerate(scenes) if scene["ui"]["type"] == "arabic"]
+    spotlight = SCENE_TYPES.index("SpotlightRevealCard")
+    for i in arabic_indices:
+        scene_kinds[i] = spotlight
+    if arabic_indices and spotlight in available_layouts:
+        available_layouts.remove(spotlight)
+    for i in range(len(scenes)):
+        if scene_kinds[i] is None:
+            scene_kinds[i] = available_layouts.pop(0) if available_layouts else random.SystemRandom().randrange(len(SCENE_TYPES))
     out_scenes = []
     for i, s in enumerate(scenes):
         st = head + cuts[i]
