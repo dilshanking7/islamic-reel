@@ -8,7 +8,7 @@ export const SERIF = "'InstrumentLocal','Instrument Serif',Georgia,serif";
 export const ARABIC = "'AmiriLocal','Amiri','Noto Naskh Arabic','Traditional Arabic',serif";
 
 export const INK = '#111827';
-export const PAPER = '#F5F5F7';
+export const PAPER = '#F5F1E8';
 export const OBSIDIAN = '#0B0B0F';
 export const GOLD = '#FBBF24';
 export const EMERALD = '#10B981';
@@ -30,22 +30,20 @@ export type SceneProps = {
 export const bouncy = (t: number, fps: number, delay = 0) =>
   spring({ frame: Math.max(0, Math.round((t - delay) * fps)), fps, from: 0, to: 1, config: { damping: 13, stiffness: 165 } });
 
-export const gridBg = (dark: boolean): React.CSSProperties => {
-  const c = dark ? 'rgba(255,255,255,0.045)' : 'rgba(17,24,39,0.055)';
-  return {
-    backgroundImage: `linear-gradient(${c} 1px, transparent 1px), linear-gradient(90deg, ${c} 1px, transparent 1px)`,
-    backgroundSize: '48px 48px',
-  };
-};
+export const gridBg = (_dark: boolean): React.CSSProperties => ({ background: 'transparent' });
 
-export const neoCard = (dark: boolean, extra: React.CSSProperties = {}): React.CSSProperties =>
-  dark
-    ? { background: 'rgba(255,255,255,0.05)', border: '2.5px solid rgba(255,255,255,0.22)', boxShadow: '0 6px 0 rgba(0,0,0,0.5)', borderRadius: 26, ...extra }
-    : { background: '#FFFFFF', border: `2.5px solid ${INK}`, boxShadow: `0 6px 0 ${INK}`, borderRadius: 26, ...extra };
+export const neoCard = (_dark: boolean, extra: React.CSSProperties = {}): React.CSSProperties => ({
+  background: 'rgba(255,255,255,0.62)',
+  border: '1px solid rgba(77,102,83,0.12)',
+  boxShadow: '0 22px 70px rgba(47,67,52,0.10), inset 0 1px 0 rgba(255,255,255,0.8)',
+  borderRadius: 34,
+  backdropFilter: 'blur(18px)',
+  ...extra,
+});
 
 // Scene content ka common stage: captions upar, ticker neeche, dono se door.
 export const Stage: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
-  <div style={{ position: 'absolute', left: 60, right: 60, top: 560, bottom: 660, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', ...style }}>
+  <div style={{ position: 'absolute', left: 60, right: 60, top: 300, bottom: 430, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', ...style }}>
     {children}
   </div>
 );
