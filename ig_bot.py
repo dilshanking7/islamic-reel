@@ -720,7 +720,7 @@ KAHANI POORI AUR TARK WALI HO (sabse zaroori):
 Rules:
 - Sirf selected lane ke mutabiq topic rakho; har reel ko zabardasti dua + history ka mix mat banao. Chaar lanes mein meaningful variety ho.
 - Islamic history ke liye documented facts; Sunnah/dua ke liye reliable primary reference. Kisi bhi region ya shakhsiyat ko sirf isliye exclude mat karo ke woh India se bahar hai.
-- Har reel me kahani ke saath ek chhoti hadith ya dua ka matlab bhi shamil karo (jab tak pakka/source wala ho). Hadith mashhoor ho, source_note mein kitaab ka naam ho.
+- Dua ya hadith sirf tab include karo jab selected lane se naturally relevant ho aur source confidently known ho; har reel mein zabardasti mat jodo. Hadith mashhoor ho, source_note mein kitaab ka naam ho.
 - Hadees ya aayat ka zikr karo toh sirf mashhoor, pakki baat. Kitaab ka naam (jaise Sahih Bukhari, Sahih Muslim, Tirmidhi) source_note aur notes mein likho.
   Hadees ka number ya darja pakka na ho toh mat likho. Khud se alfaaz ghadh kar "hadees" mat kaho. Pakka na ho toh topic badal do.
 - Nabi Kareem ka zikr aaye toh adab se: pehli baar "Nabi Kareem sallallahu alaihi wasallam", phir "Nabi Kareem".
