@@ -548,7 +548,7 @@ def main():
     p_full = work / "p_full.wav"
     speech = process(raw, p_full, speed)
     if speech > cfg["target_max"] - head - tail:
-        extra = min(1.35, speech / (cfg["target_max"] - head - tail))
+        extra = min(1.65, speech / (cfg["target_max"] - head - tail))
         print(f"  lamba ({speech:.1f}s) -> voice {extra:.2f}x tez")
         speech = process(raw, p_full, speed * extra)
     elif speech < cfg["target_min"] - head - tail:
