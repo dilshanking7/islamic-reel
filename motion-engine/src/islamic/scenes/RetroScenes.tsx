@@ -34,7 +34,10 @@ export const HeroStampHook: React.FC<SceneProps> = ({ ui, t, fps, dark, stamp, a
               );
             })}
           </div>
-          <div style={{ marginTop: 40, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ marginTop: 18, display: 'flex', justifyContent: 'center' }}>
+            <TopicArt kind={art || 'dua'} color={pal.fg} accent={pal.accent} size={112} />
+          </div>
+          <div style={{ marginTop: 16, display: 'flex', justifyContent: 'center' }}>
             <GeometricDivider width={620} color={pal.line} accent={pal.accent} />
           </div>
         </div>
