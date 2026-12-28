@@ -80,10 +80,10 @@ export const SpotlightRevealCard: React.FC<SceneProps> = ({ ui, t, fps, dark, st
   const isArabic = !!ui.arabic;
   return (
     <Stage>
-      <div style={{ position: 'relative', width: 900, height: 700, overflow: 'hidden', borderRadius: 30, border: `2.5px solid ${dark ? 'rgba(255,255,255,0.22)' : INK}`, boxShadow: dark ? '0 6px 0 rgba(0,0,0,0.5)' : `0 6px 0 ${INK}` }}>
+      <div style={{ position: 'relative', width: 900, height: 700, overflow: 'hidden', borderRadius: 30, border: '1px solid rgba(77,102,83,0.14)', boxShadow: '0 18px 50px rgba(47,67,52,0.10)' }}>
         <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(560px 480px at 50% 34%, ${dark ? 'rgba(251,191,36,0.20)' : 'rgba(251,191,36,0.30)'}, transparent 70%)` }} />
-        <div style={{ position: 'absolute', top: -6, bottom: -6, left: 0, width: '54%', transform: `translateX(${left}%)`, background: dark ? '#111827' : INK, borderRight: '3px solid #FBBF24', zIndex: 2 }} />
-        <div style={{ position: 'absolute', top: -6, bottom: -6, right: 0, width: '54%', transform: `translateX(${right}%)`, background: dark ? '#111827' : INK, borderLeft: '3px solid #FBBF24', zIndex: 2 }} />
+        <div style={{ position: 'absolute', top: -6, bottom: -6, left: 0, width: '54%', transform: `translateX(${left}%)`, background: dark ? '#111827' : INK, borderRight: '1px solid rgba(255,255,255,0.36)', zIndex: 2 }} />
+        <div style={{ position: 'absolute', top: -6, bottom: -6, right: 0, width: '54%', transform: `translateX(${right}%)`, background: dark ? '#111827' : INK, borderLeft: '1px solid rgba(255,255,255,0.36)', zIndex: 2 }} />
         <div style={{ position: 'absolute', left: 40, right: 40, top: 70, bottom: 60, opacity: p, transform: `scale(${0.86 + 0.14 * p})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 44px' }}>
           {stamp ? <div style={{ position: 'absolute', top: 8, right: 8, transform: 'rotate(8deg)', padding: '8px 18px', border: `3px double ${dark ? GOLD : INK}`, borderRadius: 12, fontFamily: JAKARTA, fontWeight: 800, fontSize: 22, letterSpacing: 2, color: dark ? GOLD : INK, background: dark ? 'rgba(11,11,15,0.8)' : PAPER }}>{stamp}</div> : null}
           {isArabic ? (
@@ -183,7 +183,7 @@ export const InteractiveCtaPrompt: React.FC<SceneProps> = ({ ui, t, fps, dark, s
         <div style={{ fontFamily: JAKARTA, fontWeight: 800, fontSize: 74, textAlign: 'center', color: dark ? '#F9FAFB' : INK, marginBottom: 44, lineHeight: 1.12 }}>{ui.title || ui.text || 'Kya aap jaante hain?'}</div>
         <div style={neoCard(dark, { padding: '40px 38px' })}>
           <div style={{ display: 'flex', gap: 16, marginBottom: 34 }}>
-            <div style={{ width: 56, height: 56, borderRadius: 28, background: dark ? GOLD : INK, border: `2.5px solid ${dark ? 'rgba(255,255,255,0.3)' : INK}` }} />
+            <div style={{ width: 56, height: 56, borderRadius: 28, background: dark ? GOLD : INK, border: '1px solid rgba(77,102,83,0.14)' }} />
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 12, padding: '18px 26px', borderRadius: 999, border: `2.5px solid ${dark ? 'rgba(255,255,255,0.3)' : INK}`, background: dark ? 'rgba(255,255,255,0.05)' : PAPER }}>
               <span style={{ fontFamily: JAKARTA, fontWeight: 700, fontSize: 36, color: dark ? '#F9FAFB' : INK, letterSpacing: 3 }}>{typed}</span>
               <span style={{ width: 4, height: 40, background: dark ? GOLD : INK, opacity: Math.floor(t / 0.28) % 2 === 0 ? 1 : 0 }} />
