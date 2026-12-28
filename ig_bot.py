@@ -516,34 +516,10 @@ def lane_key(c):
 
 
 def choose_category(data):
-    stats = {}
-    for v in data["videos"]:
-        if isinstance(v, dict) and v.get("metrics"):
-            stats.setdefault(v.get("category"), []).append(score_of(v["metrics"]))
-    avg = {c: sum(s) / len(s) for c, s in stats.items()}
-    mx = max(avg.values()) if avg else 0
-    last = [v.get("category") for v in data["videos"][-2:] if isinstance(v, dict)]
-    pb = data.get("playbook") if isinstance(data.get("playbook"), dict) else {}
-    best = [str(x).strip().lower() for x in pb.get("best_lanes", []) if str(x).strip()]
-    avoid = [str(x).strip().lower() for x in pb.get("avoid_lanes", []) if str(x).strip()]
-    weights = []
-    for c in CATEGORIES:
-        if c in last:
-            w = 0.2
-        elif c in avg:
-            w = 1 + 3 * (avg[c] / mx if mx > 0 else 0)
-        else:
-            w = 2.0
-        k = lane_key(c)
-        if any(k.startswith(b) or b.startswith(k) for b in best):
-            w *= 2.0
-        if any(k.startswith(a) or a.startswith(k) for a in avoid):
-            w *= 0.3
-        weights.append(w)
-    if random.random() < 0.2:
-        pool = [c for c in CATEGORIES if c not in last] or CATEGORIES
-        return random.choice(pool)
-    return random.choices(CATEGORIES, weights)[0]
+    """Four Islamic lanes ko randomly rotate karo; recent lane repeat avoid karo."""
+    last = [lane_key(v.get("category", "")) for v in data.get("videos", [])[-2:] if isinstance(v, dict)]
+    pool = [c for c in CATEGORIES if lane_key(c) not in last] or list(CATEGORIES)
+    return random.choice(pool)
 
 
 def playbook_hint(data):
