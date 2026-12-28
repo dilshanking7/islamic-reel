@@ -54,7 +54,7 @@ def main():
 
     # frames
     tmp = Path(tempfile.mkdtemp())
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1,scale=270:-1", str(tmp / "f_%03d.png")])
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", "fps=1:start_time=0.25,scale=270:-1", str(tmp / "f_%03d.png")])
     frames = sorted(tmp.glob("f_*.png"))
     if len(frames) < 38:
         problems.append(f"sirf {len(frames)} frames nikle")
