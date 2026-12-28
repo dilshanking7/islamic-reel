@@ -62,7 +62,7 @@ def main():
     for i, f in enumerate(frames):
         im = Image.open(f).convert("RGB")
         w, h = im.size
-        content = im.crop((0, int(h * 0.17), w, int(h * 0.80)))          # badge se caption tak
+        content = im.crop((0, int(h * 0.10), w, int(h * 0.95)))          # card + captions dono; vertical layouts mein content neeche bhi hota hai
         std = sum(ImageStat.Stat(content).stddev) / 3
         q = content.quantize(colors=16).getcolors(100000)
         top = max(c for c, _ in q) / (content.size[0] * content.size[1])
