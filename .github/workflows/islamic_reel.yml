@@ -201,7 +201,7 @@ jobs:
                       positions[key] = len(merged)
                       merged.append(dict(item))
               data_dir.joinpath(name).write_text(
-                  json.dumps({"items": merged[-250:]}, ensure_ascii=False, indent=2) + "\\n",
+                  json.dumps({"items": merged[-250:]}, ensure_ascii=False, indent=2) + "\n",
                   encoding="utf-8",
               )
 
