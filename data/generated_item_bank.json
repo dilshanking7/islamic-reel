@@ -366,6 +366,75 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-hijri-origin",
+      "slug": "hijri-calendar-origin-umar",
+      "topic_title": "Hijri Calendar Ki Shuruat Kaise Hui?",
+      "lane": "islamic_calendar_occasion",
+      "kind": "fact",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "HIJRI",
+        "ISLAMICHISTORY"
+      ],
+      "sources": [
+        "Tarikh al-Tabari (Vol. 4, Events of 16 AH)",
+        "Al-Bidayah wan-Nihayah by Ibn Kathir (Vol. 7, 16 AH)",
+        "Sahih al-Bukhari: 3934"
+      ],
+      "hook": "Hijri calendar ki shuruat kisne aur kab ki?",
+      "question": "Kya aapko pehle yeh tareekh pata thi?",
+      "cta": "Aise tareekhi facts ke liye follow kijiye.",
+      "beats": [
+        {
+          "title": "Khat Par Tareekh Ka Masla",
+          "say": "San solah Hijri mein Abu Musa Ash'ari ne Caliph Umar ko tareekh ki pareshani likhi.",
+          "ui": {
+            "type": "quote",
+            "text": "Aapke khat aate hain par unpar saal darj nahi hota. - Abu Musa al-Ash'ari"
+          }
+        },
+        {
+          "title": "Sahaba Ki Mashwara Majlis",
+          "say": "Hazrat Umar ne tareekhi nizam tay karne ke liye sahaba ki majlis bulayi.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Sahaba ki shura majlis",
+              "Naya Islami saal tay karne par guftagu"
+            ]
+          }
+        },
+        {
+          "title": "Hijrah Bana Pehla Saal",
+          "say": "Hazrat Ali ne mashwara diya ki naye saal ka aaghaz Hijrat se kiya jaye.",
+          "ui": {
+            "type": "monogram",
+            "name": "Hazrat Ali ibn Abi Talib"
+          }
+        },
+        {
+          "title": "Pehla Mahina: Muharram",
+          "say": "Hazrat Uthman ke mashware se Muharram ko saal ka pehla mahina banaya gaya.",
+          "ui": {
+            "type": "timeline",
+            "events": [
+              "Hijrah: Saal ki buniyad",
+              "Muharram: Saal ka aaghaz"
+            ]
+          }
+        },
+        {
+          "title": "Qamari Nizam Ka Faisla",
+          "say": "Is tarah chaand par mabni Hijri calendar poori duniya mein raa'ij hua.",
+          "ui": {
+            "type": "number",
+            "value": "16 Hijri",
+            "label": "Umar (RA) ke daur mein Hijri calendar shuru hua"
+          }
+        }
+      ]
     }
   ]
 }

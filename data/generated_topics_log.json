@@ -98,5 +98,15 @@
     "template": "parchment-brown",
     "date": "2026-12-29",
     "generated_at": "2026-12-29T11:30:00.936204+00:00"
+  },
+  {
+    "title": "Hijri Calendar Ki Shuruat Kaise Hui?",
+    "slug": "hijri-calendar-origin-umar",
+    "id": "g-hijri-origin",
+    "lane": "islamic_calendar_occasion",
+    "kind": "fact",
+    "template": "noir-calligraphy",
+    "date": "2026-12-29",
+    "generated_at": "2026-12-29T17:40:53.539765+00:00"
   }
 ]

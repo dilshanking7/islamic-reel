@@ -142,6 +142,22 @@
    "template": "parchment-brown",
    "media_id": "18127725058948586",
    "media_type": "STORIES"
+  },
+  {
+   "date": "2026-12-29",
+   "item": "g-hijri-origin",
+   "kind": "fact",
+   "template": "noir-calligraphy",
+   "media_id": "18011700281794420",
+   "media_type": "REELS"
+  },
+  {
+   "date": "2026-12-29",
+   "item": "g-hijri-origin",
+   "kind": "fact",
+   "template": "noir-calligraphy",
+   "media_id": "18228749611344392",
+   "media_type": "STORIES"
   }
  ]
 }
