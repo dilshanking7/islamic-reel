@@ -219,6 +219,79 @@
           }
         }
       ]
+    },
+    {
+      "id": "s-paani-3saans",
+      "slug": "paani-peene-ki-sunnah",
+      "topic_title": "Paani Peene Ki Sunnah",
+      "lane": "prophetic_sunnah",
+      "kind": "sunnah",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "SUNNAH",
+        "PROPHETICSUNNAH",
+        "HADITH"
+      ],
+      "sources": [
+        "Sahih al-Bukhari: 5631",
+        "Sahih Muslim: 2028"
+      ],
+      "hook": "Paani peene ka yeh pyara Sunnah tarika jaante hain?",
+      "question": "Kya aap roz thehar kar paani peete hain?",
+      "cta": "Is pyari Sunnah ko rozana zaroor apnayein.",
+      "beats": [
+        {
+          "title": "Thehar Kar Peena",
+          "say": "Nabi Kareem paani ko kabhi bhi ek hi jhatke me poora nahi peete the.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Ek jhatke me peene ki mumaaniat",
+              "Thehar kar aaram se peene ka adab"
+            ]
+          }
+        },
+        {
+          "title": "Teen Saans Ki Sunnah",
+          "say": "Sahih Bukhari ki riwayat ke mutabiq, aap hamesha teen saanson me paani peete the.",
+          "ui": {
+            "type": "number",
+            "value": "3",
+            "label": "Saanson me thehar kar paani peena"
+          }
+        },
+        {
+          "title": "Bartan Se Bahar Saans",
+          "say": "Aap bartan ke bahar saans chhodte aur baith kar aaram se peena pasand farmate.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Bartan ke bahar saans lena",
+              "Baith kar sukoon se peena"
+            ]
+          }
+        },
+        {
+          "title": "Hadees Ki Hikmat",
+          "say": "Sahih Muslim ke mutabiq, aise thehar kar peena sehat aur hazme ke liye behtareen hai.",
+          "ui": {
+            "type": "quote",
+            "text": "Yeh pyas bujhane aur sehat ke liye sabse behtar hai. (Sahih Muslim: 2028)"
+          }
+        },
+        {
+          "title": "Sunnah Ke 3 Tareeqe",
+          "say": "Shuru me Bismillah padhein, dheere dheere piyein, aur aakhir me Allah ka shukr ada karein.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Pehle Bismillah padhein",
+              "Teen ghoont me piyein",
+              "Aakhir me Alhamdulillah kahein"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
