@@ -75,6 +75,74 @@
           }
         }
       ]
+    },
+    {
+      "id": "p-mariam-asturlabi",
+      "slug": "mariam-al-asturlabiya-astronomer",
+      "topic_title": "10th Century Ki Muslim Woman Astronomer!",
+      "lane": "women_in_knowledge",
+      "kind": "personality",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "WOMENINSCIENCE",
+        "MUSLIMSCHOLARS",
+        "HISTORY"
+      ],
+      "sources": [
+        "Ibn al-Nadim, Kitab al-Fihrist, Maqala 7, Fann 2"
+      ],
+      "hook": "10th century ki is Muslim woman scientist ko jaante ho?",
+      "question": "Kya aapne Mariam al-Asturlabiya ka naam pehle suna tha?",
+      "cta": "Aise azeem Muslim scientists ke baare mein zaroor jaanein!",
+      "beats": [
+        {
+          "title": "Taaron Ka Hisaab",
+          "say": "10th century mein taaron aur waqt ko napne wali Muslim scientist kaun thi? Unka naam tha Mariam al-Asturlabiya, jo Syria ke Aleppo shahar mein rehti thin.",
+          "ui": {
+            "type": "hook"
+          }
+        },
+        {
+          "title": "Astrolabe Ki Ustaad",
+          "say": "Astrolabe us daur ka pocket computer tha, jisse qiblah ka rukh, waqt aur sitaron ki position maloom hoti thi. Mariam is complex machine ko banane mein mahir thin.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Qiblah ki exact disha",
+              "Namaz ka waqt tay karna",
+              "Sitaron aur suraj ki position"
+            ]
+          }
+        },
+        {
+          "title": "Shandar Virasat",
+          "say": "Unke walid al-Ijli bhi mashhoor scientist the, jinhone Baghdad ke ustaad Nastulus se kaam seekha tha. Mariam ne apne walid se ye hunar seekh kar naye record banaye.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Walid al-Ijli se sikha",
+              "Baghdad ke Nastulus ka ilm",
+              "Aleppo mein astrolabes banaye"
+            ]
+          }
+        },
+        {
+          "title": "Shahi Darbar Ka Ehtiram",
+          "say": "Sayf al-Dawla jo Aleppo ke mashhoor ruler the, unhone Mariam ke hunar ko dekh kar apne shahi darbar mein unhein khas scientific kaam ki zimmedari di.",
+          "ui": {
+            "type": "number",
+            "value": "10th Century",
+            "label": "Sayf al-Dawla ke Darbar ki Astrolabe Maker"
+          }
+        },
+        {
+          "title": "Tarikh Ka Fakhr",
+          "say": "Ibn al-Nadim ne apni mashhoor kitaab Kitab al-Fihrist mein unka zikr ba-izzat tareeqe se kiya hai. Hamari tarikh aisi ba-ilm auraton se roshan rahi hai.",
+          "ui": {
+            "type": "cta"
+          }
+        }
+      ]
     }
   ]
 }

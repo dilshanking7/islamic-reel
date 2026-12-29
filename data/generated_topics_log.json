@@ -55,8 +55,18 @@
     "id": "g-bayt-al-hikmah",
     "lane": "world_history",
     "kind": "fact",
-    "template": "maroon-gold",
+    "template": "parchment-brown",
     "date": "2026-12-29",
     "generated_at": "2026-12-29T01:41:59.776308+00:00"
+  },
+  {
+    "title": "10th Century Ki Muslim Woman Astronomer!",
+    "slug": "mariam-al-asturlabiya-astronomer",
+    "id": "p-mariam-asturlabi",
+    "lane": "women_in_knowledge",
+    "kind": "personality",
+    "template": "midnight-silver",
+    "date": "2026-12-29",
+    "generated_at": "2026-12-29T02:26:45.009432+00:00"
   }
 ]
