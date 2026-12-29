@@ -104,11 +104,23 @@ def validate_item(it):
         errs.append("beats exactly 5 hone chahiye")
     if ARABIC_RE.search(it.get("hook", "")) or ARABIC_RE.search(it.get("question", "")):
         errs.append("hook/question mein Arabic script nahi")
+    spoken_parts = [str(it.get("hook", "")), str(it.get("question", "")), str(it.get("cta", ""))]
     for i, b in enumerate(it.get("beats", [])):
         if ARABIC_RE.search(b.get("say", "")):
             errs.append(f"beat {i+1}: 'say' mein Arabic nahi (TTS se Arabic/ayat mat padhwao)")
-        if len(b.get("say", "").split()) > 34:
-            errs.append(f"beat {i+1}: say bahut lamba (34 shabd tak)")
+        beat_words = len(str(b.get("say", "")).split())
+        if beat_words > 18:
+            errs.append(f"beat {i+1}: say bahut lamba ({beat_words} words; max 18)")
+        spoken_parts.append(str(b.get("say", "")))
+    total_spoken_words = sum(len(part.split()) for part in spoken_parts)
+    if total_spoken_words > 100:
+        errs.append(f"complete narration too long ({total_spoken_words} words; max 100)")
+    if len(str(it.get("hook", "")).split()) > 10:
+        errs.append("hook 1-2 sec ka hona chahiye (max 10 words)")
+    if len(str(it.get("question", "")).split()) > 10:
+        errs.append("closing question bahut lamba (max 10 words)")
+    if len(str(it.get("cta", "")).split()) > 9:
+        errs.append("CTA bahut lamba (max 9 words)")
         ui = b.get("ui", {})
         if ui.get("type") not in UI_TYPES:
             errs.append(f"beat {i+1}: ui.type galat")
@@ -358,7 +370,7 @@ def gemini_make_item(day, occasion, hist, cfg):
         + "STRICT CONTENT BLACKLIST: never make Qutb/Qutub Minar, Taj Mahal, Fatehpur Sikri, Indian Muslim-built monuments, Ajmer Sharif, Nizamuddin Dargah, Kichhauchha Sharif, any dargah/shrine/urs, or biographies of Khwaja Moinuddin Chishti, Nizamuddin Auliya, Makhdum Ashraf, Amir Khusrau or Maulana Azad the main topic. These have already been covered repeatedly. Do not rename or re-angle them.\n"
         + "NEVER repeat a published or drafted subject, central person, place, event, dua, invention or fact. A new title about the same entity is still a duplicate. Choose a different lane and different central entity.\n"
         + "Only reliable primary Islamic sources or reputable historical references. Include a non-empty sources array with precise Quran:ayah, hadith collection:number, or reputable book/reference. Never invent references, dates, quotes or virtues. If uncertain choose another topic.\n"
-        + "Roman Hinglish only in spoken say, <=34 words per beat. Exactly 5 beats. Hook is curious but not misleading; keep the opening hook concise (about 6-10 spoken words, roughly 1-2 seconds), immediately tied to this exact topic and its first visual. CTA must be a short, topic-specific closing line (about 5-9 spoken words), matching this reel topic and tone; never use a generic unrelated CTA. Return it as top-level cta. For dua include one arabic UI beat with exact Arabic, transliteration, meaning and source; spoken text stays Roman.\n"
+        + "Roman Hinglish only in spoken say. Exactly 5 beats. STRICT VIDEO LENGTH: keep the complete spoken narration (hook + all 5 beats + question + CTA) to 90-100 words TOTAL, not per section. Each beat must be 12-16 spoken words (18 absolute maximum); remove repetition, long explanations and filler. Hook is curious but not misleading, 6-9 spoken words (about 1-2 seconds), tied to the exact topic and first visual. Question 6-9 words. CTA 5-8 words, topic-specific and matching this reel tone. Return CTA as top-level cta. Never exceed the total word budget. For dua include one Arabic UI beat with exact Arabic, transliteration, meaning and source; spoken say stays Roman.\n"
         + "VISUAL MATCH IS MANDATORY: every beat UI must depict the exact same person, place, event, date or fact being spoken in that beat. Put real named entities and dates into UI text/items; never use unrelated generic filler. Cross-check historical claims and monument names against cited sources; do not confuse Delhi's Iron Pillar with an Ashokan Pillar.\n"
         + "UI SCHEMA: ui.type MUST be exactly one of hook, monogram, number, list, steps, timeline, quote, arabic, question, cta. Use list with items[], quote with text, number with value+label, monogram with name, timeline with events[], steps with steps[], or arabic with arabic+translit+meaning+source. Do not invent other UI type names.\n"
         + "Return JSON only: {\"id\":\"g-unique\",\"slug\":\"unique-slug\",\"topic_title\":\"title\",\"lane\":\"" + lane + "\",\"kind\":\"dua|fact|sunnah|personality\",\"hashtags\":[\"ISLAMICFACTS\"],\"sources\":[\"precise reference\"],\"hook\":\"...\",\"question\":\"...\",\"cta\":\"topic-specific CTA...\",\"beats\":[{\"title\":\"...\",\"say\":\"...\",\"ui\":{\"type\":\"list\",\"items\":[\"...\"]}}]}"
