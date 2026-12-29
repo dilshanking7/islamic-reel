@@ -126,6 +126,22 @@
    "template": "teal-sand",
    "media_id": "18108068633645309",
    "media_type": "STORIES"
+  },
+  {
+   "date": "2026-12-29",
+   "item": "g-haytham-optics",
+   "kind": "fact",
+   "template": "parchment-brown",
+   "media_id": "17971565751209080",
+   "media_type": "REELS"
+  },
+  {
+   "date": "2026-12-29",
+   "item": "g-haytham-optics",
+   "kind": "fact",
+   "template": "parchment-brown",
+   "media_id": "18127725058948586",
+   "media_type": "STORIES"
   }
  ]
 }

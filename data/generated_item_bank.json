@@ -292,6 +292,80 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-haytham-optics",
+      "slug": "ibn-al-haytham-father-of-optics-camera",
+      "topic_title": "Ibn al-Haytham Aur Camera Ki Ijaad",
+      "lane": "muslim_inventions_world",
+      "kind": "fact",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "MUSLIMSICENCE",
+        "OPTICS",
+        "HISTORYOFSCIENCE"
+      ],
+      "sources": [
+        "Ibn al-Haytham, Kitab al-Manazir (Book of Optics), 1011–1021 CE",
+        "A. I. Sabra, The Optics of Ibn al-Haytham, Warburg Institute, 1989"
+      ],
+      "hook": "Aapke camera ka concept kis scientist ne diya tha?",
+      "question": "Kya aap Ibn al-Haytham ki is discovery ko jaante the?",
+      "cta": "Aise tareekhi facts ke liye follow karein.",
+      "beats": [
+        {
+          "title": "Ibn al-Haytham",
+          "say": "Basra ke azeem scientist Ibn al-Haytham ne optics aur vision ki puri tareekh badal di.",
+          "ui": {
+            "type": "monogram",
+            "name": "Ibn al-Haytham (965–1040 CE)"
+          }
+        },
+        {
+          "title": "Puraani Galatfehmi",
+          "say": "Puraane dor me maana jaata tha ki aankh se roshni nikal kar cheezon par padti hai.",
+          "ui": {
+            "type": "quote",
+            "text": "Puraana Greek Nazariya: Aankh khud roshni bhejti hai"
+          }
+        },
+        {
+          "title": "Kitab al-Manazir",
+          "say": "Unhone apni Kitab al-Manazir me sabit kiya ki roshni cheezon se aankh tak aati hai.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Kitab al-Manazir (Book of Optics)",
+              "Experimental Method",
+              "Light Reflection Theory"
+            ]
+          }
+        },
+        {
+          "title": "Camera Obscura",
+          "say": "Unhone ek andhere kamre me duniya ka pehla pinhole camera yaani camera obscura banaya.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Al-Bayt al-Muthlim (Dark Room)",
+              "Chhota Surakh (Pinhole)",
+              "Ulti Tasveer (Inverted Image)"
+            ]
+          }
+        },
+        {
+          "title": "Modern Asar",
+          "say": "Isi tareekhi tajurbe ki buniyad par aaj ke modern cameras aur photographic lenses bane.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Camera Lenses",
+              "Photography",
+              "Modern Optics"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
