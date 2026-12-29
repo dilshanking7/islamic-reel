@@ -326,44 +326,64 @@ def parse_json_loose(text):
 
 
 def gemini(prompt, temperature=0.8):
+    """Bounded retry with Retry-After, exponential backoff and safe key rotation."""
     last_err = None
-    rotations = 0
-    attempt = 0
-    while attempt < 5:
-        attempt += 1
+    attempts = 0
+    max_attempts = 8
+    while attempts < max_attempts:
+        attempts += 1
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
         try:
-            r = requests.post(url, headers={"x-goog-api-key": gkey(), "Content-Type": "application/json"},
-                              json={"contents": [{"parts": [{"text": prompt}]}],
-                                    "generationConfig": {"responseMimeType": "application/json",
-                                                         "temperature": temperature}}, timeout=120)
-        except Exception as e:
+            r = requests.post(
+                url,
+                headers={"x-goog-api-key": gkey(), "Content-Type": "application/json"},
+                json={"contents": [{"parts": [{"text": prompt}]}],
+                      "generationConfig": {"responseMimeType": "application/json",
+                                           "temperature": temperature}},
+                timeout=(20, 120),
+            )
+        except requests.RequestException as e:
             last_err = e
-            print("Gemini network error:", str(e)[:120])
-            time.sleep(10)
+            print(f"Gemini network error (attempt {attempts}/{max_attempts}): {str(e)[:120]}")
+            if attempts >= max_attempts:
+                break
+            delay = min(60, 8 * (2 ** min(attempts - 1, 3))) + random.uniform(0, 2)
+            print(f"Gemini network retry in {delay:.1f}s.")
+            time.sleep(delay)
             continue
-        if r.status_code == 429 and rotations < len(GEMINI_KEYS) - 1 and rotate_key():
-            rotations += 1
-            attempt -= 1
-            continue
-        if r.status_code in (429, 500, 502, 503, 504):
-            print(f"Gemini busy ({r.status_code}), 20s ruk kar dobara...")
-            last_err = RuntimeError(f"Gemini {r.status_code}")
-            time.sleep(20)
-            continue
-        if r.status_code != 200:
-            print("Gemini error:", r.status_code, r.text[:400])
-            r.raise_for_status()
-        try:
-            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-            return parse_json_loose(text)
-        except Exception as e:
-            last_err = e
-            print(f"Gemini ka jawab padh nahi paye ({str(e)[:100]}), dobara maang rahe hain...")
-            temperature = max(0.3, temperature - 0.2)
-            time.sleep(3)
-    raise RuntimeError(f"Gemini se sahi jawab nahi mila: {last_err}")
 
+        if r.status_code == 200:
+            try:
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                return parse_json_loose(text)
+            except Exception as e:
+                last_err = e
+                print(f"Gemini JSON parse error (attempt {attempts}/{max_attempts}): {str(e)[:120]}")
+                temperature = max(0.3, temperature - 0.15)
+                if attempts < max_attempts:
+                    time.sleep(min(12, 2 * attempts))
+                    continue
+                break
+
+        if r.status_code in (429, 500, 502, 503, 504):
+            last_err = RuntimeError(f"Gemini HTTP {r.status_code}")
+            retry_after = r.headers.get("Retry-After", "")
+            try:
+                delay = min(90, max(1, float(retry_after)))
+            except (TypeError, ValueError):
+                delay = min(60, 8 * (2 ** min(attempts - 1, 3))) + random.uniform(0, 2)
+            if len(GEMINI_KEYS) > 1:
+                rotate_key()
+            print(f"Gemini temporary HTTP {r.status_code} (attempt {attempts}/{max_attempts}); retry in {delay:.1f}s.")
+            if attempts < max_attempts:
+                time.sleep(delay)
+                continue
+            break
+
+        print("Gemini non-retryable error:", r.status_code, r.text[:300])
+        r.raise_for_status()
+
+    raise RuntimeError(f"Gemini se response nahi mila after {attempts} attempts: {last_err}")
 
 # =====================================================================
 #  LEARNING: views ke hisaab se topic chunna
