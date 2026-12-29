@@ -1,3 +1,80 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "g-bayt-al-hikmah",
+      "slug": "baghdad-bayt-al-hikmah-house-of-wisdom",
+      "topic_title": "Baghdad ka Bayt al-Hikmah: Ilm ki sabse badi library!",
+      "lane": "world_history",
+      "kind": "fact",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "WORLDHISTORY",
+        "BAYTALHIKMAH",
+        "GOLDENAGE"
+      ],
+      "sources": [
+        "Jim Al-Khalili, 'The House of Wisdom: How Arabic Science Saved Ancient Knowledge' (Penguin, 2011)",
+        "Dimitri Gutas, 'Greek Thought, Arabic Culture: The Graeco-Arabic Translation Movement in Baghdad' (Routledge, 1998)"
+      ],
+      "hook": "Kya aapko pata hai Baghdad mein kitabon ke wazan ke barabar sona diya jaata tha?",
+      "question": "Kya aap jante hain Algebra ka lafz kis kitaab se aaya hai?",
+      "beats": [
+        {
+          "title": "Baghdad Ka Khazana",
+          "say": "Baghdad mein 8th century mein ek aisi grand library bani, jahan scholars ko unke translation ke barabar sonaa milta tha. Iska naam tha Bayt al-Hikmah.",
+          "ui": {
+            "type": "monogram",
+            "name": "Bayt al-Hikmah"
+          }
+        },
+        {
+          "title": "Ilm Ka Global Hub",
+          "say": "Abbasid Caliph Harun al-Rashid aur Al-Ma'mun ne Greek, Sanskrit aur Persian ke anmol manuscripts mangwaye aur Baghdad ko duniya ka sabse bada intellectual markaz banaya.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Caliph Harun al-Rashid",
+              "Caliph Al-Ma'mun",
+              "Greek, Sanskrit aur Persian Texts",
+              "Baghdad Translation Movement"
+            ]
+          }
+        },
+        {
+          "title": "Kitabon Ke Barabar Sona",
+          "say": "Hunayn ibn Ishaq jaise mashhoor scholar jab kisi badi book ka Arabic tarjuma karte, toh Caliph unhe us kitaab ke wazan ke barabar shuddh sonaa inaam dete the.",
+          "ui": {
+            "type": "quote",
+            "text": "Hunayn ibn Ishaq ko har translated kitaab ke wazan ke barabar sonaa toul kar milta tha."
+          }
+        },
+        {
+          "title": "Science Aur Maths Ka Janam",
+          "say": "Yahin par Al-Khwarizmi ne Algebra ki shuruaat ki aur Hindu-Arabic numerals ko aage badhaya, jisne aage chal kar poori modern duniya ki mathematics badal di.",
+          "ui": {
+            "type": "timeline",
+            "events": [
+              {
+                "year": "c. 820 CE",
+                "event": "Al-Khwarizmi ne 'Kitab al-Jabr' likh kar Algebra banaya"
+              },
+              {
+                "year": "c. 850 CE",
+                "event": "Al-Kindi ne Greek philosophy aur scientific method par kaam kiya"
+              }
+            ]
+          }
+        },
+        {
+          "title": "1258 Ka Sadma Aur Virasat",
+          "say": "1258 mein Mongol hamle ke dauran yeh azeem library tabah hui, lekin iske bachaye gaye ilm ne aage chalkar European Renaissance ko roshni dikhayi.",
+          "ui": {
+            "type": "number",
+            "value": "1258 CE",
+            "label": "Mongol Siege of Baghdad"
+          }
+        }
+      ]
+    }
+  ]
 }

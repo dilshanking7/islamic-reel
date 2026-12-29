@@ -48,5 +48,15 @@
     "template": "parchment-brown",
     "date": "2026-12-29",
     "generated_at": "2026-12-29T01:34:56.797549+00:00"
+  },
+  {
+    "title": "Baghdad ka Bayt al-Hikmah: Ilm ki sabse badi library!",
+    "slug": "baghdad-bayt-al-hikmah-house-of-wisdom",
+    "id": "g-bayt-al-hikmah",
+    "lane": "world_history",
+    "kind": "fact",
+    "template": "parchment-brown",
+    "date": "2026-12-29",
+    "generated_at": "2026-12-29T01:41:59.776308+00:00"
   }
 ]
