@@ -439,7 +439,8 @@ def build_scenes(it, cfg):
             ui["monogram"] = it.get("monogram", "".join(w[0] for w in ui["name"].split()[:2]).upper())
         sc.append({"title": b["title"], "say": b["say"], "ui": ui})
     sc.append({"title": "Aapka Jawab", "say": it["question"], "ui": {"type": "question", "text": it["question"]}})
-    cta = str(it.get("cta") or "Is baat ko yaad rakhein aur share karein.").strip()\n    sc.append({"title": "Aage Badhayein", "say": cta, "ui": {"type": "cta", "title": cta, "handle": cfg["handle"]}})
+    cta = str(it.get("cta") or "Is baat ko yaad rakhein aur share karein.").strip()
+    sc.append({"title": "Aage Badhayein", "say": cta, "ui": {"type": "cta", "title": cta, "handle": cfg["handle"]}})
     return sc
 
 
