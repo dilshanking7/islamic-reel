@@ -27,7 +27,7 @@ on:
         type: boolean
         default: true
       approval:
-        description: "manual = post nahi hoga; auto = QA pass par Instagram Story post"
+        description: "manual = post nahi hoga; auto = QA pass par Instagram Reel + Story post"
         type: choice
         options: [auto, manual]
         default: manual
@@ -101,7 +101,7 @@ jobs:
             motion-engine/src/data/timeline.islamic.generated.json
           retention-days: 7
 
-      - name: Auto-publish Instagram Story
+      - name: Auto-publish Instagram Reel + Story
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -109,7 +109,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           # Code pushes always render + QA only. Never publish from a code commit.
           NO_POST: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)) && '1' || '' }}
-          # Only scheduled runs may auto-publish; manual runs and code pushes stay manual.
+          # Scheduled runs auto-publish both formats; manual runs require explicit auto approval.
           APPROVAL: ${{ github.event_name == 'schedule' && (vars.APPROVAL_MODE || 'auto') || (github.event_name == 'workflow_dispatch' && inputs.approval || 'manual') }}
         run: python motion-engine/scripts/post_islamic.py motion-engine/out/islamic_reel.mp4
 
