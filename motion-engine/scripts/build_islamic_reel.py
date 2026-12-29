@@ -464,7 +464,7 @@ def tts_real(transcript, out_wav):
     import ig_bot as bot
     # Har daily run mein ek hi Indian narrator/accent ka explicit style lock.
     if isinstance(getattr(bot, "CFG", None), dict):
-        bot.CFG["tts_style_prefix"] = (\
+        bot.CFG["tts_style_prefix"] = (
             "Speak as one consistent Indian male narrator in natural Indian Hindi/Hinglish. "
             "Use native Indian pronunciation for Hindi and English words, a calm conversational "
             "delivery and a slightly relaxed pace. Do not switch accent or voice style."
