@@ -34,6 +34,7 @@ BANK = ENGINE / "content" / "bank.json"
 HISTORY = ROOT / "data" / "islamic_history.json"
 COACH = ROOT / "data" / "coach.json"
 GENERATED_LOG = ROOT / "data" / "generated_topics_log.json"
+VERIFIED_BANK = ROOT / "data" / "generated_item_bank.json"
 AUDIO = ENGINE / "public" / "audio"
 TIMELINE = ENGINE / "src" / "data" / "timeline.islamic.generated.json"
 META = ENGINE / "out" / "islamic_meta.json"
@@ -240,6 +241,81 @@ def log_generated_topic(item, day, lane, template=None):
         rows.append(row)
     GENERATED_LOG.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
 
+def load_verified_items():
+    """Load previously validated Gemini items as reusable, non-published fallback."""
+    try:
+        data = json.loads(VERIFIED_BANK.read_text(encoding="utf-8"))
+        rows = data if isinstance(data, list) else data.get("items", [])
+    except (OSError, ValueError, TypeError):
+        return []
+    good, seen = [], set()
+    for item in rows:
+        if not isinstance(item, dict):
+            continue
+        item_id = str(item.get("id", "")).strip()
+        if not item_id or item_id in seen or validate_item(item):
+            continue
+        seen.add(item_id)
+        good.append(item)
+    return good
+
+
+def save_verified_item(item):
+    """Persist complete validated content for future Gemini-outage fallback."""
+    VERIFIED_BANK.parent.mkdir(parents=True, exist_ok=True)
+    rows = load_verified_items()
+    item_id = str(item.get("id", "")).strip()
+    if not item_id:
+        return
+    for index, row in enumerate(rows):
+        if str(row.get("id", "")) == item_id:
+            rows[index] = item
+            break
+    else:
+        rows.append(item)
+    VERIFIED_BANK.write_text(
+        json.dumps({"items": rows[-250:]}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def repair_generated_ui(item):
+    """Repair only unsupported UI envelopes; never rewrite the spoken fact."""
+    repairs = []
+    for index, beat in enumerate(item.get("beats", [])):
+        if not isinstance(beat, dict):
+            raise ValueError(f"beat {index + 1} is not an object")
+        ui = beat.get("ui")
+        if not isinstance(ui, dict):
+            ui = {}
+            beat["ui"] = ui
+        kind = str(ui.get("type", "")).strip().lower()
+        if kind in UI_TYPES:
+            continue
+        if all(str(ui.get(k, "")).strip() for k in ("arabic", "translit", "meaning", "source")):
+            kind = "arabic"
+        elif ui.get("name"):
+            kind = "monogram"
+        elif ui.get("value") is not None:
+            kind = "number"
+        elif isinstance(ui.get("steps"), list) and ui["steps"]:
+            kind = "steps"
+        elif isinstance(ui.get("events"), list) and ui["events"]:
+            kind = "timeline"
+        elif isinstance(ui.get("items"), list) and ui["items"]:
+            kind = "list"
+        elif ui.get("text") or ui.get("quote"):
+            kind = "quote"
+            ui.setdefault("text", str(ui.get("quote", beat.get("say", ""))))
+        else:
+            kind = "quote"
+            ui = {"type": kind, "text": str(beat.get("say", ""))}
+            beat["ui"] = ui
+        ui["type"] = kind
+        repairs.append(f"beat {index + 1}: mapped invalid UI type to {kind}")
+    return repairs
+
+
 def gemini_make_item(day, occasion, hist, cfg):
     """Generate a fresh, source-backed topic on every normal run."""
     import ig_bot as bot
@@ -284,6 +360,7 @@ def gemini_make_item(day, occasion, hist, cfg):
         + "Only reliable primary Islamic sources or reputable historical references. Include a non-empty sources array with precise Quran:ayah, hadith collection:number, or reputable book/reference. Never invent references, dates, quotes or virtues. If uncertain choose another topic.\n"
         + "Roman Hinglish only in spoken say, <=34 words per beat. Exactly 5 beats. Hook is curious but not misleading. For dua include one arabic UI beat with exact Arabic, transliteration, meaning and source; spoken text stays Roman.\n"
         + "VISUAL MATCH IS MANDATORY: every beat UI must depict the exact same person, place, event, date or fact being spoken in that beat. Put real named entities and dates into UI text/items; never use unrelated generic filler. Cross-check historical claims and monument names against cited sources; do not confuse Delhi's Iron Pillar with an Ashokan Pillar.\n"
+        + "UI SCHEMA: ui.type MUST be exactly one of hook, monogram, number, list, steps, timeline, quote, arabic, question, cta. Use list with items[], quote with text, number with value+label, monogram with name, timeline with events[], steps with steps[], or arabic with arabic+translit+meaning+source. Do not invent other UI type names.\n"
         + "Return JSON only: {\"id\":\"g-unique\",\"slug\":\"unique-slug\",\"topic_title\":\"title\",\"lane\":\"" + lane + "\",\"kind\":\"dua|fact|sunnah|personality\",\"hashtags\":[\"ISLAMICFACTS\"],\"sources\":[\"precise reference\"],\"hook\":\"...\",\"question\":\"...\",\"beats\":[{\"title\":\"...\",\"say\":\"...\",\"ui\":{\"type\":\"list\",\"items\":[\"...\"]}}]}"
     )
     for attempt in range(3):
@@ -322,10 +399,14 @@ def gemini_make_item(day, occasion, hist, cfg):
                 similarity = difflib.SequenceMatcher(None, title_norm, prev_norm).ratio()
                 if title_norm == prev_norm or similarity >= 0.76 or overlap >= 0.55:
                     raise ValueError("topic title duplicates or closely resembles a recent draft")
+            ui_repairs = repair_generated_ui(it)
+            for repair in ui_repairs:
+                print("UI schema repair:", repair)
             errs = validate_item(it)
             if errs: raise ValueError("; ".join(errs))
+            save_verified_item(it)
             log_generated_topic(it, day, lane)
-            print("Gemini fresh topic ready: " + it["topic_title"] + " [" + lane + "]")
+            print("Gemini fresh topic ready and saved to verified bank: " + it["topic_title"] + " [" + lane + "]")
             return it
         except Exception as e:
             print("Gemini generation/verification failed (attempt " + str(attempt + 1) + "): " + str(e)[:180])
@@ -569,8 +650,13 @@ def main():
     try:
         items = load_bank(os.environ.get("REQUIRE_REVIEWED") == "1")
     except (Exception, SystemExit) as e:
-        print("Bank fallback unavailable:", str(e)[:160])
+        print("Static bank fallback unavailable:", str(e)[:160])
         items = []
+    verified_items = load_verified_items()
+    if verified_items:
+        known = {str(x.get("id", "")) for x in items}
+        items.extend(x for x in verified_items if str(x.get("id", "")) not in known)
+        print(f"Verified generated fallback bank: {len(verified_items)} item(s) loaded.")
     occasion = upcoming_occasion(day)
     it = None
     if not a.item and os.environ.get("NO_GEMINI", "") != "1":
@@ -587,8 +673,13 @@ def main():
             if not items: raise SystemExit("Gemini generation failed and bank.json fallback is unavailable.")
             posted_ids = {str(p.get("item", "")) for p in hist.get("posts", [])}
             blocked_lanes = {"india-places", "india-sufi"}
-            blocked_terms = ("qutb", "qutub", "taj mahal", "fatehpur sikri", "ajmer sharif", "nizamuddin", "khwaja", "garib nawaz", "makhdum", "amir khusrau", "dargah", "urs", "sufi")
-            pool = [x for x in items if str(x.get("id", "")) not in posted_ids and x.get("lane") not in blocked_lanes and not any(term in json.dumps(x, ensure_ascii=False).lower() for term in blocked_terms)]
+            blocked_terms = ("qutb", "qutub", "taj mahal", "fatehpur sikri", "ajmer sharif", "nizamuddin", "khwaja", "garib nawaz", "makhdum", "amir khusrau", "dargah", "urs", "sufi shrine", "maulana azad")
+            pool = [
+                x for x in items
+                if str(x.get("id", "")) not in posted_ids
+                and x.get("lane") not in blocked_lanes
+                and not any(term in json.dumps(x, ensure_ascii=False).lower() for term in blocked_terms)
+            ]
             if not pool: raise SystemExit("No fresh, eligible bank topic remains. Refusing to repost old topics; a new verified Gemini topic is required.")
             it = pick_item(pool, hist, cfg, day, "")
     tpl = pick_template(hist, cfg, day, a.template, ids)
