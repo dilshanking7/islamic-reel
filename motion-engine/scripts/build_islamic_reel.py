@@ -462,6 +462,13 @@ def assign_scene_types(scenes, seed):
 # artifacts nahi aate, aur awaaz ek hi style/lagataar rehti hai.
 def tts_real(transcript, out_wav):
     import ig_bot as bot
+    # Har daily run mein ek hi Indian narrator/accent ka explicit style lock.
+    if isinstance(getattr(bot, "CFG", None), dict):
+        bot.CFG["tts_style_prefix"] = (\
+            "Speak as one consistent Indian male narrator in natural Indian Hindi/Hinglish. "
+            "Use native Indian pronunciation for Hindi and English words, a calm conversational "
+            "delivery and a slightly relaxed pace. Do not switch accent or voice style."
+        )
     clean = "\n".join(bot.clean_for_tts(x) for x in transcript.splitlines() if x.strip())
     if not bot.tts_gemini(clean, str(out_wav)):
         raise SystemExit("TTS fail")
