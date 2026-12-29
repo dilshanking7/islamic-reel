@@ -66,7 +66,7 @@ SCENE_TYPES = ["HeroStampHook", "BentoUnlockGrid", "SpotlightRevealCard", "Anima
 def load_cfg():
     cfg = {
         "handle": "@dilshan.islamicfacts",
-        "voice_speed": 1.12,
+        "voice_speed": 1.03,
         "target_min": 40.0,
         "target_max": 45.0,
         "head": 0.12,
@@ -358,10 +358,10 @@ def gemini_make_item(day, occasion, hist, cfg):
         + "STRICT CONTENT BLACKLIST: never make Qutb/Qutub Minar, Taj Mahal, Fatehpur Sikri, Indian Muslim-built monuments, Ajmer Sharif, Nizamuddin Dargah, Kichhauchha Sharif, any dargah/shrine/urs, or biographies of Khwaja Moinuddin Chishti, Nizamuddin Auliya, Makhdum Ashraf, Amir Khusrau or Maulana Azad the main topic. These have already been covered repeatedly. Do not rename or re-angle them.\n"
         + "NEVER repeat a published or drafted subject, central person, place, event, dua, invention or fact. A new title about the same entity is still a duplicate. Choose a different lane and different central entity.\n"
         + "Only reliable primary Islamic sources or reputable historical references. Include a non-empty sources array with precise Quran:ayah, hadith collection:number, or reputable book/reference. Never invent references, dates, quotes or virtues. If uncertain choose another topic.\n"
-        + "Roman Hinglish only in spoken say, <=34 words per beat. Exactly 5 beats. Hook is curious but not misleading. For dua include one arabic UI beat with exact Arabic, transliteration, meaning and source; spoken text stays Roman.\n"
+        + "Roman Hinglish only in spoken say, <=34 words per beat. Exactly 5 beats. Hook is curious but not misleading; keep the opening hook concise (about 6-10 spoken words, roughly 1-2 seconds), immediately tied to this exact topic and its first visual. CTA must be a short, topic-specific closing line (about 5-9 spoken words), matching this reel topic and tone; never use a generic unrelated CTA. Return it as top-level cta. For dua include one arabic UI beat with exact Arabic, transliteration, meaning and source; spoken text stays Roman.\n"
         + "VISUAL MATCH IS MANDATORY: every beat UI must depict the exact same person, place, event, date or fact being spoken in that beat. Put real named entities and dates into UI text/items; never use unrelated generic filler. Cross-check historical claims and monument names against cited sources; do not confuse Delhi's Iron Pillar with an Ashokan Pillar.\n"
         + "UI SCHEMA: ui.type MUST be exactly one of hook, monogram, number, list, steps, timeline, quote, arabic, question, cta. Use list with items[], quote with text, number with value+label, monogram with name, timeline with events[], steps with steps[], or arabic with arabic+translit+meaning+source. Do not invent other UI type names.\n"
-        + "Return JSON only: {\"id\":\"g-unique\",\"slug\":\"unique-slug\",\"topic_title\":\"title\",\"lane\":\"" + lane + "\",\"kind\":\"dua|fact|sunnah|personality\",\"hashtags\":[\"ISLAMICFACTS\"],\"sources\":[\"precise reference\"],\"hook\":\"...\",\"question\":\"...\",\"beats\":[{\"title\":\"...\",\"say\":\"...\",\"ui\":{\"type\":\"list\",\"items\":[\"...\"]}}]}"
+        + "Return JSON only: {\"id\":\"g-unique\",\"slug\":\"unique-slug\",\"topic_title\":\"title\",\"lane\":\"" + lane + "\",\"kind\":\"dua|fact|sunnah|personality\",\"hashtags\":[\"ISLAMICFACTS\"],\"sources\":[\"precise reference\"],\"hook\":\"...\",\"question\":\"...\",\"cta\":\"topic-specific CTA...\",\"beats\":[{\"title\":\"...\",\"say\":\"...\",\"ui\":{\"type\":\"list\",\"items\":[\"...\"]}}]}"
     )
     for attempt in range(3):
         try:
@@ -439,7 +439,7 @@ def build_scenes(it, cfg):
             ui["monogram"] = it.get("monogram", "".join(w[0] for w in ui["name"].split()[:2]).upper())
         sc.append({"title": b["title"], "say": b["say"], "ui": ui})
     sc.append({"title": "Aapka Jawab", "say": it["question"], "ui": {"type": "question", "text": it["question"]}})
-    sc.append({"title": "Follow Karo", "say": cfg["cta_say"], "ui": {"type": "cta", "title": cfg["cta_title"], "handle": cfg["handle"]}})
+    cta = str(it.get("cta") or "Is baat ko yaad rakhein aur share karein.").strip()\n    sc.append({"title": "Aage Badhayein", "say": cta, "ui": {"type": "cta", "title": cta, "handle": cfg["handle"]}})
     return sc
 
 
@@ -705,8 +705,8 @@ def main():
     p_full = work / "p_full.wav"
     speech = process(raw, p_full, speed)
     if speech > cfg["target_max"] - head - tail:
-        extra = min(1.65, speech / (cfg["target_max"] - head - tail))
-        print(f"  lamba ({speech:.1f}s) -> voice {extra:.2f}x tez")
+        extra = min(1.08, speech / (cfg["target_max"] - head - tail))
+        print(f"  lamba ({speech:.1f}s) -> sirf halka timing adjustment {extra:.2f}x")
         speech = process(raw, p_full, speed * extra)
     elif speech < cfg["target_min"] - head - tail:
         slow = max(0.85, speech / (cfg["target_min"] - head - tail))
