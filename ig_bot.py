@@ -50,15 +50,16 @@ DEFAULT_CFG = {
     "cta_text_backup": "Aisi aur videos ke liye page ko follow karein, comment mein apni baat zaroor likhein aur ye reel kisi ko bhi share kar dein.",
     "ambient_fallback": False,         # True = asli music na ho tab banawati music (iski wajah se hiss aa sakti hai)
     "thumb_offset_ms": 1500,           # Reel ka cover is millisecond wale frame se banega
-    "tts_style_prefix": "",            # khaali rakho (normal awaaz). Likhne par TTS us andaz mein bolega
+    "tts_style_prefix": "Speak as one consistent Indian male narrator in natural Indian Hindi/Hinglish. Use native Indian pronunciation for every Hindi and English word, a calm conversational delivery, and a slightly relaxed pace. Do not switch accent or voice style.", # consistent Indian narration style
     "hashtags_max": 12,
     "gate_keyword": "NOTES",
     "music_volume": 0.09,
     "theme": "random",                # "random" = har video alag rang, ya emerald/maroon/midnight/brown/plum
     "animation": True,
     "voice_speed": 1.05,
-    "voice_style": ("an expressive, warm, adult male storyteller with natural emotion, "
-                    "slightly fast and lively pace, clear Hindi-English (Hinglish) pronunciation"),
+    "voice_style": ("a consistent warm Indian male narrator, natural Indian Hindi/Hinglish accent, "
+                    "clear native-sounding Hindi pronunciation, calm conversational storytelling, "
+                    "slightly relaxed pace, no foreign or exaggerated English accent"),
     "voice_backup": "skip",
     "tts_gap": 10,
     "sticker_mode": "multi",           # "multi" = scene ke bhaav ke hisaab se alag-alag character, "single" = ek hi
