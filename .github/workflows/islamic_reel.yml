@@ -123,7 +123,7 @@ jobs:
           # Keep this run's generated JSON outside the checkout. Other scheduled
           # runs may have added the same files since this run started.
           STATE_DIR="$(mktemp -d)"
-          for file in generated_topics_log.json islamic_history.json; do
+          for file in generated_topics_log.json generated_item_bank.json islamic_history.json; do
             if [ -f "data/$file" ]; then cp "data/$file" "$STATE_DIR/$file"; fi
           done
 
@@ -177,6 +177,34 @@ jobs:
                   encoding="utf-8",
               )
 
+          # Merge complete verified Gemini items by stable ID, preserving
+          # fallback content from concurrent scheduled runs.
+          name = "generated_item_bank.json"
+          local = read_json(state / name)
+          remote = read_json(data_dir / name)
+          if local is not None or remote is not None:
+              def item_rows(value):
+                  if isinstance(value, list):
+                      return value
+                  if isinstance(value, dict):
+                      return value.get("items", [])
+                  return []
+              merged = []
+              positions = {}
+              for item in item_rows(remote) + item_rows(local):
+                  if not isinstance(item, dict) or not item.get("id"):
+                      continue
+                  key = str(item["id"])
+                  if key in positions:
+                      merged[positions[key]].update(item)
+                  else:
+                      positions[key] = len(merged)
+                      merged.append(dict(item))
+              data_dir.joinpath(name).write_text(
+                  json.dumps({"items": merged[-250:]}, ensure_ascii=False, indent=2) + "\\n",
+                  encoding="utf-8",
+              )
+
           # Merge posted Story history by media ID (fallback: date/item/template),
           # so simultaneous runs cannot overwrite one another's records.
           name = "islamic_history.json"
@@ -204,7 +232,7 @@ jobs:
               )
           PY
 
-            git add data/generated_topics_log.json data/islamic_history.json
+            git add data/generated_topics_log.json data/generated_item_bank.json data/islamic_history.json
             if git diff --cached --quiet; then
               echo "No generated history changes to save"
               PUSHED=1
