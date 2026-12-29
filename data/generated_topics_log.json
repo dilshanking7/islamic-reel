@@ -55,7 +55,7 @@
     "id": "g-bayt-al-hikmah",
     "lane": "world_history",
     "kind": "fact",
-    "template": "parchment-brown",
+    "template": "maroon-gold",
     "date": "2026-12-29",
     "generated_at": "2026-12-29T01:41:59.776308+00:00"
   },
@@ -68,5 +68,15 @@
     "template": "midnight-silver",
     "date": "2026-12-29",
     "generated_at": "2026-12-29T02:26:45.009432+00:00"
+  },
+  {
+    "title": "Shehad kabhi kharab kyun nahi hota?",
+    "slug": "honey-eternal-shelf-life-science",
+    "id": "g-honey-science",
+    "lane": "science_nature",
+    "kind": "fact",
+    "template": "midnight-silver",
+    "date": "2026-12-29",
+    "generated_at": "2026-12-29T02:44:51.120265+00:00"
   }
 ]

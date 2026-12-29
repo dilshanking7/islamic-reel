@@ -143,6 +143,82 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-honey-science",
+      "slug": "honey-eternal-shelf-life-science",
+      "topic_title": "Shehad kabhi kharab kyun nahi hota?",
+      "lane": "science_nature",
+      "kind": "fact",
+      "hashtags": [
+        "SCIENCEFACTS",
+        "HONEYSCIENCE",
+        "NATUREFACTS",
+        "DIDYOUKNOW"
+      ],
+      "sources": [
+        "Smithsonian Magazine: The Science Behind Honey's Eternal Shelf Life (2013)",
+        "Journal of Food Science, National Honey Board Chemical Composition Data"
+      ],
+      "hook": "Kiya aap jaante hain shehad kabhi kharab nahi hota?",
+      "question": "Kya aapko shehad ka yeh scientific raaz pata tha?",
+      "cta": "Aise rochak scientific facts ke liye abhi follow kijiye!",
+      "beats": [
+        {
+          "title": "3000 Saal Purani Khoj",
+          "say": "Archaeologists ko Misr ke qadimi maqbaron se 3000 saal purana khaane laayak shehad mila tha.",
+          "ui": {
+            "type": "number",
+            "value": "3000+",
+            "label": "Saal Purana Edible Shehad"
+          }
+        },
+        {
+          "title": "Nami Ki Kami",
+          "say": "Iska pehla raaz hai paani ki sakht kami, jisse bacteria zinda nahi reh paate.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Low Moisture (<18%)",
+              "High Sugar Concentration",
+              "Bacteria Dehydration"
+            ]
+          }
+        },
+        {
+          "title": "Madhumakkhi Ka Enzyme",
+          "say": "Madhumakkhiyan isme glucose oxidase enzyme jodti hain, jo hydrogen peroxide banakar bacteria maarta hai.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Enzyme: Glucose Oxidase",
+              "Chemical: Hydrogen Peroxide",
+              "Natural Antibacterial Shield"
+            ]
+          }
+        },
+        {
+          "title": "Tezaabi Khasiyat",
+          "say": "Shehad ka high acid level kisi bhi tarah ke fungi ko panapne nahi deta.",
+          "ui": {
+            "type": "number",
+            "value": "pH 3.2 - 4.5",
+            "label": "High Acidity Stops Microbes"
+          }
+        },
+        {
+          "title": "Hamesha Ke Liye Mehfooz",
+          "say": "Airtight dabbe mein band shehad hazaron saal baad bhi bilkul kharab nahi hota.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Airtight Container",
+              "Zero Moisture Absorption",
+              "Infinite Shelf Life"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
