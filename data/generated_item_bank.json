@@ -600,6 +600,83 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-yusra-reflection",
+      "slug": "quran-reflection-inna-maal-usri-yusra",
+      "topic_title": "Mushkil Ke Saath Aasaani: Surah Ash-Sharh Ka Raaz",
+      "lane": "quran_reflection",
+      "kind": "fact",
+      "hashtags": [
+        "QURANREFLECTION",
+        "ISLAMICFACTS",
+        "TAFSIR",
+        "SURAHSHARH"
+      ],
+      "sources": [
+        "Quran 94:5-6 (Surah Ash-Sharh)",
+        "Tafsir Ibn Kathir (Surah Ash-Sharh 94:5-6, commentary of Ibn Abbas)"
+      ],
+      "hook": "Har mushkil ke baad nahi, saath aasaani hai!",
+      "question": "Kya aapne mushkil ke dauran yeh raahat mehsoos ki?",
+      "cta": "Aise roohani Quranic paigham ke liye follow karein.",
+      "beats": [
+        {
+          "title": "Aayat Ki Basharat",
+          "say": "Surah Ash-Sharh mein Allah farmata hai, beshak har taqleef ke saath aasaani hai.",
+          "ui": {
+            "type": "quote",
+            "text": "Surah Ash-Sharh (94:5-6): Inna ma'al 'usri yusra"
+          }
+        },
+        {
+          "title": "Lafz Ma'a Ka Raaz",
+          "say": "Quran mein lafz 'ba'da' yaani baad nahi, balki 'ma'a' yaani saath istemal hua hai.",
+          "ui": {
+            "type": "arabic",
+            "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+            "translit": "Fa inna ma'al 'usri yusra",
+            "meaning": "Beshak har mushkil ke saath aasaani hai",
+            "source": "Surah Ash-Sharh 94:5"
+          }
+        },
+        {
+          "title": "Al-Usr Ki Haqeeqat",
+          "say": "Arabic grammar ke mutabiq 'Al-Usr' ek makhsoos aur mehdood mushkil ko zahir karta hai.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Al-Usr: Definite Noun",
+              "Ek mehdood mushkil",
+              "Hamesha aarzi daur"
+            ]
+          }
+        },
+        {
+          "title": "Yusra Ki Wusat",
+          "say": "Jabki lafz 'Yusra' nakirah hai, yaani ek mushkil ke muqable an-ginat aasaaniyan hain.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Yusra: Indefinite Noun",
+              "Beshumaar aasaaniyan",
+              "Har simt se naye raaste"
+            ]
+          }
+        },
+        {
+          "title": "Momin Ka Yaqeen",
+          "say": "Isliye aazmaish aate hi yaqeen rakhein, Allah ne raahat bhi saath rakhi hai.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Sabr ikhtiyar karein",
+              "Chhupi aasaani pehchanein",
+              "Kamyabi ka yaqeen rakhein"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

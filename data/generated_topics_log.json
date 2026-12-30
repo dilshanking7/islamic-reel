@@ -128,5 +128,15 @@
     "template": "emerald-gold",
     "date": "2026-12-30",
     "generated_at": "2026-12-30T11:12:17.981109+00:00"
+  },
+  {
+    "title": "Mushkil Ke Saath Aasaani: Surah Ash-Sharh Ka Raaz",
+    "slug": "quran-reflection-inna-maal-usri-yusra",
+    "id": "g-yusra-reflection",
+    "lane": "quran_reflection",
+    "kind": "fact",
+    "template": "sage-ivory",
+    "date": "2026-12-30",
+    "generated_at": "2026-12-30T17:18:37.124661+00:00"
   }
 ]
