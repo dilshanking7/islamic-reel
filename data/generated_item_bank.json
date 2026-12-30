@@ -435,6 +435,94 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-coffee-history",
+      "slug": "islamic-origin-of-coffee",
+      "topic_title": "Coffee Ka Hairatangez Islamic Tareekh",
+      "lane": "language_culture",
+      "kind": "fact",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "COFFEEHISTORY",
+        "CULTURE",
+        "HALALFACTS"
+      ],
+      "sources": [
+        "Ralph S. Hattox, Coffee and Coffeehouses: The Origins of a Social Beverage in the Medieval Near East (1985)",
+        "Encyclopaedia of Islam, Second Edition, Entry: Kahwa"
+      ],
+      "hook": "Duniya ki sabse mashhoor coffee ka Islamic connection kya hai?",
+      "question": "Kya aapko coffee ka ye hairatangez safar maloom tha?",
+      "cta": "Aise dilchasp tareekhi facts ke liye follow kijiye!",
+      "beats": [
+        {
+          "title": "Arabic Lafz Qahwah",
+          "say": "Coffee ka lafz Arabic lafz Qahwah se nikla hai, jo sabse pehle Yemen me mashhoor hua.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Arabic: Qahwah",
+              "Asal Markaz: Yemen",
+              "Daur: 15th Century"
+            ]
+          }
+        },
+        {
+          "title": "Sufi Ibadat Aur Raat Ka Jaagna",
+          "say": "Pandrahavi sadi me Yemen ke Sufi buzurg raat bhar ibadat ke liye ise peete the.",
+          "ui": {
+            "type": "quote",
+            "text": "Yemen ke Sufi buzurg raat bhar ibadat aur zikr ke liye coffee ka istemaal karte the."
+          }
+        },
+        {
+          "title": "Tahajjud Me Madadgaar",
+          "say": "Ye buzurg Tahajjud aur zikr ki mehfilon me jaagne ke liye coffee istemaal karte the.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Tahajjud Ki Namaz",
+              "Zikr Ki Majlis",
+              "Shab-bedari (Night Vigil)"
+            ]
+          }
+        },
+        {
+          "title": "Yemen Se Duniya Tak Safar",
+          "say": "Yemen ke Mocha shahar se ye drink Makkah, Cairo aur Ottoman Istanbul tak phaili.",
+          "ui": {
+            "type": "timeline",
+            "events": [
+              {
+                "year": "1450s",
+                "event": "Yemen (Mocha Port)"
+              },
+              {
+                "year": "1510s",
+                "event": "Makkah & Cairo"
+              },
+              {
+                "year": "1550s",
+                "event": "Istanbul Cafes"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Qahwah Se Bana Coffee",
+          "say": "Ottoman lafz Kahve se Dutch Koffie bana, aur aakhir me English Coffee kehlayi.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Arabic: Qahwah",
+              "Turkish: Kahve",
+              "Dutch: Koffie",
+              "English: Coffee"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -108,5 +108,15 @@
     "template": "noir-calligraphy",
     "date": "2026-12-29",
     "generated_at": "2026-12-29T17:40:53.539765+00:00"
+  },
+  {
+    "title": "Coffee Ka Hairatangez Islamic Tareekh",
+    "slug": "islamic-origin-of-coffee",
+    "id": "g-coffee-history",
+    "lane": "language_culture",
+    "kind": "fact",
+    "template": "sunrise-navy",
+    "date": "2026-12-30",
+    "generated_at": "2026-12-30T00:08:03.529778+00:00"
   }
 ]

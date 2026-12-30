@@ -158,6 +158,22 @@
    "template": "noir-calligraphy",
    "media_id": "18228749611344392",
    "media_type": "STORIES"
+  },
+  {
+   "date": "2026-12-30",
+   "item": "g-coffee-history",
+   "kind": "fact",
+   "template": "sunrise-navy",
+   "media_id": "17904317646398730",
+   "media_type": "REELS"
+  },
+  {
+   "date": "2026-12-30",
+   "item": "g-coffee-history",
+   "kind": "fact",
+   "template": "sunrise-navy",
+   "media_id": "18137086087836025",
+   "media_type": "STORIES"
   }
  ]
 }
