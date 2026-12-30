@@ -523,6 +523,83 @@
           }
         }
       ]
+    },
+    {
+      "id": "d-yunus",
+      "slug": "dua-e-yunus-ayat-e-kareema",
+      "topic_title": "Ayat-e-Kareema: Mushkilat Se Nijaat Ki Dua",
+      "lane": "dua_fazilat",
+      "kind": "dua",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "DUA",
+        "QURANICDUA",
+        "SUNNAH"
+      ],
+      "sources": [
+        "Quran 21:87",
+        "Jami` at-Tirmidhi 3505"
+      ],
+      "hook": "Har pareshani se nijaat ki sabse azeem dua kaunsi hai?",
+      "question": "Kya aapne yeh azeem dua yaad kar li hai?",
+      "cta": "Apne doston ke saath yeh dua zaroor share karein.",
+      "beats": [
+        {
+          "title": "Hazrat Yunus (A.S.) Ki Pukaar",
+          "say": "Yeh Hazrat Yunus Alayhis Salam ki dua hai, jo machhli ke pet mein maangi gayi thi.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Hazrat Yunus (A.S.)",
+              "Machhli ke pet se dua",
+              "Surah Al-Anbiya: 87"
+            ]
+          }
+        },
+        {
+          "title": "Ayat-e-Kareema Ke Alfaaz",
+          "say": "La ilaha illa anta subhanaka inni kuntu minaz-zalimin, yeh Quran ki aayat hai.",
+          "ui": {
+            "type": "arabic",
+            "arabic": "لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+            "translit": "La ilaha illa anta subhanaka inni kuntu minaz-zalimin",
+            "meaning": "Tere siva koi mabood nahi, Tu paak hai, beshak main hi zalimon mein se tha.",
+            "source": "Quran 21:87"
+          }
+        },
+        {
+          "title": "Tawheed Aur Aiteeraf-e-Gunaah",
+          "say": "Iska tarjuma hai: Tere siva koi mabood nahi, Tu paak hai, main qusoorwaar tha.",
+          "ui": {
+            "type": "quote",
+            "text": "Tere siva koi mabood nahi, Tu paak hai, beshak main zalimon mein se tha."
+          }
+        },
+        {
+          "title": "Hadees Mein Fazilat",
+          "say": "Hadees ke mutabiq, is dua ke zariye maangi gayi har dua qubool hoti hai.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Jami` at-Tirmidhi: 3505",
+              "Nabi ﷺ ka farman",
+              "Dua qubool hone ki zamanat"
+            ]
+          }
+        },
+        {
+          "title": "Pareshani Ka Hal",
+          "say": "Gham aur bechaini ke dauran yeh kalimat padhna sabse behtareen sahara hai.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Sachi tauba aur aiteeraf",
+              "Ayat-e-Kareema ka wird",
+              "Mushkilat aur gham se nijaat"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

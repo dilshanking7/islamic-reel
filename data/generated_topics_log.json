@@ -118,5 +118,15 @@
     "template": "sunrise-navy",
     "date": "2026-12-30",
     "generated_at": "2026-12-30T00:08:03.529778+00:00"
+  },
+  {
+    "title": "Ayat-e-Kareema: Mushkilat Se Nijaat Ki Dua",
+    "slug": "dua-e-yunus-ayat-e-kareema",
+    "id": "d-yunus",
+    "lane": "dua_fazilat",
+    "kind": "dua",
+    "template": "emerald-gold",
+    "date": "2026-12-30",
+    "generated_at": "2026-12-30T11:12:17.981109+00:00"
   }
 ]
