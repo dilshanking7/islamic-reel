@@ -827,6 +827,75 @@
           }
         }
       ]
+    },
+    {
+      "id": "p-sutayta-math",
+      "slug": "sutayta-al-mahamali-mathematician",
+      "topic_title": "10th Century Baghdad Ki Maths Genius Sutayta",
+      "lane": "women_in_knowledge",
+      "kind": "personality",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "WOMENINKNOWLEDGE",
+        "ISLAMICHISTORY"
+      ],
+      "sources": [
+        "Ibn Kathir, Al-Bidayah wan-Nihayah, Year 377 AH",
+        "Ibn al-Jawzi, Al-Muntazam fi Tarikh al-Muluk wal-Umam"
+      ],
+      "hook": "10th century Baghdad ki maths genius aurat kaun thi?",
+      "question": "Kya aapne Sutayta al-Mahamali ka naam pehle suna tha?",
+      "cta": "Aise gumnaam scholars ke liye follow zaroor karein.",
+      "beats": [
+        {
+          "title": "Sutayta Ki Pehchan",
+          "say": "Yeh Sutayta al-Mahamali thi, jo Baghdad ke mashhoor qazi ki kabil beti thi.",
+          "ui": {
+            "type": "monogram",
+            "name": "Sutayta al-Mahamali (d. 987 CE / 377 AH)"
+          }
+        },
+        {
+          "title": "Mathematics Aur Fara'id",
+          "say": "Unhone hisaab aur algebra mein behad mushkil inheritance ya fara'id ke masle hal kiye.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Hisab (Arithmetic)",
+              "Fara'id (Inheritance Calculations)",
+              "Algebraic Solutions"
+            ]
+          }
+        },
+        {
+          "title": "Ilm Ke Dusre Shobe",
+          "say": "Sutayta sirf maths nahi, balki Hadith aur Arabi adab mein bhi maahir thi.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Hadith Narration",
+              "Arabic Adab (Literature)",
+              "Islamic Jurisprudence"
+            ]
+          }
+        },
+        {
+          "title": "Ulama Ka Aitbaar",
+          "say": "Baghdad ke bade ulema unke tayyar kiye gaye mathematical solutions par bharosa karte the.",
+          "ui": {
+            "type": "quote",
+            "text": "Baghdad ke fuqaha unke riyazi hisaab aur fara'id ke hal par aitemad karte the."
+          }
+        },
+        {
+          "title": "Tareekh Mein Muqaam",
+          "say": "Historian Ibn Kathir ne unhe apne daur ki sabse ba-kamal aalima qaraar diya.",
+          "ui": {
+            "type": "quote",
+            "text": "Ibn Kathir: 'Al-Bidayah wan-Nihayah' mein unhe daur ki azeem tareen aalima likha."
+          }
+        }
+      ]
     }
   ]
 }

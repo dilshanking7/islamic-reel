@@ -158,5 +158,15 @@
     "template": "parchment-brown",
     "date": "2026-12-31",
     "generated_at": "2026-12-31T11:27:34.868638+00:00"
+  },
+  {
+    "title": "10th Century Baghdad Ki Maths Genius Sutayta",
+    "slug": "sutayta-al-mahamali-mathematician",
+    "id": "p-sutayta-math",
+    "lane": "women_in_knowledge",
+    "kind": "personality",
+    "template": "sunrise-navy",
+    "date": "2026-12-31",
+    "generated_at": "2026-12-31T17:31:36.954151+00:00"
   }
 ]
