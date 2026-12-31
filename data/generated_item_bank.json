@@ -750,6 +750,83 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-checkmate-origin",
+      "slug": "origin-of-checkmate-word",
+      "topic_title": "Checkmate Shabd Ka Islamic Connection",
+      "lane": "language_culture",
+      "kind": "fact",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "HISTORYFACTS",
+        "CHESS",
+        "LANGUAGE"
+      ],
+      "sources": [
+        "H.J.R. Murray, 'A History of Chess' (Oxford University Press, 1913), pp. 158-161",
+        "Oxford English Dictionary, 'checkmate, n.' & 'rook, n.2'"
+      ],
+      "hook": "Chess ka mashhoor shabd Checkmate aakhir kahan se aaya?",
+      "question": "Kya aapko shatranj ki ye hairatangez tareekh pata thi?",
+      "cta": "Aise dilchasp facts ke liye zaroor follow karein!",
+      "beats": [
+        {
+          "title": "Shatranj Ka Safar",
+          "say": "Shatranj aathvin sadi mein Islamic duniya ke zariye Spain aur Europe tak pahunchi thi.",
+          "ui": {
+            "type": "timeline",
+            "events": [
+              {
+                "year": "8th Century",
+                "event": "Shatranj Al-Andalus ke raaste Europe aayi"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Shah Mat Ka Lafz",
+          "say": "Khel khatam hone par khiladi Persian aur Arabic lafz 'Shah Mat' pukarte the.",
+          "ui": {
+            "type": "quote",
+            "text": "Shāh Māt (شاه مات) - Badshah lachaar ho gaya"
+          }
+        },
+        {
+          "title": "Lafz Ke Mayne",
+          "say": "Iska seedha matlab tha ki badshah ghir chuka hai aur poori tarah bebas hai.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Shāh = Badshah / King",
+              "Māt = Bebas ya lachaar"
+            ]
+          }
+        },
+        {
+          "title": "Checkmate Ki Ijaad",
+          "say": "Yahi lafz French se hota hua aakhirkaar modern English mein Checkmate ban gaya.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Persian: Shāh Māt",
+              "Old French: Eschec Mat",
+              "Modern English: Checkmate"
+            ]
+          }
+        },
+        {
+          "title": "Rook Ka Connection",
+          "say": "Yahan tak ki piece 'Rook' bhi Persian lafz 'Rukh' se hi nikla hai.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Persian: Rukh (Chariot/Rath)",
+              "English: Rook (Castle piece)"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
