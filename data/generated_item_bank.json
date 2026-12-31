@@ -896,6 +896,80 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-smiling-sadaqah",
+      "slug": "muskurana-bhi-sadqa-hai",
+      "topic_title": "Muskurana Bhi Sadqa Hai",
+      "lane": "daily_ethics",
+      "kind": "sunnah",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "SUNNAH",
+        "DAILYETHICS",
+        "HADITH"
+      ],
+      "sources": [
+        "Jami` at-Tirmidhi: 1956",
+        "Sahih Muslim: 2626",
+        "Sahih Bukhari: 3035"
+      ],
+      "hook": "Bina paise kharch kiye rozana sadqa kaise karein?",
+      "question": "Kya aap rozana logon se muskurakar milte hain?",
+      "cta": "Aaj hi is pyaari sunnah ko apnayein.",
+      "beats": [
+        {
+          "title": "Muskurahat Ka Ajar",
+          "say": "Islam mein kisi se muskurahat ke saath milna bhi ek behtareen sadqa maana gaya hai.",
+          "ui": {
+            "type": "quote",
+            "text": "Muskura kar milna bhi ek azeem sadqa hai"
+          }
+        },
+        {
+          "title": "Nabi Ki Pyaari Taleem",
+          "say": "Nabi Kareem Sallallahu Alaihi Wasallam ne farmaya, apne bhai ko dekh kar muskurana sadqa hai.",
+          "ui": {
+            "type": "arabic",
+            "arabic": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
+            "translit": "Tabassumuka fee wajhi akheeka laka sadaqah",
+            "meaning": "Apne bhai ke samne muskurana sadqa hai",
+            "source": "Jami` at-Tirmidhi: 1956"
+          }
+        },
+        {
+          "title": "Chhoti Neki Ka Maqam",
+          "say": "Sahih Muslim ke mutabiq, kisi neki ko chhota mat samjho, chahe khilte chehre se milna ho.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Kisi neki ko chhota na samjhein",
+              "Khilte chehre se mulaqaat karein",
+              "Sahih Muslim: 2626"
+            ]
+          }
+        },
+        {
+          "title": "Sahabi Ka Mushahada",
+          "say": "Sahabi Jarir farmate hain, Rasoolullah jab bhi mujhse mile, hamesha chehre par muskurahat thi.",
+          "ui": {
+            "type": "quote",
+            "text": "Rasoolullah jab bhi mile, hamesha muskuraye — Sahih Bukhari: 3035"
+          }
+        },
+        {
+          "title": "Mohabbat Ka Zariya",
+          "say": "Yeh aasan sunnah nafrat khatam karti hai aur dilon mein bepanah mohabbat paida karti hai.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Chehre par tabassum layein",
+              "Aapas mein narmi bartein",
+              "Dilon mein mohabbat badhayein"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

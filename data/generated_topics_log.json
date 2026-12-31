@@ -168,5 +168,15 @@
     "template": "sunrise-navy",
     "date": "2026-12-31",
     "generated_at": "2026-12-31T17:31:36.954151+00:00"
+  },
+  {
+    "title": "Muskurana Bhi Sadqa Hai",
+    "slug": "muskurana-bhi-sadqa-hai",
+    "id": "g-smiling-sadaqah",
+    "lane": "daily_ethics",
+    "kind": "sunnah",
+    "template": "midnight-silver",
+    "date": "2027-01-01",
+    "generated_at": "2026-12-31T23:51:57.596939+00:00"
   }
 ]
