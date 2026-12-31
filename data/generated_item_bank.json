@@ -677,6 +677,79 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-dolphin-sleep",
+      "slug": "dolphin-unihemispheric-sleep",
+      "topic_title": "Dolphins Sote Waqt Doobti Kyun Nahi?",
+      "lane": "science_nature",
+      "kind": "fact",
+      "hashtags": [
+        "SCIENCEFACTS",
+        "NATURE",
+        "DOLPHINS",
+        "BIOLOGY",
+        "ANIMALBEHAVIOR"
+      ],
+      "sources": [
+        "National Oceanic and Atmospheric Administration (NOAA): How do marine mammals sleep?",
+        "Siegel, J. M. (2008). Do all animals sleep? Nature Reviews Neuroscience"
+      ],
+      "hook": "Kya dolphins sote waqt kabhi paani me doobti nahi?",
+      "question": "Kya aapko kudrat ka yeh anokha nizaam pata tha?",
+      "cta": "Science aur nature ke facts ke liye follow karein!",
+      "beats": [
+        {
+          "title": "Conscious Breathing",
+          "say": "Dolphins machhli nahi hain, isliye saans lene ke liye unhe surface par aana padta hai.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Marine Mammals (Inhe hawa chahiye)",
+              "Blowhole se saans leti hain"
+            ]
+          }
+        },
+        {
+          "title": "Neend Ka Khatra",
+          "say": "Agar insaan ki tarah poora dimaag so gaya, toh dam ghutne se jaan chali jayegi.",
+          "ui": {
+            "type": "quote",
+            "text": "Conscious breathers: Neend me saans lena automatically nahi hota."
+          }
+        },
+        {
+          "title": "Aadha Dimaag Sona",
+          "say": "Isliye science ke mutabiq, dolphins ek waqt par sirf aadha dimaag hi sulati hain.",
+          "ui": {
+            "type": "number",
+            "value": "50%",
+            "label": "Brain asleep at any time (Unihemispheric Sleep)"
+          }
+        },
+        {
+          "title": "Ek Aankh Khuli",
+          "say": "Ek aankh hamesha khuli rehti hai taaki shikaariyon se bachein aur saans lete rahein.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Aadha dimaag rest mode me",
+              "Opposite aankh alert aur khuli"
+            ]
+          }
+        },
+        {
+          "title": "Shift Rotation",
+          "say": "Kuch ghante baad doosra hissa sota hai, aur woh tairte tairte aaraam kar leti hain.",
+          "ui": {
+            "type": "timeline",
+            "events": [
+              "2 ghante: Left hemisphere sleep",
+              "2 ghante: Right hemisphere sleep"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
