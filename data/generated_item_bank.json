@@ -1047,6 +1047,76 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-zahrawi-surgery",
+      "slug": "al-zahrawi-father-of-modern-surgery",
+      "topic_title": "Al-Zahrawi: Modern Surgery Ke Asli Baap",
+      "lane": "muslim_inventions_world",
+      "kind": "fact",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "MUSLIMINVENTIONS",
+        "HISTORY"
+      ],
+      "sources": [
+        "Al-Zahrawi, Kitab al-Tasrif (c. 1000 CE)",
+        "Donald Campbell, Arabian Medicine and Its Influence on the Middle Ages (1926)"
+      ],
+      "hook": "Modern surgery ke aalaat kisne ijaad kiye?",
+      "question": "Kya aap Al-Zahrawi ke baare mein jaante the?",
+      "cta": "Aise ilm ke liye humein follow karein!",
+      "beats": [
+        {
+          "title": "Cordoba Ke Hakim",
+          "say": "Cordoba ke Muslim scientist Al-Zahrawi ko modern surgery ka baap maana jaata hai.",
+          "ui": {
+            "type": "monogram",
+            "name": "Al-Zahrawi (Cordoba)"
+          }
+        },
+        {
+          "title": "Kitab Al-Tasrif",
+          "say": "Unhone tees jildon ki medical encyclopedia Kitab al-Tasrif likhi, jo sadiyon tak padhayi gayi.",
+          "ui": {
+            "type": "quote",
+            "text": "Kitab al-Tasrif: 30 Jildon Ki Medical Encyclopedia"
+          }
+        },
+        {
+          "title": "200 Se Zyada Tools",
+          "say": "Unhone do sau se zyada surgical instruments design kiye, jaise forceps aur scalpels.",
+          "ui": {
+            "type": "number",
+            "value": "200+",
+            "label": "Surgical Instruments Ijaad Kiye"
+          }
+        },
+        {
+          "title": "Catgut Stitches",
+          "say": "Andaruni taankon ke liye catgut sutures unhi ki ijaad hain, jo khud ghul jaate hain.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Dissolving Catgut Sutures",
+              "Surgical Forceps & Scalpels",
+              "Internal Stitching Pioneer"
+            ]
+          }
+        },
+        {
+          "title": "Duniya Par Asar",
+          "say": "Yeh aalaat aaj bhi har modern hospital ke operation theatre mein istemaal hote hain.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Cordoba Hospital (1000 CE)",
+              "Latin Medical Curricula",
+              "Modern Operation Theatres"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -188,5 +188,15 @@
     "template": "noir-calligraphy",
     "date": "2027-01-01",
     "generated_at": "2027-01-01T11:51:08.405278+00:00"
+  },
+  {
+    "title": "Al-Zahrawi: Modern Surgery Ke Asli Baap",
+    "slug": "al-zahrawi-father-of-modern-surgery",
+    "id": "g-zahrawi-surgery",
+    "lane": "muslim_inventions_world",
+    "kind": "fact",
+    "template": "teal-sand",
+    "date": "2027-01-01",
+    "generated_at": "2027-01-01T17:44:34.720177+00:00"
   }
 ]
