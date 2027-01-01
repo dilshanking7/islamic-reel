@@ -970,6 +970,83 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-talas-paper",
+      "slug": "battle-of-talas-paper-revolution",
+      "topic_title": "Battle of Talas Aur Kaghaz Ka Inqilab",
+      "lane": "world_history",
+      "kind": "fact",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "WORLDHISTORY",
+        "HISTORYFACTS",
+        "MEDIEVALHISTORY"
+      ],
+      "sources": [
+        "Jonathan Bloom, Paper Before Print: The History and Impact of Paper in the Islamic World (Yale University Press, 2001)",
+        "Ibn al-Nadim, Kitab al-Fihrist (c. 987 CE)"
+      ],
+      "hook": "Duniya bhar me sasta kaghaz aakhir kaise phaila?",
+      "question": "Kya aapko Talas ki jung maloom thi?",
+      "cta": "Aise tareekhi waqiyat ke liye humein follow karein!",
+      "beats": [
+        {
+          "title": "Battle of Talas 751 CE",
+          "say": "Saal 751 CE me Abbasid Khilafat aur Tang China ke beech Battle of Talas ladi gayi.",
+          "ui": {
+            "type": "timeline",
+            "events": [
+              {
+                "year": "751 CE",
+                "event": "Abbasid vs Tang Empire at Talas River"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Samarkand Ka Kaghaz",
+          "say": "Is tareekhi jung ke baad Samarkand shehar me kaghaz banane ki secret technology aayi.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Samarkand: First Islamic Paper Center",
+              "Silk Road Technology Exchange"
+            ]
+          }
+        },
+        {
+          "title": "Naya Tareeqa",
+          "say": "Muslim kaarigaron ne kaghaz banane ke liye saste kapde aur rooi ka naya formula banaya.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Linen & Rag Fiber Innovation",
+              "Water-Powered Paper Mills"
+            ]
+          }
+        },
+        {
+          "title": "Kitabon Ka Daura",
+          "say": "Is aasaan tareeqe se Baghdad me laakhon kitabein tezi se likhi aur baanti jaane lagin.",
+          "ui": {
+            "type": "number",
+            "value": "Baghdad",
+            "label": "Duniya ki sabse badi book market bani"
+          }
+        },
+        {
+          "title": "Europe Tak Safar",
+          "say": "Yehi revolutionary paper technology aage chalkar Muslim Spain ke raste poore Europe tak pahunchi.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Xativa (Spain): 1151 CE",
+              "Europe's First Paper Mills"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

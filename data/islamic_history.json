@@ -238,6 +238,22 @@
    "template": "midnight-silver",
    "media_id": "18384826396212327",
    "media_type": "STORIES"
+  },
+  {
+   "date": "2027-01-01",
+   "item": "g-talas-paper",
+   "kind": "fact",
+   "template": "noir-calligraphy",
+   "media_id": "18087724946546680",
+   "media_type": "REELS"
+  },
+  {
+   "date": "2027-01-01",
+   "item": "g-talas-paper",
+   "kind": "fact",
+   "template": "noir-calligraphy",
+   "media_id": "18007449927029026",
+   "media_type": "STORIES"
   }
  ]
 }
