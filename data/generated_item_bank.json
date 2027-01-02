@@ -1117,6 +1117,85 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-khwarizmi-algorithm",
+      "slug": "al-khwarizmi-origin-of-algorithm",
+      "topic_title": "Algorithm Shabd Ka Islamic Tareekh",
+      "lane": "islamic_historical_fact",
+      "kind": "fact",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "ALKHWARIZMI",
+        "GOLDENAGEOFISLAM",
+        "HISTORYOFSCIENCE"
+      ],
+      "sources": [
+        "Boyer, Carl B. A History of Mathematics (1991), Chapter 12: The Arabic Hegemony",
+        "Rashed, Roshdi. The Development of Arabic Mathematics: Between Arithmetic and Algebra (1994)"
+      ],
+      "hook": "Kya aapko Algorithm shabd ka asle connection pata hai?",
+      "question": "Kya aap ye historical scientific fact pehle jaante the?",
+      "cta": "Aise rochak tareekhi facts ke liye follow kijiye!",
+      "beats": [
+        {
+          "title": "Al-Khwarizmi Ka Naam",
+          "say": "Computer ki buniyad algorithm, darasl 9th century ke Muslim scientist Al-Khwarizmi ke naam se bana hai.",
+          "ui": {
+            "type": "monogram",
+            "name": "Muhammad ibn Musa al-Khwarizmi"
+          }
+        },
+        {
+          "title": "Bayt al-Hikmah Scholar",
+          "say": "Al-Khwarizmi ne Baghdad ke Bayt al-Hikmah me hisaab aur naye mathematical formulas par research kiya.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Baghdad, Abbasid Caliphate",
+              "Bayt al-Hikmah Scholar",
+              "Circa 820 CE"
+            ]
+          }
+        },
+        {
+          "title": "Kitab Al-Jabr",
+          "say": "Unhone mashhoor kitaab 'Al-Jabr' likhi, jahan se duniya ko naya lafz Algebra mila.",
+          "ui": {
+            "type": "quote",
+            "text": "Al-Kitab al-mukhtasar fi hisab al-jabr wal-muqabala (820 CE)"
+          }
+        },
+        {
+          "title": "Latin Translation",
+          "say": "12th century me jab ye kitaab Latin me translate hui, unka naam 'Algoritmi' likha gaya.",
+          "ui": {
+            "type": "timeline",
+            "events": [
+              {
+                "year": "820 CE",
+                "title": "Kitab al-Jabr authored in Baghdad"
+              },
+              {
+                "year": "1145 CE",
+                "title": "Latin translation latinizes name as Algoritmi"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Modern Tech Ka Base",
+          "say": "Wahi lafz aage chalkar algorithm bana, jiske bina aaj coding ya internet namumkin hai.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Step-by-step Calculation Rules",
+              "Latin Algorismus → Algorithm",
+              "Core Foundation of Modern Tech"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

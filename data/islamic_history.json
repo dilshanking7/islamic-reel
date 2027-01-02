@@ -270,6 +270,22 @@
    "template": "teal-sand",
    "media_id": "18128243899943978",
    "media_type": "STORIES"
+  },
+  {
+   "date": "2027-01-02",
+   "item": "g-khwarizmi-algorithm",
+   "kind": "fact",
+   "template": "maroon-gold",
+   "media_id": "18155863687562930",
+   "media_type": "REELS"
+  },
+  {
+   "date": "2027-01-02",
+   "item": "g-khwarizmi-algorithm",
+   "kind": "fact",
+   "template": "maroon-gold",
+   "media_id": "17984392494153706",
+   "media_type": "STORIES"
   }
  ]
 }

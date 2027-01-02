@@ -198,5 +198,15 @@
     "template": "teal-sand",
     "date": "2027-01-01",
     "generated_at": "2027-01-01T17:44:34.720177+00:00"
+  },
+  {
+    "title": "Algorithm Shabd Ka Islamic Tareekh",
+    "slug": "al-khwarizmi-origin-of-algorithm",
+    "id": "g-khwarizmi-algorithm",
+    "lane": "islamic_historical_fact",
+    "kind": "fact",
+    "template": "maroon-gold",
+    "date": "2027-01-02",
+    "generated_at": "2027-01-01T23:57:57.789033+00:00"
   }
 ]
