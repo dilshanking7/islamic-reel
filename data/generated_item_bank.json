@@ -1196,6 +1196,80 @@
           }
         }
       ]
+    },
+    {
+      "id": "g-jazari-robotics",
+      "slug": "ismail-al-jazari-elephant-clock-robotics",
+      "topic_title": "800 Saal Pehle Ka Robot Aur Al-Jazari",
+      "lane": "islamic_historical_fact",
+      "kind": "fact",
+      "hashtags": [
+        "ISLAMICFACTS",
+        "MUSLIMSIDE",
+        "HISTORY",
+        "SCIENCE"
+      ],
+      "sources": [
+        "Al-Jazari, Kitab fi Ma'rifat al-Hiyal al-Handasiyya (1206 CE)",
+        "Donald R. Hill, The Book of Knowledge of Ingenious Mechanical Devices (1974)"
+      ],
+      "hook": "Aath sau saal pehle pehla robot kisne banaya tha?",
+      "question": "Kya aap Al-Jazari ke baare mein pehle jaante the?",
+      "cta": "Aise tareekhi facts ke liye follow kijiye!",
+      "beats": [
+        {
+          "title": "Pehla Automata Engineer",
+          "say": "Barah sau chhe mein Muslim engineer Al-Jazari ne duniya ka pehla mechanical automata banaya.",
+          "ui": {
+            "type": "monogram",
+            "name": "Ismail al-Jazari"
+          }
+        },
+        {
+          "title": "Elephant Clock Ka Ajooba",
+          "say": "Unhone mashhoor Elephant Clock ijaad ki, jo paani ke zariye khud-ba-khud chalti thi.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Elephant Clock (1206 CE)",
+              "Water-powered timing mechanism",
+              "Automated moving figurines"
+            ]
+          }
+        },
+        {
+          "title": "Tehzeebon Ka Sangam",
+          "say": "Is ajeeb ghadi mein Indian haathi, Egyptian phoenix aur Chinese dragon ke symbols the.",
+          "ui": {
+            "type": "list",
+            "items": [
+              "Indian Elephant base",
+              "Egyptian Phoenix bird top",
+              "Chinese Serpentine Dragons"
+            ]
+          }
+        },
+        {
+          "title": "Crankshaft Ka Asli Baap",
+          "say": "Modern car engines mein use hone wala crankshaft bhi pehli baar Al-Jazari ne design kiya.",
+          "ui": {
+            "type": "steps",
+            "steps": [
+              "Rotary motion converted",
+              "Linear reciprocating motion",
+              "Foundation of modern car engines"
+            ]
+          }
+        },
+        {
+          "title": "Kitab al-Hiyal Ka Ilm",
+          "say": "Unki historic kitaab Kitab al-Hiyal mein sau se zyada hairatangez mechanical inventions darj hain.",
+          "ui": {
+            "type": "quote",
+            "text": "Kitab fi Ma'rifat al-Hiyal al-Handasiyya (1206 CE)"
+          }
+        }
+      ]
     }
   ]
 }

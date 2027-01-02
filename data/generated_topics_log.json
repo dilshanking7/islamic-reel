@@ -208,5 +208,15 @@
     "template": "maroon-gold",
     "date": "2027-01-02",
     "generated_at": "2027-01-01T23:57:57.789033+00:00"
+  },
+  {
+    "title": "800 Saal Pehle Ka Robot Aur Al-Jazari",
+    "slug": "ismail-al-jazari-elephant-clock-robotics",
+    "id": "g-jazari-robotics",
+    "lane": "islamic_historical_fact",
+    "kind": "fact",
+    "template": "emerald-gold",
+    "date": "2027-01-02",
+    "generated_at": "2027-01-02T10:45:01.459544+00:00"
   }
 ]
